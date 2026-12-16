@@ -1,6 +1,6 @@
 # Chris Online — portfolio
 
-De persoonlijke portfolio-website van **Chris Snoek** ([chrisonline.nl](https://chrisonline.nl)).
+Website over GEO, AI-vindbaarheid en Shopify van **Chris Snoek** ([chrisonline.nl](https://chrisonline.nl)).
 Een statische, razendsnelle site gebouwd met Astro, met topscores op het oog: minimale
 client-side JavaScript, geoptimaliseerde afbeeldingen, self-hosted fonts en volledige
 toegankelijkheid (WCAG 2.2 AA).
@@ -46,7 +46,17 @@ Alle merk-, contact- en SEO-gegevens staan op één plek:
 - **`src/config/site.ts`** — naam, merknaam, tagline, e-mail, social links, navigatie en
   SEO-standaarden. Pas hier je gegevens aan en ze werken overal door (inclusief de JSON-LD
   structured data en de footer).
-- **`src/config/services.ts`** — de diensten en samenwerkingsvormen die op de homepage staan.
+- **`src/config/geo.ts`** — de GEO-diensten, indicatieve prijzen, FAQ’s en teksten voor de homepage en dienstpagina’s.
+
+### Gratis persoonlijke AI-scan
+
+Op de homepage en op /gratis-ai-scan/ staat hetzelfde formulier. De intake vraagt naar het bedrijf, de doelgroep, doelen en contactgegevens. Bij plannen voor een nieuwe website komen er vragen bij over functionaliteit en platform. Zonder JavaScript is het hele formulier zichtbaar. Aanvragen gaan naar Netlify Forms onder de naam ai-scan. De e-mailmelding voor alle formulieren geldt ook voor deze aanvragen. Er zijn geen API-sleutels nodig.
+
+1. Bekijk de aanvraag in Netlify Forms of de melding in je mailbox. Maak twee algemene klantvragen zonder merknaam of persoonlijke gegevens.
+2. Start lokaal met `npm run dev` en open `/intern/ai-scan` op het lokale adres. Controleer onder Techniek de opgegeven website en gebruik Vermeldingen voor de twee vragen. De interne pagina en bijbehorende API-routes worden uitsluitend in de ontwikkelserver geregistreerd. De productiebuild bevat geen publieke zoek- of scan-API.
+3. Noteer de datum, genoemde aanbieders en bronlinks per dienst. Bij een nieuwe website zonder domein kun je de gewenste inhoud baseren op wat klanten nu te zien krijgen. Mail je bevindingen en drie concrete verbeterpunten binnen twee werkdagen naar de aanvrager.
+
+`npm test` draait de offline controles met Node 22.13 of nieuwer. De persoonlijke aanvraag start geen zoekopdrachten en gebruikt geen Apify, Groq of Upstash.
 
 ### Projecten / werk toevoegen of bewerken
 
@@ -90,7 +100,7 @@ De inhoud van de projectpagina in **Markdown of MDX**…
 
 ### Shopify Apps
 
-De homepage toont klantprojecten onder `#werk` en eigen apps onder `#shopify-apps`.
+De homepage toont klantprojecten onder `#werk`. Eigen apps zijn bereikbaar via de footer.
 De aparte overzichtspagina staat op `/shopify-apps/`. Appdetailpagina's behouden
 hun `/werk/<slug>/`-adres. De navigatie naar vorige en volgende projecten blijft
 binnen dezelfde categorie.

@@ -1,6 +1,6 @@
 # Chris Online
 
-> Chris Online is de zelfstandige Shopify-praktijk van Chris Snoek, Shopify-designer en frontenddeveloper in Volendam, Noord-Holland. De kern is het ontwerpen, bouwen, migreren en onderhouden van premium Shopify-webshops voor Nederlandse merken.
+> Chris Online is de zelfstandige praktijk van Chris Snoek, GEO-specialist en developer in Volendam, Noord-Holland. Chris helpt Nederlandse bedrijven en webshops met AI-vindbaarheid, technische SEO, productinformatie en Shopify-development.
 
 Canonical website: https://www.chrisonline.nl/
 Languages: Dutch (nl-NL) for services and portfolio; English for SpecFinch and PromoFinch product pages.
@@ -10,11 +10,23 @@ Service area: Noord-Holland and the rest of the Netherlands; collaboration can b
 
 ## Primary pages
 
+- [AI-vindbaarheid](https://www.chrisonline.nl/ai-vindbaarheid/): uitleg over Generative Engine Optimization, merkvermeldingen en bronlinks.
+- [Gratis AI-scan](https://www.chrisonline.nl/gratis-ai-scan/): vraag een persoonlijke analyse aan. Chris test twee klantvragen in ChatGPT Search, Google AI-modus en Perplexity en mailt binnen twee werkdagen drie tips.
+- [GEO-audit](https://www.chrisonline.nl/geo-audit/): klantvragen, concurrenten, brononderzoek en een verbeterplan.
+- [GEO-optimalisatie](https://www.chrisonline.nl/geo-optimalisatie/): technische SEO en inhoudelijke verbeteringen.
+- [GEO-monitoring](https://www.chrisonline.nl/geo-monitoring/): periodiek onderzoek naar vermeldingen, bronnen en aanvragen.
+- [GEO voor webshops](https://www.chrisonline.nl/geo-voor-webshops/): productpagina’s, varianten en feeds.
+- [Vindbaarheid in ChatGPT](https://www.chrisonline.nl/vindbaar-in-chatgpt/): zoektoegang en brontests.
+- [AI-vindbaarheid meten](https://www.chrisonline.nl/kennis/ai-vindbaarheid-meten.md)
+- [Zoekrobots en AI](https://www.chrisonline.nl/kennis/zoekrobots-en-ai.md)
+
+## Shopify and development
+
 - [Shopify webshop laten maken](https://www.chrisonline.nl/shopify-webshop-laten-maken/): custom Shopify design and frontend development from strategy through launch.
 - [Shopify migration](https://www.chrisonline.nl/shopify-migratie/): controlled migrations from WooCommerce, Magento, Shopware or custom platforms to Shopify.
 - [Shopify maintenance](https://www.chrisonline.nl/shopify-onderhoud/): ongoing Shopify theme development, technical direction, performance and new sections.
 - [Shopify specialist in Noord-Holland](https://www.chrisonline.nl/shopify-specialist-noord-holland/): local service information for Volendam and Noord-Holland.
-- [Shopify knowledge base](https://www.chrisonline.nl/kennis/): practical guidance on conversion, product information, delivery confidence, performance and measurement.
+- [GEO and Shopify knowledge base](https://www.chrisonline.nl/kennis/): practical guidance on conversion, product information, delivery confidence, performance and measurement.
 - [Website and webshop portfolio](https://www.chrisonline.nl/#werk): selected Shopify, e-commerce, travel and campaign work.
 - [Boonsoir project](https://www.chrisonline.nl/werk/boonsoir/): custom Shopify webshop for specialty decaf, with a café brand identity, interactive coffee taste guide and an evening appearance that follows the time of day.
 - [PietjeMarietje project](https://www.chrisonline.nl/werk/pietjemarietje/): custom Shopify theme De dag in huis for a home accessories webshop, with a morning-to-evening room scene and shoppable product hotspots.

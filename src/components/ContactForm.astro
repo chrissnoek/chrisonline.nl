@@ -77,8 +77,7 @@ import Icon from './Icon.astro';
         rows="6"
         required
         class="input"
-        placeholder="Vertel kort over je assortiment, huidige platform en wat je wilt verbeteren…"
-      ></textarea>
+        placeholder="Je website, de vragen van je klanten en wat je wilt verbeteren…"></textarea>
       <p id="cf-message-error" class="field__error" hidden></p>
     </div>
 
@@ -118,6 +117,25 @@ import Icon from './Icon.astro';
     const params = new URLSearchParams(window.location.search);
     const service = params.get('dienst');
     const question = params.get('vraag');
+    if (service === 'geo' && !input('message').value) {
+      const topics = new Map([
+        ['scan', 'de resultaten van mijn gratis AI-scan'],
+        ['geo-audit', 'een GEO-audit'],
+        ['geo-optimalisatie', 'GEO-optimalisatie'],
+        ['geo-voor-webshops', 'de AI-vindbaarheid van mijn webshop'],
+        ['geo-monitoring', 'maandelijkse GEO-monitoring'],
+      ]);
+      const domain =
+        question === 'scan' && /^#[a-z0-9.-]{1,253}$/i.test(location.hash)
+          ? location.hash.slice(1)
+          : '';
+      input('message').value =
+        'Ik wil graag ' +
+        (topics.get(question ?? '') ?? 'mijn AI-vindbaarheid') +
+        ' bespreken.\n\nWebsite: ' +
+        domain +
+        '\nEen vraag van mijn klanten: ';
+    }
     if (service === 'automatisering' && !input('message').value) {
       input('message').value =
         'Ik wil graag bespreken welke terugkerende taken in mijn bedrijf geautomatiseerd kunnen worden.\n\nDe taak die nu veel tijd kost is: ';

@@ -1,0 +1,161 @@
+---
+import type { ScanField } from '../config/scan';
+interface Props {
+  field: ScanField;
+}
+const { field: f } = Astro.props;
+const id = 'sc-' + f.name;
+const attrs = {
+  id,
+  name: f.name,
+  required: !f.optional,
+  'aria-describedby': (f.hint ? id + '-hint ' : '') + id + '-error',
+};
+---
+
+<div class:list={['field', { half: f.half }]} data-field={f.name} data-for-plan={f.forPlan}>
+  {
+    f.type === 'radio' ? (
+      <fieldset>
+        <legend>{f.label}</legend>
+        <div class="choices">
+          {f.options?.map((option, i) => (
+            <label>
+              <input {...attrs} id={id + '-' + i} type="radio" value={option} />
+              <span>{option}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    ) : (
+      <>
+        <label for={id}>
+          {f.label}
+          {f.optional && <span class="optional"> (optioneel)</span>}
+        </label>
+        {f.type === 'textarea' ? (
+          <textarea
+            {...attrs}
+            class="input"
+            rows="3"
+            maxlength="1500"
+            placeholder={f.placeholder}
+          />
+        ) : f.type === 'select' ? (
+          <select {...attrs} class="input">
+            <option value="">Maak een keuze</option>
+            {f.options?.map((option) => (
+              <option value={option}>{option}</option>
+            ))}
+          </select>
+        ) : (
+          <input
+            {...attrs}
+            class="input"
+            type={f.type || 'text'}
+            autocomplete={f.autocomplete}
+            maxlength={f.max || 240}
+            placeholder={f.placeholder}
+            inputmode={f.name === 'website' ? 'url' : undefined}
+          />
+        )}
+      </>
+    )
+  }
+  {
+    f.hint && (
+      <p class="hint" id={id + '-hint'}>
+        {f.hint}
+      </p>
+    )
+  }
+  <p class="field__error" aria-live="polite" id={id + '-error'}></p>
+</div>
+<style>
+  .field {
+    grid-column: 1/-1;
+    min-width: 0;
+    align-content: start;
+  }
+  .field[hidden],
+  .field__error:empty {
+    display: none;
+  }
+  .half {
+    grid-column: span 1;
+  }
+  label,
+  legend {
+    font-size: 0.94rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .optional,
+  .hint {
+    color: var(--ink-soft);
+    font-weight: 400;
+    font-size: 0.86rem;
+  }
+  .input {
+    font-size: 1rem;
+    min-width: 0;
+    line-height: 1.45;
+    padding: 0.8rem 0.9rem;
+  }
+  select {
+    min-height: 3.2rem;
+  }
+  textarea {
+    resize: vertical;
+  }
+  .choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 0.7rem;
+  }
+  .choices label {
+    display: flex;
+    flex: 1 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 3.15rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-control);
+    padding: 0.7rem 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    background: var(--paper-raised);
+  }
+  .choices label:has(:checked) {
+    background: var(--vermilion-soft);
+    border-color: var(--vermilion-ink);
+  }
+  .choices label:hover {
+    border-color: var(--ink-soft);
+  }
+  .choices input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--vermilion-ink);
+    flex: none;
+  }
+  .choices label:has(:focus-visible) {
+    outline: 2px solid var(--vermilion-ink);
+    outline-offset: 3px;
+  }
+  @media (max-width: 620px) {
+    .half {
+      grid-column: 1/-1;
+    }
+    .choices {
+      display: grid;
+      gap: 0.45rem;
+    }
+    .choices label {
+      justify-content: start;
+      min-height: 2.9rem;
+    }
+  }
+</style>

@@ -17,6 +17,27 @@ export default defineConfig({
   adapter: netlify(),
 
   integrations: [
+    // Hulpmiddelen voor handmatige scans bestaan alleen in de lokale Astro-server.
+    {
+      name: 'interne-scan',
+      hooks: {
+        'astro:config:setup': ({ command, injectRoute }) => {
+          if (command !== 'dev') return;
+          injectRoute({
+            pattern: '/intern/ai-scan',
+            entrypoint: './src/internal/scan.astro',
+            prerender: false,
+          });
+          for (const name of ['ai-scan', 'ai-vermeldingen']) {
+            injectRoute({
+              pattern: '/api/' + name,
+              entrypoint: './src/internal/api/' + name + '.ts',
+              prerender: false,
+            });
+          }
+        },
+      },
+    },
     mdx(),
     // React: het chat-eiland gebruikt @ai-sdk/react (useChat). Het eiland levert
     // zijn runtime alleen op pagina's waar het staat (de homepage).

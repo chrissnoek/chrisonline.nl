@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AiScan from '../components/AiScan.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Faq from '../components/Faq.astro';
+import { scanFaq } from '../config/scan';
+import { breadcrumbLd, faqLd } from '../lib/seo';
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Gratis AI-scan' }];
+---
+
+<BaseLayout
+  title="Gratis persoonlijke AI-scan aanvragen"
+  description="Chris Snoek test twee klantvragen in ChatGPT, Google AI-modus en Perplexity. Ontvang binnen twee werkdagen drie concrete tips voor je huidige of nieuwe website."
+  jsonLd={[breadcrumbLd(crumbs, Astro.url.pathname), faqLd(scanFaq)]}
+>
+  <div class="shell"><Breadcrumbs items={crumbs} /></div>
+  <AiScan standalone />
+  <section id="uitleg" class="section section--deep" aria-labelledby="faq-scan">
+    <div class="shell layout">
+      <h2 class="display-md" id="faq-scan">Zo werkt de scan</h2>
+      <Faq items={scanFaq} openFirst />
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.22fr);
+    gap: clamp(2rem, 6.5vw, 7.25rem);
+  }
+  @media (max-width: 820px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

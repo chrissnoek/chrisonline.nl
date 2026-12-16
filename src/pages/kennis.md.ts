@@ -10,12 +10,12 @@ export const GET: APIRoute = async ({ site }) => {
     )
     .join('\n');
 
-  const markdown = `# Shopify-kennisbank van Chris Online
+  const markdown = `# Kennisbank over GEO en Shopify van Chris Online
 
-Praktische Nederlandstalige gidsen over Shopify-conversie, productinformatie, levering, performance en meten.
+Praktische Nederlandstalige gidsen over GEO, technische SEO, Shopify-conversie, productinformatie, levering, performance en meten.
 
 Canonical HTML: ${new URL('/kennis/', site).href}
-Auteur: Chris Snoek, Shopify-designer en frontenddeveloper in Volendam
+Auteur: Chris Snoek, GEO-specialist en developer in Volendam
 
 ## Gidsen
 

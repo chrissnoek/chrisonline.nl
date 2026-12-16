@@ -48,7 +48,7 @@ const personLd = {
   '@type': 'Person',
   '@id': `${origin}/#person`,
   name: SITE.author,
-  jobTitle: lang === 'en' ? 'Shopify designer and frontend developer' : SITE.jobTitle,
+  jobTitle: lang === 'en' ? 'GEO specialist and developer' : SITE.jobTitle,
   url: origin,
   image: new URL('/og/og-default.png', Astro.site).href,
   sameAs: SOCIALS.filter((s) => s.url.startsWith('http')).map((s) => s.url),
@@ -59,6 +59,9 @@ const personLd = {
   },
   knowsLanguage: ['nl', 'en'],
   knowsAbout: [
+    'Generative Engine Optimization',
+    'AI-vindbaarheid',
+    'Technische SEO',
     'Shopify',
     'Shopify Liquid',
     'Webshopdesign',
@@ -83,7 +86,7 @@ const businessLd = {
   email: CONTACT.email,
   description:
     lang === 'en'
-      ? 'Chris Snoek designs, builds and maintains premium Shopify stores and develops focused Shopify apps.'
+      ? 'Chris Snoek helps businesses improve AI search visibility and technical SEO, builds Shopify stores and develops Shopify apps.'
       : SEO.defaultDescription,
   image: new URL('/og/og-default.png', Astro.site).href,
   founder: { '@id': `${origin}/#person` },
@@ -101,7 +104,16 @@ const businessLd = {
     { '@type': 'AdministrativeArea', name: 'Noord-Holland' },
     { '@type': 'Country', name: 'Nederland' },
   ],
-  knowsAbout: ['Shopify', 'Shopify Liquid', 'Webshopdesign', 'Frontenddevelopment', 'E-commerce'],
+  knowsAbout: [
+    'Generative Engine Optimization',
+    'AI-vindbaarheid',
+    'Technische SEO',
+    'Shopify',
+    'Shopify Liquid',
+    'Webshopdesign',
+    'Frontenddevelopment',
+    'E-commerce',
+  ],
   sameAs: SOCIALS.filter((s) => s.url.startsWith('http')).map((s) => s.url),
 };
 

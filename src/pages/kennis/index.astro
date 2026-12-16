@@ -19,9 +19,8 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: 'Kennisbank' }];
 const collectionLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: 'Shopify-kennisbank van Chris Online',
-  description:
-    'Praktische gidsen over Shopify-conversie, productinformatie, leveringsvertrouwen, performance en meten.',
+  name: 'Kennisbank over GEO en webshops van Chris Online',
+  description: 'Praktische gidsen over AI-vindbaarheid, technische SEO en Shopify.',
   url: new URL('/kennis/', Astro.site).href,
   inLanguage: 'nl-NL',
   author: { '@id': `${origin}/#person` },
@@ -36,8 +35,8 @@ const decisionSteps = ['Vindbaar', 'Duidelijk', 'Vertrouwd', 'Snel', 'Meetbaar']
 ---
 
 <BaseLayout
-  title="Shopify-kennisbank: conversie, productdata en performance"
-  description="Praktische Shopify-gidsen over vindbaarheid, productinformatie, koopvertrouwen, snelheid en meten, geschreven vanuit ontwerp en development."
+  title="Kennisbank over GEO, technische SEO en Shopify"
+  description="Praktische gidsen van Chris Snoek over AI-zoekmachines, GEO, Shopify en productinformatie."
   jsonLd={[collectionLd, breadcrumbLd(crumbs, '/kennis/')]}
 >
   <section class="knowledge-hero" aria-labelledby="knowledge-title">
@@ -48,12 +47,12 @@ const decisionSteps = ['Vindbaar', 'Duidelijk', 'Vertrouwd', 'Snel', 'Meetbaar']
           <div class="knowledge-hero__copy">
             <Breadcrumbs items={crumbs} class="enter-up" />
             <h1 id="knowledge-title" class="display-xl enter-lines" style="--enter-delay: 0.08s">
-              <span class="line" style="--i:0"><span>Kennis voor webshops</span></span>
-              <span class="line" style="--i:1"><span>die willen blijven verbeteren.</span></span>
+              <span class="line" style="--i:0"><span>Kennis over GEO</span></span>
+              <span class="line" style="--i:1"><span>en betere webshops.</span></span>
             </h1>
             <p class="lead enter-up" style="--enter-delay: 0.32s">
-              Praktische Shopify-gidsen over vindbaarheid, productinformatie, koopvertrouwen en
-              snelheid—geschreven vanuit ontwerp en development.
+              Hoe controleer je wat AI over je bedrijf vertelt? En hoe help je klanten bij een
+              aankoop? Hier deel ik wat ik in mijn werk tegenkom.
             </p>
             <a href="#gidsen" class="btn btn--ink enter-up" style="--enter-delay: 0.42s">
               Bekijk alle gidsen
@@ -64,9 +63,9 @@ const decisionSteps = ['Vindbaar', 'Duidelijk', 'Vertrouwd', 'Snel', 'Meetbaar']
           <div
             class="decision-map enter-up"
             style="--enter-delay: 0.3s"
-            aria-label="Vijf onderdelen van een sterke kooproute"
+            aria-label="Vijf onderdelen van online vindbaarheid"
           >
-            <p>Een betere kooproute maakt de volgende beslissing steeds eenvoudiger.</p>
+            <p>Van de eerste zoekvraag tot een bezoek aan je website.</p>
             <ol>
               {
                 decisionSteps.map((step, index) => (
@@ -114,10 +113,8 @@ const decisionSteps = ['Vindbaar', 'Duidelijk', 'Vertrouwd', 'Snel', 'Meetbaar']
   <section id="gidsen" class="guide-index section" aria-labelledby="guide-index-heading">
     <div class="shell guide-index__grid">
       <div class="guide-index__intro lift-in">
-        <h2 id="guide-index-heading" class="display-md">Gidsen per koopvraag</h2>
-        <p class="lead">
-          Begin bij de twijfel die je in klantvragen, gedrag of retouren daadwerkelijk terugziet.
-        </p>
+        <h2 id="guide-index-heading" class="display-md">Alle gidsen</h2>
+        <p class="lead">Kies een vraag over AI, zoekmachines of je webshop.</p>
       </div>
       <div class="guide-list rows reveal-up">
         {
@@ -214,9 +211,9 @@ const decisionSteps = ['Vindbaar', 'Duidelijk', 'Vertrouwd', 'Snel', 'Meetbaar']
 
   <CtaBand
     id="knowledge-cta"
-    title="Weet je waar klanten afhaken, maar nog niet wat je moet veranderen?"
-    text="Ik help het probleem terugbrengen tot een concrete ontwerp- of developmentbeslissing."
-    primary={{ label: 'Bespreek je webshop', href: '/contact?dienst=shopify' }}
+    title="Hoe staat jouw website ervoor?"
+    text="Controleer de technische basis van je homepage en bekijk de verbeterpunten."
+    primary={{ label: 'Vraag je gratis AI-scan aan', href: '/gratis-ai-scan/' }}
     compact
   />
 </BaseLayout>

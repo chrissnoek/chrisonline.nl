@@ -1,40 +1,26 @@
 ---
-import { SERVICES } from '../../config/services';
+import { geoServices } from '../../config/geo';
 import Icon from '../Icon.astro';
-
-const order = [
-  'Shopify-webshop van A tot Z',
-  'Shopify-webshopdesign',
-  'Shopify-thema op maat',
-  'Shopify-analyse & optimalisatie',
-  'Branding & visuele identiteit',
-  'Procesautomatisering & AI',
-  'High-impact display advertising',
-];
-const orderedServices = order
-  .map((title) => SERVICES.find((service) => service.title === title))
-  .filter((service): service is (typeof SERVICES)[number] => Boolean(service));
 ---
 
 <section id="diensten" class="services section" aria-labelledby="services-heading">
   <div class="shell services__shell">
     <div class="services__intro lift-in">
-      <h2 id="services-heading" class="display-lg">Alles rond een webshop die blijft presteren.</h2>
+      <h2 id="services-heading" class="display-lg">Van eerste scan tot maandelijkse meting.</h2>
       <p class="lead">
-        Mijn kern is Shopify-strategie, design, development en onderhoud. Branding, analytics,
-        automatisering en campagnes sluit ik aan wanneer ze je winkelervaring aantoonbaar sterker
-        maken.
+        Begin met de <a href="/gratis-ai-scan/" class="text-link">gratis AI-scan</a> of kies de hulp die
+        past bij je vraag. De bedragen zijn richtprijzen exclusief btw.
       </p>
     </div>
 
     <div class="services__list reveal-up">
       {
-        orderedServices.map((service, index) => (
+        geoServices.map((service, index) => (
           <details class="disclosure service" open={index === 0 ? true : undefined}>
             <summary>
               <span class="service__title">
                 {service.title}
-                {service.badge && <span class="service__badge">{service.badge}</span>}
+                {service.price && <span class="service__badge">{service.price}</span>}
               </span>
               <span class="disclosure__icon" aria-hidden="true">
                 <Icon name="plus" size={18} />
@@ -43,18 +29,16 @@ const orderedServices = order
             <div class="disclosure__body">
               <p>{service.intro}</p>
               <ul class="service__points">
-                {service.points.slice(0, 3).map((point) => (
+                {service.points.map((point) => (
                   <li>
                     <strong>{point.lead}</strong>
                     <span>{point.text}</span>
                   </li>
                 ))}
               </ul>
-              {service.href && (
-                <a href={service.href} class="link-arrow link-arrow--accent">
-                  Bekijk automatisering <Icon name="arrowRight" size={17} />
-                </a>
-              )}
+              <a href={`/${service.slug}/`} class="link-arrow link-arrow--accent">
+                Meer over {service.title} <Icon name="arrowRight" size={17} />
+              </a>
             </div>
           </details>
         ))

@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { geoServices } from '../config/geo';
 import { SITE, CONTACT, BUSINESS } from '../config/site';
 import { appsMarkdown, getShopifyApps, appName } from '../lib/shopify-apps';
 import { getEnglishApps, englishAppMarkdown } from '../lib/english-apps';
@@ -68,15 +69,23 @@ ${(entry.body ?? '').trim().replace(/^## /gm, '### ')}`;
 
   const text = `# Chris Online — volledige site-informatie voor AI-clients
 
-> Chris Online is de zelfstandige Shopify-praktijk van Chris Snoek, Shopify-designer en frontenddeveloper in ${BUSINESS.address.addressLocality}, ${BUSINESS.address.addressRegion}. Dit document bundelt de openbare tekst van de website. De HTML-pagina's zijn de canonieke bron.
+> Chris Online is de zelfstandige praktijk van Chris Snoek, GEO-specialist en developer in ${BUSINESS.address.addressLocality}, ${BUSINESS.address.addressRegion}. Dit document bundelt de openbare tekst van de website. De HTML-pagina's zijn de canonieke bron.
 
 Canonical website: ${SITE.url}/
 Korte index: ${SITE.url}/llms.txt
 Contact: ${CONTACT.email}
 KvK: ${BUSINESS.kvkNumber}
-Talen: Nederlands (diensten, portfolio, kennisbank); Engels (SpecFinch- en PromoFinch-productpagina's en gidsen)
+Talen: Nederlands (diensten, portfolio, kennisbank); Engels (Shopify-apps en gidsen)
 
-# Diensten
+# GEO en AI-vindbaarheid
+
+${SITE.tagline}
+De gratis AI-scan op ${SITE.url}/gratis-ai-scan/ is een persoonlijke aanvraag. Chris test twee klantvragen in ChatGPT Search, Google AI-modus en Perplexity en mailt binnen twee werkdagen zijn bevindingen en drie tips voor de bestaande of nieuwe website.
+Richtprijzen zijn exclusief btw. De uiteindelijke prijs hangt af van de opdracht.
+
+${geoServices.map((s) => `## ${s.title}\n\n${s.intro}\n${s.price} excl. btw\n${SITE.url}/${s.slug}/\n\n${s.points.map((p) => `- ${p.lead}. ${p.text}`).join('\n')}`).join('\n\n')}
+
+# Shopify-diensten
 
 ${demote(stripFrontmatter(shopifyDiensten)).trim()}
 
@@ -96,7 +105,7 @@ ${appBlocks.join('\n\n')}
 
 ${englishApps.map((app) => englishAppMarkdown(app).replace(/^# /, '## ')).join('\n\n')}
 
-# Shopify-kennisbank
+# Kennisbank over AI-vindbaarheid en Shopify
 
 Canonical: ${SITE.url}/kennis/
 

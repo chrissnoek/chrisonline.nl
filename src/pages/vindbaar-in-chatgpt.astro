@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { breadcrumbLd } from '../lib/seo';
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'AI-vindbaarheid', href: '/ai-vindbaarheid/' },
+  { label: 'ChatGPT' },
+];
+---
+
+<BaseLayout
+  title="Hoe word je vindbaar in ChatGPT?"
+  description="Controleer de zoekrobot van ChatGPT, verbeter je bronpagina’s en test of je bedrijf voorkomt in antwoorden op concrete klantvragen."
+  jsonLd={[breadcrumbLd(crumbs, Astro.url.pathname)]}
+>
+  <article class="shell shell--read section--tight">
+    <Breadcrumbs items={crumbs} />
+    <div class="prose">
+      <h1 class="display-lg">Hoe word je vindbaar in ChatGPT?</h1>
+      <p class="lead">
+        Geef de zoekrobot toegang tot je openbare pagina’s, beantwoord concrete klantvragen en
+        controleer welke bronnen ChatGPT daadwerkelijk gebruikt.
+      </p>
+      <h2>Controleer de zoekrobot</h2>
+      <p>
+        In robots.txt kan een site de zoekrobot van ChatGPT uitsluiten. Kijk naar OAI-SearchBot en
+        de regels die voor alle robots gelden. GPTBot heeft een andere functie. Volgens <a
+          href="https://developers.openai.com/api/docs/bots/">OpenAI</a
+        > kun je zoeken en modeltraining apart instellen.
+      </p>
+      <p>
+        Vraag een <a href="/gratis-ai-scan/">gratis AI-scan</a> aan. Ik kijk of ChatGPT je bedrijf noemt
+        en controleer de toegang tot je homepage. Bekijk voor andere pagina’s ook de <a
+          href="/kennis/zoekrobots-en-ai/">handleiding voor zoekrobots</a
+        >.
+      </p>
+      <h2>Geef de klant iets om te vergelijken</h2>
+      <p>
+        Een klant vraagt bijvoorbeeld “Welke boekhouder in Noord-Holland werkt met Shopify en kan
+        mijn btw-aangifte verzorgen?” De zin “Wij ontzorgen ondernemers” beantwoordt die vraag
+        nauwelijks. Benoem je werkgebied, voor welke ondernemers je werkt, welke koppelingen je
+        ondersteunt en hoe de aangifte is geregeld.
+      </p>
+      <h2>Bekijk de links onder het antwoord</h2>
+      <p>
+        Stel de vraag in een nieuw gesprek met zoeken op internet. Open de genoemde bronnen.
+        Verwijst ChatGPT naar een verouderd partnerprofiel? Werk daar je specialisaties bij.
+        Verwijst het naar je eigen site? Controleer de feiten en de vervolgstap voor een bezoeker.
+      </p>
+      <p>
+        Voor webshops is ook de productcatalogus relevant. <a
+          href="https://help.openai.com/en/articles/20001241-shopping-from-shopify-merchants-in-chatgpt"
+          >OpenAI verwijst Shopify-winkels hiervoor naar de instellingen en documentatie van Shopify</a
+        >. Kijk of kenmerken en varianten overeenkomen met wat de koper ziet.
+      </p>
+      <h2>Meet opnieuw</h2>
+      <p>
+        Herhaal de vraag op verschillende dagen en bewaar de antwoorden en bronlinks. Bekijk ook
+        welke bezoekers via ChatGPT je site bereikten. Een klik, bronvermelding en aanbeveling zijn
+        drie afzonderlijke signalen. <a href="/kennis/ai-vindbaarheid-meten/"
+          >Zo houd je een meting bij.</a
+        >
+      </p>
+    </div>
+  </article>
+  <CtaBand
+    title="Kunnen zoekrobots je homepage lezen?"
+    primary={{ label: 'Vraag je gratis AI-scan aan', href: '/gratis-ai-scan/' }}
+    secondary={{ label: 'GEO voor webshops', href: '/geo-voor-webshops/' }}
+    compact
+  />
+</BaseLayout>
+<style>
+  .prose {
+    margin-top: 2rem;
+  }
+  .prose h1 {
+    margin-bottom: 1.6rem;
+  }
+</style>

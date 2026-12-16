@@ -34,9 +34,9 @@ const svg = `
     <path d="M30 2v56M2 30h56M10.2 10.2l39.6 39.6M49.8 10.2 10.2 49.8"/>
   </g>
   <text x="166" y="118" font-family="Inter, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#141512" letter-spacing="-1">Chris Online</text>
-  <text x="84" y="300" font-family="Georgia, 'Times New Roman', serif" font-size="92" fill="#141512" letter-spacing="-2">Premium Shopify-webshops</text>
-  <text x="84" y="396" font-family="Georgia, 'Times New Roman', serif" font-size="92" fill="#141512" letter-spacing="-2">die merken laten groeien.</text>
-  <text x="84" y="500" font-family="Inter, Helvetica, Arial, sans-serif" font-size="28" fill="#52544c">Design, develop en maintain door Chris Snoek, Volendam</text>
+  <text x="84" y="300" font-family="Georgia, 'Times New Roman', serif" font-size="92" fill="#141512" letter-spacing="-2">Word gevonden als klanten</text>
+  <text x="84" y="396" font-family="Georgia, 'Times New Roman', serif" font-size="92" fill="#141512" letter-spacing="-2">AI om advies vragen.</text>
+  <text x="84" y="500" font-family="Inter, Helvetica, Arial, sans-serif" font-size="28" fill="#52544c">GEO en technische SEO door Chris Snoek, Volendam</text>
   <text x="84" y="560" font-family="Inter, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#c1360f">chrisonline.nl</text>
 </svg>`;
 

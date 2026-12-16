@@ -3,7 +3,6 @@ import { SITE, SOCIALS, CONTACT, BUSINESS } from '../config/site';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import BrandMark from './BrandMark.astro';
-import { getShopifyApps, appName } from '../lib/shopify-apps';
 import { EN_APP_NAV, type AppLocale } from '../config/app-locales';
 
 interface Props {
@@ -14,7 +13,6 @@ const english = lang === 'en';
 const homeHref = english ? '/en/shopify-apps/' : '/';
 
 const year = new Date().getFullYear();
-const apps = await getShopifyApps();
 
 const columns = english
   ? [
@@ -35,21 +33,26 @@ const columns = english
     ]
   : [
       {
-        title: 'Diensten',
+        title: 'AI-vindbaarheid',
+        links: [
+          { label: 'Gratis AI-scan', href: '/gratis-ai-scan/' },
+          { label: 'GEO-audit', href: '/geo-audit/' },
+          { label: 'GEO-optimalisatie', href: '/geo-optimalisatie/' },
+          { label: 'GEO-monitoring', href: '/geo-monitoring/' },
+          { label: 'GEO voor webshops', href: '/geo-voor-webshops/' },
+          { label: 'Vindbaar in ChatGPT', href: '/vindbaar-in-chatgpt/' },
+        ],
+      },
+      {
+        title: 'Shopify en development',
         links: [
           { label: 'Shopify-webshop laten maken', href: '/shopify-webshop-laten-maken' },
           { label: 'Shopify-migratie', href: '/shopify-migratie' },
           { label: 'Shopify-onderhoud', href: '/shopify-onderhoud' },
           { label: 'Shopify-specialist Noord-Holland', href: '/shopify-specialist-noord-holland' },
           { label: 'Automatisering', href: '/automatisering' },
-        ],
-      },
-      {
-        title: 'Werk en apps',
-        links: [
           { label: 'Ervaring', href: '/#werk' },
           { label: 'Shopify Apps', href: '/shopify-apps' },
-          ...apps.map((app) => ({ label: appName(app), href: `/werk/${app.id}` })),
           { label: 'Shopify Apps in English', href: '/en/shopify-apps/', lang: 'en' },
         ],
       },
@@ -148,7 +151,7 @@ const lightLabels = english
           >{
             english
               ? 'Independent Shopify apps by Chris Snoek'
-              : 'Shopify · Design · Develop · Maintain'
+              : 'GEO · Technische SEO · Development'
           }</span
         >
         <span>
@@ -373,6 +376,23 @@ const lightLabels = english
     }
     .site-footer__nav {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 390px) {
+    .daylight {
+      min-width: 0;
+      width: 100%;
+    }
+    .daylight__group {
+      width: 100%;
+    }
+    .daylight__group button {
+      flex: 1 1 auto;
+      justify-content: center;
+      padding-inline: 0.33rem;
+    }
+    .daylight__group :global(svg) {
+      display: none;
     }
   }
   @media (max-width: 560px) {

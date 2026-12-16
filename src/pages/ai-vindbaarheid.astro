@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { breadcrumbLd } from '../lib/seo';
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'AI-vindbaarheid' }];
+---
+
+<BaseLayout
+  title="Wat is AI-vindbaarheid en hoe verbeter je die?"
+  description="Ontdek wat het verschil is tussen een merkvermelding, een bronlink en een aanbeveling. Kies waar je begint met GEO en technische SEO."
+  jsonLd={[breadcrumbLd(crumbs, Astro.url.pathname)]}
+>
+  <article class="shell shell--read section--tight">
+    <Breadcrumbs items={crumbs} />
+    <div class="prose">
+      <h1 class="display-lg">Wat is AI-vindbaarheid?</h1>
+      <p class="lead">
+        AI-vindbaarheid gaat over de vraag of je bedrijf in beeld komt wanneer iemand een
+        AI-zoekdienst om informatie of advies vraagt. Je wilt ook weten of het antwoord klopt en op
+        welke bronnen het berust.
+      </p>
+      <h2>Wat ziet je klant eigenlijk?</h2>
+      <p>
+        Stel dat iemand vraagt naar een bedrijf dat in Volendam houten kozijnen op maat maakt en ook
+        de montage verzorgt. Je kunt in het antwoord op drie manieren terugkomen.
+      </p>
+      <ul>
+        <li><strong>Als vermelding.</strong> Je naam staat in een lijstje met andere bedrijven.</li>
+        <li>
+          <strong>Als bron.</strong> De zoekdienst verwijst naar je uitleg over houtsoorten, ook als je
+          bedrijf verder nergens wordt genoemd.
+        </li>
+        <li>
+          <strong>Als aanbeveling.</strong> Je bedrijf wordt voorgesteld omdat de locatie, het materiaal
+          en de montage passen bij de vraag.
+        </li>
+      </ul>
+      <p>
+        Elk van die uitkomsten vertelt iets anders. Controleer ook of de informatie actueel is. Een
+        aanbeveling voor een dienst die je niet meer levert kost beide partijen tijd.
+      </p>
+      <h2>Waar begin je met GEO?</h2>
+      <p>
+        Met Generative Engine Optimization onderzoek je eerst wat je potentiële klanten vragen.
+        Daarna kijk je welke informatie ze kunnen vinden op je eigen site en op andere plekken,
+        zoals een brancheplatform of een productcatalogus.
+      </p>
+      <p>
+        Bij de kozijnen zou ik het werkgebied, de mogelijkheden voor montage en één uitgevoerd
+        project op dezelfde dienstpagina bij elkaar brengen. Dan kan je klant meteen zien of de
+        dienst past.
+      </p>
+      <h2>Hoe verhoudt GEO zich tot SEO?</h2>
+      <p>
+        Voor de AI-functies in Google blijft <a
+          href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+          >reguliere zoekmachineoptimalisatie de basis</a
+        >. Een pagina moet vindbaar zijn en relevante, originele informatie bieden. Voor andere
+        zoekdiensten controleer ik ook hun eigen toegang en welke externe bronnen ze gebruiken.
+      </p>
+      <p>
+        Je kunt eerst <a href="/gratis-ai-scan/">een gratis persoonlijke AI-scan aanvragen</a>, <a
+          href="/vindbaar-in-chatgpt/">de toegang voor ChatGPT controleren</a
+        > of <a href="/kennis/ai-vindbaarheid-meten/">zelf een nulmeting doen</a>.
+      </p>
+    </div>
+  </article>
+  <CtaBand
+    title="Waar komt jouw bedrijf in beeld?"
+    primary={{ label: 'Bekijk de GEO-audit', href: '/geo-audit/' }}
+    secondary={{ label: 'Bekijk GEO-optimalisatie', href: '/geo-optimalisatie/' }}
+    compact
+  />
+</BaseLayout>
+<style>
+  .prose {
+    margin-top: 2rem;
+  }
+  .prose h1 {
+    margin-bottom: 1.6rem;
+  }
+</style>

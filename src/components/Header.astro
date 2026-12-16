@@ -12,8 +12,12 @@ const { lang = 'nl', languageHref } = Astro.props;
 const english = lang === 'en';
 const navigation = english ? EN_APP_NAV : NAV;
 const homeHref = english ? '/en/shopify-apps/' : '/';
-const ctaHref = english ? 'mailto:info@chrisonline.nl' : '/contact?dienst=shopify';
-const ctaLabel = english ? 'App support' : 'Bespreek je webshop';
+const ctaHref = english
+  ? 'mailto:info@chrisonline.nl'
+  : ['/', '/gratis-ai-scan/', '/gratis-ai-scan'].includes(Astro.url.pathname)
+    ? '#ai-scan'
+    : '/gratis-ai-scan/';
+const ctaLabel = english ? 'App support' : 'Gratis AI-scan';
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) =>

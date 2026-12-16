@@ -131,9 +131,11 @@ const articleLd = {
 
   <CtaBand
     id="article-cta"
-    title="Van inzicht naar een verbetering die in je Shopify-thema werkt."
-    text="Ik help met analyse, ontwerp en development—zonder de winkel vol tactieken te stapelen."
-    primary={{ label: 'Bespreek je webshop', href: '/contact?dienst=shopify' }}
+    title="Welke vraag wil je met je website beantwoorden?"
+    text="Ik kijk met je mee naar de techniek en inhoud van je belangrijkste pagina’s."
+    primary={data.category === 'AI-vindbaarheid'
+      ? { label: 'Vraag je gratis AI-scan aan', href: '/gratis-ai-scan/' }
+      : { label: 'Bespreek je webshop', href: '/contact?dienst=shopify' }}
     compact
   />
 </BaseLayout>

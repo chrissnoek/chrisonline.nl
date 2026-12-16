@@ -2,7 +2,7 @@
   "name": "chrisonline",
   "type": "module",
   "version": "1.0.0",
-  "description": "Portfolio van Chris Snoek — Chris Online. Premium Shopify-webshops met een sterk verhaal en levende frontend.",
+  "description": "Portfolio van Chris Snoek — Chris Online. GEO, AI-vindbaarheid en technische SEO.",
   "author": "Chris Snoek <info@chrisonline.nl>",
   "license": "MIT",
   "scripts": {
@@ -15,7 +15,8 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "astro": "astro",
-    "og": "node scripts/generate-og.mjs"
+    "og": "node scripts/generate-og.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs"
   },
   "dependencies": {
     "@ai-sdk/groq": "^3.0.41",
@@ -30,8 +31,11 @@
     "@upstash/redis": "^1.38.0",
     "ai": "^6.0.205",
     "astro": "^6.4.5",
+    "ipaddr.js": "^2.5.0",
+    "parse5": "^7.3.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
+    "robots-parser": "^3.1.2",
     "sharp": "^0.34.5",
     "tailwindcss": "^4.3.0",
     "zod": "^4.4.3"

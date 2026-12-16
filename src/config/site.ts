@@ -17,10 +17,10 @@ export const SITE = {
   author: 'Chris Snoek',
 
   /** Beroep / functietitel. */
-  jobTitle: 'Shopify-designer en frontenddeveloper',
+  jobTitle: 'GEO-specialist en developer',
 
   /** Korte tagline onder de merknaam. */
-  tagline: 'Premium Shopify-webshops met een sterk verhaal en levende frontend.',
+  tagline: 'AI-vindbaarheid en technische SEO voor bedrijven en webshops.',
 
   /** Taal van de site (gebruikt in <html lang>). */
   lang: 'nl',
@@ -33,11 +33,11 @@ export const SITE = {
  * SEO-standaarden. Worden per pagina overschreven waar nodig.
  */
 export const SEO = {
-  defaultTitle: 'Premium Shopify-webshops op maat | Chris Online',
+  defaultTitle: 'GEO-specialist voor AI-vindbaarheid en technische SEO | Chris Online',
   titleTemplate: '%s | Chris Online',
   defaultDescription:
-    'Chris Snoek ontwerpt, bouwt en onderhoudt premium Shopify-webshops. ' +
-    'Van merkverhaal en UX tot een snelle maatwerk-frontend die blijft presteren.',
+    'Chris Snoek helpt bedrijven en webshops beter vindbaar te worden in ChatGPT, Google en Perplexity. ' +
+    'Vraag je gratis persoonlijke AI-scan aan.',
   /** Standaard Open Graph-afbeelding (in /public, absoluut gemaakt op basis van SITE.url). */
   defaultOgImage: '/og/og-default.png',
 } as const;
@@ -93,12 +93,12 @@ export const SOCIALS = [
  * op de homepage naar de betreffende sectie.
  */
 export const NAV = [
-  { label: 'Shopify-webshop', href: '/shopify-webshop-laten-maken' },
-  { label: 'Ervaring', href: '/#werk' },
-  { label: 'Shopify Apps', href: '/shopify-apps' },
-  { label: 'Kennisbank', href: '/kennis' },
+  { label: 'AI-vindbaarheid', href: '/ai-vindbaarheid/' },
+  { label: 'Diensten', href: '/#diensten' },
   { label: 'Werkwijze', href: '/#werkwijze' },
-  { label: 'Shopify-onderhoud', href: '/shopify-onderhoud' },
+  { label: 'Ervaring', href: '/#werk' },
+  { label: 'Kennisbank', href: '/kennis/' },
+  { label: 'Contact', href: '/contact/' },
 ] as const;
 
 export type Social = (typeof SOCIALS)[number];
