@@ -35,15 +35,16 @@ is unknown. PromoFinch flags missing costs for review.
 ## How do I check a campaign before it goes live?
 
 Set your minimum price, minimum estimated gross margin and maximum discount. Select a supported
-Shopify discount or choose the products to check. Review missing costs and unsupported conditions
+Shopify product discount and run the first check. Review missing costs and unsupported conditions
 alongside the price and margin findings. Use the
 [discount margin guide](/en/guides/check-shopify-discount-margins/) to check the arithmetic or
-work out how much room you have to discount a variant.
+[calculate the maximum discount for one variant](/en/tools/discount-margin/).
 
 ## Monitor changes during and after a promotion
 
-After reviewing a check, approve starting values as a campaign baseline. PromoFinch checks again
-during the campaign and compares prices after it ends with those approved values. This can help
+When a complete check passes before the promotion ends, PromoFinch saves the starting prices
+and automatically starts monitoring. After the campaign and your waiting period, it compares
+prices with those starting values. This can help
 your team investigate a changed selling price or compare-at price.
 
 Filterable findings, CSV exports and email notifications for relevant changes support follow-up.

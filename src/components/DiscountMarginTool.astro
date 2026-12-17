@@ -1,0 +1,376 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { breadcrumbLd } from '../lib/seo';
+import { example, displayMargin } from '../lib/discount-margin';
+
+interface Props {
+  lang: 'nl' | 'en';
+}
+const { lang } = Astro.props;
+const nl = lang === 'nl';
+const title = nl
+  ? 'Maximale korting en brutomarge berekenen'
+  : 'Discount and gross margin calculator';
+const description = nl
+  ? 'Bereken de actieprijs, brutomarge en maximale korting per variant. Leer daarna hoe je in PromoFinch je Shopify-actie controleert.'
+  : 'Find the sale price, gross margin and maximum discount for one variant. Then check your Shopify promotion in PromoFinch.';
+const product = nl ? '/werk/promofinch/' : '/en/shopify-apps/promofinch/';
+const crumbs = [
+  { label: 'Shopify Apps', href: nl ? '/shopify-apps/' : '/en/shopify-apps/' },
+  { label: 'PromoFinch', href: product },
+  { label: nl ? 'Rekenhulp' : 'Calculator' },
+];
+const labels = nl
+  ? {
+      price: 'Verkoopprijs (€)',
+      cost: 'Kostprijs per stuk (€)',
+      discount: 'Korting (%)',
+      target: 'Gewenste brutomarge (%)',
+      floor: 'Minimumprijs (€)',
+    }
+  : {
+      price: 'Selling price ($)',
+      cost: 'Cost per item ($)',
+      discount: 'Discount (%)',
+      target: 'Target gross margin (%)',
+      floor: 'Price floor ($)',
+    };
+const outputs = nl
+  ? [
+      'Actieprijs',
+      'Brutomarge',
+      'Brutowinst per stuk',
+      'Laagste prijs voor beide grenzen',
+      'Maximale korting',
+    ]
+  : [
+      'Sale price',
+      'Gross margin',
+      'Gross profit per item',
+      'Lowest price meeting both limits',
+      'Maximum discount',
+    ];
+const initial = displayMargin(example, lang);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  lang={lang}
+  jsonLd={[breadcrumbLd(crumbs, Astro.url.pathname)]}
+>
+  <div class="shell tool">
+    <Breadcrumbs items={crumbs} lang={lang} />
+    <h1 class="display-lg">{nl ? 'Hoeveel korting kan ik geven?' : 'How much can I discount?'}</h1>
+    <p class="lead">
+      {
+        nl
+          ? 'Vul de bedragen van één variant in. Je ziet meteen hoeveel korting je kunt geven met behoud van je brutomarge en minimumprijs.'
+          : 'Enter the numbers for one variant to see how much you can take off while keeping your gross margin and price floor intact.'
+      }
+    </p>
+    <discount-margin lang={lang}>
+      <fieldset>
+        <legend class="sr-only">{nl ? 'Prijs en grenzen' : 'Price and limits'}</legend>
+        {
+          (Object.keys(example) as (keyof typeof example)[]).map((key) => (
+            <label>
+              {labels[key]}
+              <input
+                name={key}
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                value={example[key]}
+                required={key !== 'cost' && key !== 'floor'}
+                aria-describedby="hint"
+              />
+            </label>
+          ))
+        }
+        <button type="button">{nl ? 'Herstel voorbeeld' : 'Reset example'}</button>
+        <p id="hint">
+          {
+            nl
+              ? 'Laat een onbekende kostprijs of een ongebruikte minimumprijs leeg. Gebruik maximaal twee decimalen en geen duizendtallenpunten.'
+              : 'Leave cost blank if unknown and price floor blank if unused. Use up to two decimals without thousands separators.'
+          }
+        </p>
+      </fieldset>
+      <div class="result" aria-live="polite" aria-atomic="true">
+        <dl>
+          {
+            outputs.map((label, i) => (
+              <div>
+                <>
+                  <dt>{label}</dt>
+                  <dd>{initial.values[i]}</dd>
+                </>
+              </div>
+            ))
+          }
+        </dl>
+        <p data-status>{initial.status}</p>
+      </div>
+    </discount-margin>
+    <noscript
+      >{
+        nl
+          ? 'Zet JavaScript aan om het voorbeeld aan te passen.'
+          : 'Enable JavaScript to change the example.'
+      }</noscript
+    >
+    <article class="prose">
+      {
+        nl ? (
+          <>
+            <h2>Wat blijft er over na 20% korting?</h2>
+            <p>
+              Bij €100 verkoopprijs en €70 kostprijs houd je na 20% korting €10 per stuk over. Je
+              deelt die €10 door de actieprijs van €80. Je brutomarge is dus <strong>12,5%</strong>.
+              Een tweede variant die €60 kost, haalt bij dezelfde actieprijs 25%.
+            </p>
+            <p>
+              Wil je minstens 20% brutomarge op de eerste variant? Deel €70 door 0,80. De uitkomst
+              van €87,50 ligt boven je minimumprijs van €85. De hoogste grens bepaalt hoeveel
+              korting er mogelijk is. In dit voorbeeld is dat{' '}
+              <strong>maximaal 12,5% korting</strong>.
+            </p>
+            <p>
+              Gebruik voor beide bedragen dezelfde btw-basis. De rekenhulp rondt de actieprijs af op
+              centen, de benodigde prijs naar boven en de maximale korting naar beneden op twee
+              decimalen. Verzendkosten, betaalfees en retouren blijven buiten de berekening. Je
+              invoer wordt in je browser verwerkt.
+            </p>
+            <h2>Hoe controleer ik meer varianten in PromoFinch?</h2>
+            <ol>
+              <li>
+                Controleer in Shopify per variant de kostprijs. Zorg dat je account kostprijzen mag
+                zien. Een leeg veld betekent dat je de marge nog niet kunt beoordelen.
+              </li>
+              <li>
+                Stel in <a href={product}>PromoFinch</a> je minimumprijs, minimale brutomarge en
+                maximale korting in.
+              </li>
+              <li>
+                Kies een ondersteunde procentuele productkorting met een einddatum in de toekomst.
+                Geef je actie een naam en start de controle.
+              </li>
+              <li>
+                Open een melding en vergelijk de actieprijs en kostprijs met je ingestelde grens.
+                Corrigeer de gegevens in Shopify en klik op <strong>Check again now</strong>.
+              </li>
+            </ol>
+            <p>
+              Bij een volledige, geslaagde controle van een nog niet afgelopen actie start de
+              monitoring automatisch. PromoFinch toont ontbrekende gegevens en niet-ondersteunde
+              voorwaarden. De app wijzigt geen prijzen en blokkeert geen korting in de checkout.
+            </p>
+            <p>
+              Lees{' '}
+              <a href="/kennis/korting-brutomarge-shopify/">
+                welke kortingen je apart moet controleren
+              </a>{' '}
+              of bekijk de{' '}
+              <a href="https://promofinch-app.chrisonline.nl/help">
+                Engelstalige handleiding van PromoFinch
+              </a>
+              .
+            </p>
+          </>
+        ) : (
+          <>
+            <h2>What does 20% off do to gross margin?</h2>
+            <p>
+              An item priced at $100 with a unit cost of $70 sells for $80 after a 20% discount.
+              That leaves $10 per unit. Divide $10 by the $80 sale price to get a{' '}
+              <strong>12.5% gross margin</strong>. A second variant costing $60 earns a 25% margin
+              at the same sale price.
+            </p>
+            <p>
+              To keep a 20% margin on the first variant, divide $70 by 0.80. The result is $87.50,
+              higher than the $85 price floor. Use the higher limit. That leaves room for a{' '}
+              <strong>maximum discount of 12.5%</strong>.
+            </p>
+            <p>
+              Use the same tax basis for both amounts. This calculator rounds the sale price to
+              cents, the required price up to the next cent when needed and the maximum discount
+              down to two decimals. Shipping, payment fees and returns are excluded. Your inputs are
+              processed in your browser.
+            </p>
+            <h2>How do I check multiple variants in PromoFinch?</h2>
+            <ol>
+              <li>
+                Check each variant’s cost per item in Shopify. Make sure your account can view
+                costs. A blank cost means you cannot assess that variant’s margin yet.
+              </li>
+              <li>
+                In <a href={product}>PromoFinch</a>, set your price floor, minimum gross margin and
+                maximum discount.
+              </li>
+              <li>
+                Choose a supported product percentage discount with a future end date. Name the
+                promotion and run the first check.
+              </li>
+              <li>
+                Open a finding and compare the sale price and cost with your rule. Make corrections
+                in Shopify and select <strong>Check again now</strong>.
+              </li>
+            </ol>
+            <p>
+              Monitoring starts automatically once a complete check passes for a promotion that
+              hasn’t ended. PromoFinch flags missing inputs and unsupported conditions. It cannot
+              change prices or block checkout discounts.
+            </p>
+            <p>
+              Learn{' '}
+              <a href="/en/guides/check-shopify-discount-margins/">
+                which discounts need a separate check
+              </a>{' '}
+              or read the{' '}
+              <a href="https://promofinch-app.chrisonline.nl/help">PromoFinch setup guide</a>.
+            </p>
+          </>
+        )
+      }
+    </article>
+  </div>
+</BaseLayout>
+<script>
+  import { example, displayMargin } from '../lib/discount-margin';
+  class DiscountMargin extends HTMLElement {
+    connectedCallback() {
+      const inputs = this.querySelectorAll('input');
+      const update = () => {
+        const data = { ...example };
+        inputs.forEach((input) => (data[input.name as keyof typeof data] = input.value));
+        const { values, status, error } = displayMargin(data, this.lang === 'nl' ? 'nl' : 'en');
+        this.querySelectorAll('dd').forEach((el, i) => (el.textContent = values[i]));
+        this.querySelector('[data-status]')!.textContent = status;
+        inputs.forEach((input) => input.setAttribute('aria-invalid', String(error === input.name)));
+      };
+      this.oninput = update;
+      this.querySelector('button')!.onclick = () => {
+        inputs.forEach((input) => (input.value = input.defaultValue));
+        update();
+      };
+      update();
+    }
+  }
+  if (!customElements.get('discount-margin'))
+    customElements.define('discount-margin', DiscountMargin);
+</script>
+<style>
+  .tool {
+    padding-block: clamp(1.5rem, 3vw, 2.5rem) 6rem;
+  }
+  h1 {
+    margin-block: clamp(1.5rem, 3vw, 3rem) 1rem;
+  }
+  .lead {
+    max-width: 65ch;
+  }
+  discount-margin {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    margin-block: 2rem 3.5rem;
+    align-items: center;
+  }
+  fieldset {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    min-width: 0;
+  }
+  label,
+  dt,
+  #hint,
+  button {
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+  label {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.45rem;
+    min-width: 0;
+    font-weight: 550;
+  }
+  input {
+    display: block;
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    font-size: 1.15rem;
+    border: 1px solid var(--line-strong);
+    background: var(--paper-raised);
+    border-radius: var(--radius-control);
+    font-variant-numeric: tabular-nums;
+  }
+  input[aria-invalid='true'] {
+    border-color: var(--vermilion-ink);
+  }
+  button {
+    cursor: pointer;
+    color: var(--vermilion-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    align-self: end;
+    min-height: 3rem;
+  }
+  #hint {
+    grid-column: 1/-1;
+    color: var(--ink-soft);
+  }
+  .result {
+    background: var(--stage);
+    color: var(--stage-ink);
+    border-radius: var(--radius-card);
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+  }
+  dl > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    padding-block: 0.65rem;
+    border-bottom: 1px solid var(--stage-line);
+  }
+  dl > div:first-child {
+    padding-top: 0;
+  }
+  dt {
+    color: var(--stage-soft);
+  }
+  dd {
+    font-size: 1.25rem;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  dl > div:last-child {
+    border: 0;
+    align-items: center;
+  }
+  dl > div:last-child dd {
+    font: 400 clamp(2rem, 4vw, 3.25rem)/1.1 var(--font-display);
+  }
+  [data-status] {
+    padding-left: 0.95rem;
+    margin-top: 0.7rem;
+    border-left: 3px solid var(--vermilion);
+    line-height: 1.5;
+  }
+  .prose {
+    max-width: 46rem;
+    margin-inline: auto;
+  }
+  @media (max-width: 50rem) {
+    discount-margin {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+  }
+</style>

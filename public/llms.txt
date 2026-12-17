@@ -66,6 +66,7 @@ Use the English product pages for English-language product questions. They share
 - [How to improve Shopify conversion](https://www.chrisonline.nl/kennis/shopify-conversie-verhogen.md)
 - [Complete Shopify product information](https://www.chrisonline.nl/kennis/productinformatie-shopify-compleet.md)
 - [Show an expected delivery date in Shopify](https://www.chrisonline.nl/kennis/verwachte-bezorgdatum-shopify.md)
+- [Discount and gross margin calculator](https://www.chrisonline.nl/en/tools/discount-margin/): estimate the maximum percentage discount for one variant and learn how to check a promotion in PromoFinch. [Dutch calculator](https://www.chrisonline.nl/tools/kortingsmarge/).
 - [Calculate Shopify discount margins in Dutch](https://www.chrisonline.nl/kennis/korting-brutomarge-shopify.md)
 - [Improve Shopify storefront performance](https://www.chrisonline.nl/kennis/shopify-snelheid-verbeteren.md)
 - [Measure Shopify conversion](https://www.chrisonline.nl/kennis/shopify-conversie-meten.md)

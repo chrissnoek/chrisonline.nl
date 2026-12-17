@@ -10,9 +10,11 @@ appName: 'PromoFinch'
 keyTakeaways:
   - 'Gross margin is calculated against the discounted selling price.'
   - 'A missing cost is an unknown input, not a zero cost.'
-  - 'Check discount coverage before approving a campaign baseline.'
+  - 'Check which products and buyers qualify before the sale.'
   - 'Monitor price and cost changes during the sale and compare prices afterward.'
 ---
+
+[Try the discount and gross margin calculator](/en/tools/discount-margin/) with your own numbers.
 
 ## Calculate the price after a percentage discount
 
@@ -59,13 +61,19 @@ The largest discount in that case is 10%.
 Use a consistent tax basis, a positive selling price and a target below 100%. Round a required
 minimum price up to the nearest cent where necessary, then check the actual discounted price.
 
-## Check missing costs and the discount's actual scope
+## How do I find Shopify variants missing a cost per item before a sale?
 
-A blank cost must stay visible. Treating it as zero produces an optimistic margin that has
-not been supported by data. Review the cost for each relevant variant, not just one example
-product.
+Export the products in the promotion as a Shopify product CSV. Filter the variant rows
+for a blank **Cost per item**. Use the SKU or the product handle and option values to
+identify each variant. Skip rows that only add an image. Check the flagged variants in
+Shopify and enter verified costs before running the margin check again.
 
-Also check which products and buyers the discount applies to, its dates and whether other
+Shopify explains [how to record cost per item for each variant](https://help.shopify.com/en/manual/products/details/product-pricing/cost-per-item).
+Changing a cost today does not update the cost recorded on earlier orders.
+
+## Which products and buyers qualify for the discount?
+
+Check which products and buyers the discount applies to, its dates and whether other
 discounts can combine with it. Shopify's
 [discount combination documentation](https://help.shopify.com/en/manual/discounts/discount-combinations)
 explains why checkout behavior needs its own review. A simple calculation cannot represent
@@ -95,8 +103,8 @@ legal price compliance.
 
 ## Monitor the campaign and its ending
 
-After reviewing a complete supported check, you can approve starting values as a campaign
-baseline in PromoFinch. During the sale, review new findings when a price, cost or discount
+When a complete check passes before the promotion ends, PromoFinch saves the starting
+prices and starts monitoring automatically. Review new findings when a price, cost or discount
 changes. Afterward, compare selling and compare-at prices against the approved starting
 values, and investigate differences in Shopify.
 
@@ -109,7 +117,7 @@ Do not assume that every crossed-out price implies the same discount calculation
 2. Confirm usable product costs and the base currency.
 3. Record minimum price, minimum estimated gross margin and maximum discount rules.
 4. Review unsupported discounts and missing inputs.
-5. Calculate supported scenarios and resolve findings before approving the baseline.
+5. Calculate supported scenarios and resolve findings before the sale.
 6. Review changes during the sale and compare prices when it ends.
 
 See [PromoFinch's supported discount checks and installation link](/en/shopify-apps/promofinch/).

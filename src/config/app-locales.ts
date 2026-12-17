@@ -1,6 +1,7 @@
 export type AppLocale = 'nl' | 'en';
 
 export const APP_LANGUAGE_PAGES = [
+  { nl: '/tools/kortingsmarge/', en: '/en/tools/discount-margin/' },
   { nl: '/shopify-apps/', en: '/en/shopify-apps/' },
   { nl: '/werk/specfinch/', en: '/en/shopify-apps/specfinch/' },
   { nl: '/werk/promofinch/', en: '/en/shopify-apps/promofinch/' },

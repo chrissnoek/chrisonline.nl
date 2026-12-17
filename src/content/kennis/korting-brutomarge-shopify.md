@@ -23,6 +23,8 @@ faqs:
     answer: 'Nee. PromoFinch laat je de afwijking en de berekening zien. Je past de actie zelf in Shopify aan.'
 ---
 
+[Bereken je actieprijs, brutomarge en maximale korting](/tools/kortingsmarge/) met je eigen bedragen.
+
 ## Wat doet 20% korting met je marge?
 
 Neem de huidige verkoopprijs, de kostprijs per variant en het kortingspercentage. Reken in
@@ -64,6 +66,17 @@ werkelijke actieprijs opnieuw. Deze berekening gebruikt een positieve verkooppri
 gewenste marge kleiner dan 100%. Verzendkosten, betaalfees en andere bedrijfskosten kunnen
 het uiteindelijke resultaat verder beïnvloeden.
 
+## Hoe vind je varianten zonder kostprijs vóór de actie?
+
+Exporteer de producten uit je actie als CSV uit Shopify. Filter de variantregels op een
+lege waarde in **Cost per item**. Controleer per maat of kleur de SKU of de optiegegevens.
+Laat regels die alleen een extra afbeelding bevatten buiten beschouwing. Een ingevulde nul
+en een leeg veld hebben een andere betekenis.
+
+Controleer de gevonden varianten in Shopify en vul alleen bekende kosten in. Shopify legt uit
+[waar je de kostprijs per variant vastlegt](https://help.shopify.com/nl/manual/products/details/product-pricing/cost-per-item).
+Een nieuwe kostprijs verandert de kosten van eerdere bestellingen niet.
+
 ## Hoe controleer je de hele actie in Shopify?
 
 Maak voor een losse actie een lijst met één regel per variant. Noteer prijs, kostprijs,
@@ -74,7 +87,8 @@ een van de grenzen komen. Test ook wat er gebeurt als klanten kortingen mogen
 Voor terugkerende controles heb ik [PromoFinch](/werk/promofinch/) gebouwd. Je kunt er
 ondersteunde procentuele productkortingen mee toetsen aan je prijs- en margegrenzen.
 De app toont ontbrekende kostprijzen en voorwaarden die buiten de berekening vallen.
-Na je eerste controle kun je de uitgangswaarden vastleggen en wijzigingen tijdens de actie volgen.
+Zodra de volledige controle slaagt en de actie nog loopt of gepland staat, begint
+PromoFinch automatisch de prijzen te volgen.
 
 De berekening van de maximale korting hierboven kun je zelf gebruiken om de actie te ontwerpen.
 PromoFinch controleert de gekozen korting. Je blijft zelf verantwoordelijk voor aanpassingen
