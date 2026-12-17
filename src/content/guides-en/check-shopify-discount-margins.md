@@ -4,7 +4,7 @@ description: 'Calculate the gross margin after a Shopify percentage discount, ch
 intro: 'A discount percentage is not a margin percentage. Calculate the selling price first, then compare the estimated gross margin with the rule your team chose.'
 answer: 'For a supported percentage discount, multiply selling price by one minus the discount rate. Estimated gross margin is discounted price minus product cost, divided by discounted price, times 100. Check missing costs, product scope and discount coverage before treating a promotion check as passed.'
 pubDate: 2026-10-13
-updatedDate: 2026-10-13
+updatedDate: 2026-12-17
 appId: 'promofinch'
 appName: 'PromoFinch'
 keyTakeaways:
@@ -48,6 +48,16 @@ It is not 30%, which would describe the margin before this discount.
 
 The thresholds are your team's choices. This example does not recommend a universal price
 floor or margin target.
+
+## How much can I discount an item and still keep a 20% gross margin?
+
+Divide the unit cost by one minus your target margin as a decimal. For a $70 item cost and
+a 20% target, the lowest selling price is **$70 ÷ 0.80 = $87.50**. On a $100 item, that leaves
+room for a 12.5% discount. If your separate price floor is $90, use the higher price of $90.
+The largest discount in that case is 10%.
+
+Use a consistent tax basis, a positive selling price and a target below 100%. Round a required
+minimum price up to the nearest cent where necessary, then check the actual discounted price.
 
 ## Check missing costs and the discount's actual scope
 

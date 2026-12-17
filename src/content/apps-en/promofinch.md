@@ -3,7 +3,7 @@ title: 'PromoFinch: Shopify Discount Margin Checker'
 description: 'Check Shopify percentage discounts against price and gross-margin limits. Monitor campaign changes and review missing costs with read-only PromoFinch.'
 heroTitle: 'Check Shopify discount prices & margins.'
 intro: 'PromoFinch checks supported percentage discounts against your price floor and estimated gross-margin limits. Review missing costs and monitor changes during your sale.'
-updatedDate: 2026-10-13
+updatedDate: 2026-12-17
 relatedGuide: 'check-shopify-discount-margins'
 tagline: 'Check discount prices and estimated gross margins before your sale.'
 audience: 'Shopify teams running recurring promotions with available product costs and their own price or gross-margin limits.'
@@ -17,35 +17,28 @@ galleryAlts:
   - 'PromoFinch rules for minimum price, minimum estimated gross margin, maximum discount and a required usable product cost.'
 ---
 
-## Check Shopify discount prices before a campaign starts
+## Which Shopify variants fall below my price floor after a 20% discount?
 
-A promotion may start within your chosen limits and change when someone edits a product price,
-cost or discount. A single spreadsheet check before launch cannot show every later change.
+PromoFinch checks supported percentage discounts against a minimum selling price and an
+estimated gross margin you choose. It shows the inputs behind each finding, so you can
+review individual variants before a sale.
 
-PromoFinch brings supported discount calculations and your own rules together. It highlights
-detectable pricing risks for review before and during a campaign. You remain in control of
-every correction in Shopify.
+Take two sizes of a jacket that both sell for $100. A 20% discount brings each down to $80.
+If your price floor is $85, both sizes fall below it. Their margins tell a different story.
 
-## Set your price floor and estimated gross-margin limits
+- **Small costs $60.** The $20 left on an $80 sale gives an estimated gross margin of 25%.
+- **Medium costs $70.** The $10 left on an $80 sale gives an estimated gross margin of 12.5%.
 
-Define a minimum selling price, minimum estimated gross margin and maximum discount. Check a
-supported Shopify percentage discount or a manually selected product scope against those rules.
-The report shows findings and the product costs and inputs behind each calculation.
+Only medium falls below a 20% margin threshold. If a third size has no recorded cost, its margin
+is unknown. PromoFinch flags missing costs for review.
 
-For example, if the calculated discounted price falls below your own price floor, PromoFinch
-shows that finding and the inputs used. Missing costs and unsupported conditions remain visible
-rather than being treated as a successful calculation.
+## How do I check a campaign before it goes live?
 
-## A 20% discount can leave a 12.5% gross margin
-
-Illustrative example: a product priced at $100 with a $70 product cost receives a supported
-20% discount. The calculated selling price is $80. Estimated gross margin is
-($80 − $70) ÷ $80 × 100 = **12.5%**. With a $85 price floor or a 20% minimum gross-margin
-rule, this example produces a finding. These are example inputs, not merchant results.
-
-Missing cost is not treated as a zero cost. Check scope and coverage before relying on a
-report: an unsupported discount is not a passed discount. The [discount margin guide](/en/guides/check-shopify-discount-margins/)
-explains the calculation, missing costs and a practical campaign checklist.
+Set your minimum price, minimum estimated gross margin and maximum discount. Select a supported
+Shopify discount or choose the products to check. Review missing costs and unsupported conditions
+alongside the price and margin findings. Use the
+[discount margin guide](/en/guides/check-shopify-discount-margins/) to check the arithmetic or
+work out how much room you have to discount a variant.
 
 ## Monitor changes during and after a promotion
 

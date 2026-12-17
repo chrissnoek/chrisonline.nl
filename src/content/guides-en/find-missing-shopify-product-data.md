@@ -4,7 +4,7 @@ description: 'A practical Shopify product data audit: check missing SKUs and bar
 intro: 'Start with the fields your catalog actually needs. A blank value matters when a product page, supplier workflow or integration depends on it.'
 answer: 'Export Shopify products to inspect SKU and barcode columns, then review required product and variant metafields separately. Define which fields are required for each product group, record existing gaps, and repeat the same checks after imports or bulk edits.'
 pubDate: 2026-10-13
-updatedDate: 2026-10-13
+updatedDate: 2026-12-17
 appId: 'specfinch'
 appName: 'SpecFinch'
 keyTakeaways:
@@ -29,6 +29,10 @@ which fields need a minimum text length.
 Export the relevant Shopify products and open the CSV in a spreadsheet. Preserve an original
 copy. Filter the SKU and barcode columns for blanks, keeping the product handle and variant
 options beside each row so you can locate the right variant.
+
+When comparing two exports, match variants by a stable identifier. If the SKU itself may be
+blank, use the product handle and variant options where those stayed unchanged. Keep barcodes
+as text so the spreadsheet preserves leading zeros. Exclude rows used only for extra images.
 
 A product can have several variants. A complete first row does not mean every variant has the
 identifier it needs. Review the export as variant rows, and send the list to the responsible

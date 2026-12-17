@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import Icon from './Icon.astro';
 import { appName } from '../lib/shopify-apps';
-import { withUtm } from '../utils/utm';
+import { withAppStoreUtm } from '../utils/utm';
 import { englishAppPath } from '../lib/english-apps';
 import type { AppLocale } from '../config/app-locales';
 
@@ -14,7 +14,8 @@ interface Props {
 }
 const { apps, lang = 'nl', translations = {} } = Astro.props;
 const english = lang === 'en';
-const hrefFor = (id: string) => (english ? englishAppPath(id) : `/werk/${id}`);
+const placement = Astro.url.pathname === '/' ? 'home' : `app_directory_${lang}`;
+const hrefFor = (id: string) => (english ? englishAppPath(id) : `/werk/${id}/`);
 ---
 
 <div class="app-grid">
@@ -58,7 +59,7 @@ const hrefFor = (id: string) => (english ? englishAppPath(id) : `/werk/${id}`);
             </a>
             {app.data.url && (
               <a
-                href={withUtm(app.data.url)}
+                href={withAppStoreUtm(app.data.url, app.id, placement)}
                 target="_blank"
                 rel="noopener"
                 class="link-arrow link-arrow--up app-card__store"

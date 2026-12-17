@@ -1,8 +1,8 @@
 ---
-title: 'PromoFinch: Shopify-kortingen en brutomarges controleren'
-heroTitle: 'PromoFinch controleert je sale.'
+title: 'PromoFinch | Brutomarge en actieprijzen in Shopify controleren'
+heroTitle: 'Wat blijft er over na 20% korting?'
 client: 'Chris Online'
-summary: 'Controleer ondersteunde Shopify-percentagekortingen op prijs- en brutomargegrenzen. PromoFinch volgt campagnewijzigingen en maakt ontbrekende kosten en onzekere kortingslogica zichtbaar.'
+summary: 'PromoFinch laat vóór je Shopify-actie zien welke varianten onder je minimumprijs of margegrens komen. De app controleert ondersteunde procentuele kortingen.'
 role: 'Productstrategie, design & development'
 skills:
   - Shopify app-development
@@ -13,7 +13,7 @@ skills:
 cover: '../../assets/projects/promofinch/monitoring.png'
 coverAlt: 'PromoFinch met een actieve campagnemonitor, goedgekeurde startwaarden en de resultaten van een controle in een testwinkel.'
 pubDate: 2026-10-06
-updatedDate: 2026-10-13
+updatedDate: 2026-12-17
 order: -1
 url: 'https://apps.shopify.com/promoproof-3'
 urlLabel: 'Bekijk in de Shopify App Store'
@@ -45,43 +45,38 @@ gallery:
     alt: 'De prijsregels in PromoFinch met een minimale prijs, minimale brutomarge, maximale korting en een vereiste bruikbare productkostprijs.'
     url: 'PromoFinch · Eigen prijsregels'
 relatedKnowledge:
+  - title: 'Hoeveel korting kun je geven met behoud van je brutomarge?'
+    href: '/kennis/korting-brutomarge-shopify/'
   - title: 'Engelse gids: kortingsprijzen en brutomarges in Shopify controleren'
     href: '/en/guides/check-shopify-discount-margins/'
   - title: 'Shopify-conversie meten: bepaal wat een verandering werkelijk oplevert'
     href: '/kennis/shopify-conversie-meten'
 ---
 
-## Waarom ik PromoFinch bouwde
+## Welke Shopify-app controleert mijn brutomarge vóór een kortingsactie?
 
-Een kortingscampagne begint vaak met een eenvoudige afspraak: deze producten krijgen korting,
-maar de verkoopprijs en brutomarge moeten binnen de gekozen grenzen blijven. Tijdens de campagne
-kunnen productprijzen, kostprijzen en kortingsinstellingen veranderen. Een handmatige controle
-voor de start ziet die latere wijzigingen niet.
+**PromoFinch** rekent per variant uit wat een ondersteunde procentuele productkorting doet met
+je verkoopprijs en geschatte brutomarge. Je stelt zelf je minimumprijs, minimale brutomarge
+en maximale korting in. Bij elke afwijking zie je met welke waarden de app heeft gerekend.
 
-PromoFinch brengt de relevante invoer bij elkaar. De app kijkt naar je eigen regels en laat zien
-welke prijs- of margerisico’s binnen de ondersteunde kortingslogica te berekenen zijn. Het team
-blijft verantwoordelijk voor de beoordeling en voor wijzigingen in Shopify.
+## Welke varianten komen bij 20% korting onder mijn grens?
 
-## Shopify-kortingen controleren vóór een sale
+Stel dat twee maten van een jas allebei €100 kosten. Met 20% korting wordt de actieprijs voor
+beide maten €80. Je wilt minstens 20% brutomarge overhouden.
 
-Je stelt een minimale verkoopprijs, minimale geschatte brutomarge en maximale korting in.
-Vervolgens controleer je een ondersteunde Shopify-percentagekorting of een handmatig gekozen
-productscope. Het rapport toont bevindingen, de gebruikte productkosten en de invoer achter iedere
-berekening. Ontbrekende kosten of niet-ondersteunde voorwaarden blijven zichtbaar.
+- **Maat S kost je €60.** Van €80 blijft €20 over. De geschatte brutomarge is 25% en ligt boven je grens.
+- **Maat M kost je €70.** Van €80 blijft €10 over. De geschatte brutomarge is 12,5% en ligt onder je grens.
 
-De app ondersteunt een afgebakende groep basiskortingen met kortingscodes en automatische
-productpercentagekortingen. Andere constructies worden niet zomaar doorgerekend. Kortingen met
-een actieve of geplande Shopify Rollout vallen buiten de ondersteunde controle.
+Stel je ook een minimumprijs van €85 in, dan vallen **beide** maten onder je prijsgrens.
+Ontbreekt een kostprijs, dan meldt de app dat je de marge nog niet kunt beoordelen. Je kunt
+[de maximale korting per variant zelf narekenen](/kennis/korting-brutomarge-shopify/).
 
-## Rekenvoorbeeld: korting en brutomarge
+## Welke kortingen kan ik controleren?
 
-Bij een voorbeeldprijs van €100, productkosten van €70 en 20% korting is de berekende
-verkoopprijs €80. De geschatte brutomarge is (€80 − €70) ÷ €80 × 100 = **12,5%**.
-Een eigen bodemprijs van €85 of minimale brutomarge van 20% levert in dit voorbeeld een
-bevinding op. Het zijn illustratieve invoerwaarden, geen resultaten van een klant.
-
-Ontbrekende kosten worden niet als nul behandeld. Een niet-ondersteunde korting is geen
-geslaagde controle: controleer altijd de scope en dekking van het rapport.
+PromoFinch ondersteunt een deel van de procentuele Shopify-kortingscodes en automatische
+procentuele productkortingen. Kortingen met een actieve of geplande Shopify Rollout vallen
+erbuiten. Het rapport laat zien welke voorwaarden buiten de berekening vallen. Controleer die
+apart voordat je de actie start.
 
 ## Een campagne volgen en prijzen achteraf vergelijken
 
@@ -132,11 +127,8 @@ kortingslogica. Het is geen garantie op winst of op juridische prijscompliance.
 Via de [officiële Shopify App Store-listing](https://apps.shopify.com/promoproof-3).
 Daar vind je de actuele prijs, proefperiode en installatie. De app-interface is Engelstalig.
 
-## Van productafbakening tot live Shopify-app
+## Hulp bij je eerste actie
 
-Ik ontwierp en bouwde het product van de prijsregels en controlelogica tot de embedded
-beheerinterface, campagnemonitoring, exports en meldingen. De screenshots op deze pagina komen
-uit een echte testwinkel en laten controlevoorbeelden zien.
-
-PromoFinch is sinds 6 oktober 2026 publiek beschikbaar in de Shopify App Store. De functionaliteit
-is aantoonbaar; omzetgroei, vermeden margeverlies en conversiewinst zijn geen geclaimde resultaten.
+Ik ben Chris Snoek, de maker van PromoFinch. Heb je een vraag over een kortingsregel of over
+een ontbrekende kostprijs? [Stuur me je vraag](/contact/). De beelden op deze pagina komen uit
+een Shopify-testwinkel.

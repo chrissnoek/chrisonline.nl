@@ -5,7 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../Icon.astro';
 import Breadcrumbs from '../Breadcrumbs.astro';
 import CtaBand from '../CtaBand.astro';
-import { withUtm } from '../../utils/utm';
+import { withAppStoreUtm } from '../../utils/utm';
 import { appName } from '../../lib/shopify-apps';
 import { breadcrumbLd } from '../../lib/seo';
 import { SITE } from '../../config/site';
@@ -66,7 +66,7 @@ const crumbs = [
             {
               data.url && (
                 <a
-                  href={withUtm(data.url)}
+                  href={withAppStoreUtm(data.url, entry.id, 'app_page_nl')}
                   target="_blank"
                   rel="noopener"
                   class="btn btn--ink btn--up"

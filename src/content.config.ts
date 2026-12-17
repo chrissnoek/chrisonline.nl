@@ -166,7 +166,7 @@ const englishGuides = defineCollection({
     answer: z.string(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date(),
-    appId: z.enum(['specfinch', 'promofinch']),
+    appId: z.enum(['specfinch', 'promofinch', 'delivery-promise-nl']),
     appName: z.string(),
     keyTakeaways: z.array(z.string()).min(2).max(6),
   }),

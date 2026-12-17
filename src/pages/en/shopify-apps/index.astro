@@ -10,7 +10,7 @@ const apps = await getEnglishApps();
 const translations = Object.fromEntries(apps.map((app) => [app.project.id, app.translation.data]));
 const url = `${SITE.url}/en/shopify-apps/`;
 const description =
-  'Discover SpecFinch for Shopify product data monitoring and PromoFinch for discount and gross-margin checks. Independent apps by Chris Snoek, Chris Online.';
+  'Shopify apps for product data checks, estimated delivery dates and promotion margins. Independently built and supported by Chris Online.';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -34,7 +34,7 @@ const jsonLd = {
 
 <BaseLayout
   lang="en"
-  title="Shopify Apps for Product Data & Promotion Checks"
+  title="Shopify Apps for Catalogs, Delivery & Promotions"
   description={description}
   jsonLd={[jsonLd]}
   markdown="/en/shopify-apps.md"
@@ -44,8 +44,8 @@ const jsonLd = {
       <header class="apps-page__hero">
         <h1 class="display-xl enter-up">Focused Shopify apps.<br />Built for daily work.</h1>
         <p class="lead enter-up" style="--enter-delay: 0.1s">
-          Monitor required product data and check promotion prices. Independent apps designed and
-          built by Chris Snoek.
+          Check product data and promotion margins, or show customers an expected delivery date.
+          Independent apps built by Chris Snoek.
         </p>
       </header>
 
@@ -60,7 +60,7 @@ const jsonLd = {
 
       <section class="apps-page__choice" aria-labelledby="choice-heading">
         <div class="apps-page__choice-copy lift-in">
-          <h2 id="choice-heading" class="display-md">Start with the problem you need to check.</h2>
+          <h2 id="choice-heading" class="display-md">Start with what your store needs.</h2>
           <p class="lead">Each app has a defined job and can be installed independently.</p>
           <dl class="rows apps-page__list">
             <div>
@@ -85,11 +85,18 @@ const jsonLd = {
                 limits, then monitor campaign changes.
               </dd>
             </div>
+            <div>
+              <dt>
+                <a href="/en/shopify-apps/delivery-promise-nl/" class="link-arrow">
+                  Delivery Promise NL <Icon name="arrowRight" size={17} />
+                </a>
+              </dt>
+              <dd>
+                Show an expected delivery date near the buy button using your Dutch workdays, order
+                cutoffs and holidays.
+              </dd>
+            </div>
           </dl>
-          <p class="apps-page__limits">
-            Both apps are read-only. Your team reviews findings and makes corrections in Shopify.
-            Their product pages explain supported checks and limits.
-          </p>
         </div>
         <div class="apps-page__help surface surface--deep reveal-up">
           <h3 class="display-sm">Support from the person who built it.</h3>
@@ -101,13 +108,14 @@ const jsonLd = {
           </a>
           <p class="meta">
             Install through the Shopify App Store. Each listing has current pricing and trial
-            details. Both app interfaces are in English.
+            details. Delivery Promise NL supports Dutch and English. SpecFinch and PromoFinch are in
+            English.
           </p>
         </div>
       </section>
 
       <section class="apps-page__guides reveal-up" aria-labelledby="guides-heading">
-        <h2 id="guides-heading" class="display-md">Understand the check before choosing an app.</h2>
+        <h2 id="guides-heading" class="display-md">Try the workflow before choosing an app.</h2>
         <dl class="rows apps-page__list">
           <div>
             <dt>
@@ -127,6 +135,14 @@ const jsonLd = {
               </a>
             </dt>
             <dd>A worked calculation, missing costs and a campaign review checklist.</dd>
+          </div>
+          <div>
+            <dt>
+              <a href="/en/guides/show-estimated-delivery-date-shopify/" class="link-arrow">
+                Show an estimated delivery date on Shopify <Icon name="arrowRight" size={17} />
+              </a>
+            </dt>
+            <dd>A cutoff and holiday example to test on your product page.</dd>
           </div>
         </dl>
       </section>
@@ -181,11 +197,6 @@ const jsonLd = {
   .apps-page__list dd {
     max-width: 44rem;
     margin-top: 0.2rem;
-    color: var(--ink-soft);
-  }
-  .apps-page__limits {
-    max-width: 44rem;
-    margin-top: 1.75rem;
     color: var(--ink-soft);
   }
 

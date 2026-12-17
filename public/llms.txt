@@ -3,7 +3,7 @@
 > Chris Online is de zelfstandige praktijk van Chris Snoek, GEO-specialist en developer in Volendam, Noord-Holland. Chris helpt Nederlandse bedrijven en webshops met AI-vindbaarheid, technische SEO, productinformatie en Shopify-development.
 
 Canonical website: https://www.chrisonline.nl/
-Languages: Dutch (nl-NL) for services and portfolio; English for SpecFinch and PromoFinch product pages.
+Languages: Dutch (nl-NL) for services and portfolio; Dutch and English for the Shopify app product pages.
 Contact: info@chrisonline.nl
 Location: Volendam, Noord-Holland, Netherlands
 Service area: Noord-Holland and the rest of the Netherlands; collaboration can be fully remote.
@@ -49,14 +49,16 @@ Service area: Noord-Holland and the rest of the Netherlands; collaboration can b
 
 ## English Shopify app pages
 
-- [Shopify Apps in English](https://www.chrisonline.nl/en/shopify-apps/): independent apps for Shopify product data monitoring and promotion checks, with English interfaces and product information.
+- [Shopify Apps in English](https://www.chrisonline.nl/en/shopify-apps/): independent apps for product data, promotion checks and estimated delivery dates.
 - [SpecFinch](https://www.chrisonline.nl/en/shopify-apps/specfinch/): monitor required product fields and existing metafields; distinguish new catalog gaps from existing cleanup. The app reads product data without editing it.
 - [PromoFinch](https://www.chrisonline.nl/en/shopify-apps/promofinch/): check supported Shopify percentage discounts against price and estimated gross-margin limits and monitor campaign changes. The app is read-only.
+- [Delivery Promise NL](https://www.chrisonline.nl/en/shopify-apps/delivery-promise-nl/): show estimated delivery dates using Dutch workdays, order cutoffs, holidays and product rules.
 - [English app catalog in Markdown](https://www.chrisonline.nl/en/shopify-apps.md)
 - [SpecFinch in English Markdown](https://www.chrisonline.nl/en/shopify-apps/specfinch.md)
 - [PromoFinch in English Markdown](https://www.chrisonline.nl/en/shopify-apps/promofinch.md)
+- [Delivery Promise NL in English Markdown](https://www.chrisonline.nl/en/shopify-apps/delivery-promise-nl.md)
 
-Use the English product pages for English-language product questions. They share launch dates, installation links and screenshots with the Dutch cases. Delivery Promise NL remains in the Dutch product catalog.
+Use the English product pages for English-language product questions. They share launch dates, installation links and screenshots with the Dutch cases.
 - [Knowledge base index in Markdown](https://www.chrisonline.nl/kennis.md)
 
 ## Shopify knowledge guides in Markdown
@@ -64,6 +66,7 @@ Use the English product pages for English-language product questions. They share
 - [How to improve Shopify conversion](https://www.chrisonline.nl/kennis/shopify-conversie-verhogen.md)
 - [Complete Shopify product information](https://www.chrisonline.nl/kennis/productinformatie-shopify-compleet.md)
 - [Show an expected delivery date in Shopify](https://www.chrisonline.nl/kennis/verwachte-bezorgdatum-shopify.md)
+- [Calculate Shopify discount margins in Dutch](https://www.chrisonline.nl/kennis/korting-brutomarge-shopify.md)
 - [Improve Shopify storefront performance](https://www.chrisonline.nl/kennis/shopify-snelheid-verbeteren.md)
 - [Measure Shopify conversion](https://www.chrisonline.nl/kennis/shopify-conversie-meten.md)
 
@@ -72,6 +75,7 @@ Use the English product pages for English-language product questions. They share
 - [English practical Shopify guides](https://www.chrisonline.nl/en/guides/)
 - [Find missing Shopify product data](https://www.chrisonline.nl/en/guides/find-missing-shopify-product-data/): manual SKU, barcode and metafield audit; product CSV limitations and baseline workflow. [Markdown](https://www.chrisonline.nl/en/guides/find-missing-shopify-product-data.md).
 - [Check Shopify discount margins](https://www.chrisonline.nl/en/guides/check-shopify-discount-margins/): worked estimated gross-margin calculation, missing costs, supported coverage and campaign checklist. [Markdown](https://www.chrisonline.nl/en/guides/check-shopify-discount-margins.md).
+- [Show an estimated delivery date on Shopify](https://www.chrisonline.nl/en/guides/show-estimated-delivery-date-shopify/): order cutoff and Dutch holiday example, product-page placement and theme preview. [Markdown](https://www.chrisonline.nl/en/guides/show-estimated-delivery-date-shopify.md).
 
 ## Important factual boundaries
 

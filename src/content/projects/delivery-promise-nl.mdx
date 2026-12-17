@@ -1,8 +1,8 @@
 ---
-title: 'Delivery Promise NL: bezorgdatum op je Shopify-productpagina'
-heroTitle: 'Een bezorgdatum met Nederlandse werkdagen.'
+title: 'Delivery Promise NL | Bezorgdatum met Nederlandse feestdagen'
+heroTitle: 'Wanneer bezorg je rond de feestdagen?'
 client: 'Chris Online'
-summary: 'Een Shopify-app die een verwachte bezorgdatum of -periode op productpagina’s toont, berekend met Nederlandse werkdagen, cutoffs, feestdagen en productregels.'
+summary: 'Delivery Promise NL toont de verwachte bezorgdatum op je Shopify-productpagina. De app rekent met besteltijden, werkdagen en Nederlandse feestdagen.'
 role: 'Productstrategie, design & development'
 skills:
   - Shopify app-development
@@ -10,9 +10,9 @@ skills:
   - E-commerce UX
   - React
 cover: '../../assets/projects/delivery-promise-nl/preview.png'
-coverAlt: 'De deterministische preview van Delivery Promise NL met een verwachte bezorgperiode en uitleg van de berekening.'
+coverAlt: 'Delivery Promise NL toont de verwachte bezorgperiode en legt uit hoe die is berekend.'
 pubDate: 2026-09-02
-updatedDate: 2026-10-13
+updatedDate: 2026-12-17
 order: 1
 url: 'https://apps.shopify.com/delivery-promise-nl'
 urlLabel: 'Bekijk in de Shopify App Store'
@@ -21,7 +21,7 @@ placeholder: false
 projectType: 'shopify-app'
 application:
   name: 'Delivery Promise NL'
-  tagline: 'Geef klanten een concrete verwachte bezorgdatum.'
+  tagline: 'Laat klanten zien wanneer je de bezorging verwacht.'
   audience: 'Shopify-webshops die aan Nederlandse klanten verkopen en hun levertijd op productpagina’s willen verduidelijken.'
   features:
     - 'Verwachte bezorgdatum of periode op de productpagina'
@@ -38,8 +38,8 @@ highlights:
   - title: 'Het doel'
     description: 'De leveringsverwachting vóór de koopknop concreter maken, zonder een bezorggarantie te suggereren.'
 relatedKnowledge:
-  - title: 'Verwachte bezorgdatum tonen in Shopify: van levertijd naar duidelijke datum'
-    href: '/kennis/verwachte-bezorgdatum-shopify'
+  - title: 'Verwachte bezorgdatum in Shopify rond weekenden en feestdagen'
+    href: '/kennis/verwachte-bezorgdatum-shopify/'
   - title: 'Shopify-conversie verhogen: begin bij de twijfels vóór de koopknop'
     href: '/kennis/shopify-conversie-verhogen'
 gallery:
@@ -57,41 +57,38 @@ gallery:
     url: 'Shopify thema-editor · Mobiel'
 ---
 
-## Waarom ik Delivery Promise NL bouwde
+## Welke Shopify-app houdt rekening met Nederlandse feestdagen?
 
-Op een productpagina beantwoordt de prijs maar één deel van de koopvraag. Een bezoeker wil ook
-weten wanneer het product ongeveer aankomt. Alleen “voor 16:00 besteld” tonen is vaak te mager:
-weekenden, feestdagen, verwerking en afwijkende producten bepalen samen wat realistisch is.
+Met **Delivery Promise NL** kun je Nederlandse feestdagen en eigen sluitingsdagen uitsluiten bij
+het berekenen van de verwachte bezorgdatum. Een klant ziet op de productpagina een datum of
+periode, bijvoorbeeld “Verwacht op maandag 28 december”. Je kiest zelf op welke dagen je werkt.
 
-Delivery Promise NL vertaalt dat werkschema naar een concrete verwachte datum of periode, precies
-op de plek waar de klant de aankoop overweegt.
+### Wat ziet een klant die vlak voor kerst bestelt?
 
-## Wat de app doet
+Ik heb de rekenregels van de app getest met een voorbeeldschema. De winkel werkt van maandag
+tot en met vrijdag en verzendt bestellingen van vóór 16.00 uur nog dezelfde dag. De transporttijd
+is één werkdag. Beide kerstdagen zijn uitgesloten en de tijdzone is Europe/Amsterdam.
 
-De merchant configureert één werkschema (standaard Europe/Amsterdam) met werkdagen, dagelijkse cutoffs,
-verwerkingstijd, transporttijd, Nederlandse feestdagen en eigen sluitingsdagen. Voor afwijkende
-producten zijn maximaal 25 regels op producthandle, tag of leverancier mogelijk.
+- **Donderdag 24 december 2026 om 15.59 uur** valt nog binnen de besteltijd. De verwachte bezorgdatum is maandag 28 december. Eerste kerstdag valt op vrijdag en daarna is het weekend.
+- **Dezelfde donderdag om 16.00 uur** telt al mee voor de volgende werkdag. De winkel verzendt volgens dit schema op maandag 28 december. De klant ziet dinsdag 29 december als verwachte bezorgdatum.
 
-Een deterministische preview laat voor een gekozen tijdstip en productcontext exact zien welke
-regel is toegepast. Na controle publiceert de merchant de configuratie en plaatst een verplaatsbaar
-Online Store 2.0-appblok in het producttemplate.
+De vervoerder kan in de praktijk van dit schema afwijken. In de
+[gids over bezorgdatums](/kennis/verwachte-bezorgdatum-shopify/) lees je hoe je deze test met
+je eigen werkdagen en sluitingsdagen herhaalt.
 
-- Nederlandse of Engelse tekst op de productpagina
-- Verwachte datum of periode, geen bezorggarantie
-- Product-, tag- en leveranciersregels voor afwijkende doorlooptijden
-- Geen product-, klant-, order-, voorraad- of trackinggegevens ophalen via de Admin API; het appblok gebruikt handle, tags en leverancier uit de productpagina voor de regelkeuze
-- Geen automatische wijziging van themabestanden
+## Hoe stel je de bezorgdatum in?
 
-## Nederlandse feestdagen, cutoffs en productuitzonderingen
+1. Kies je tijdzone, werkdagen en uiterste besteltijd per dag. Vul de verwerkingstijd en de transporttijd apart in.
+2. Controleer de voorgeselecteerde Nederlandse feestdagen. Vink dagen uit waarop je wel werkt. Voeg eigen sluitingsdagen toe, bijvoorbeeld voor een voorraadtelling.
+3. Test in de voorvertoning een bestelling vóór en op de uiterste besteltijd. Je ziet welke regel de app gebruikt.
+4. Publiceer je instellingen en plaats het appblok bij de koopknop via de thema-editor. Je kunt de tekst in het Nederlands of Engels tonen.
 
-Je kunt Nederlandse feestdagen inschakelen en eigen sluitingsdagen toevoegen. Het ingestelde
-werkschema wordt gebruikt bij de besteldag, verwerking en transport. Een bestelling precies op
-de cutoff telt als na de cutoff. De preview laat zien hoe die keuzes de verwachte uitkomst
-veranderen, ook rond weekenden en sluitingsdagen.
+## Wat als één product langer nodig heeft?
 
-Bij meerdere uitzonderingen gebruikt de app eerst de producthandle, daarna de eerste passende
-tagregel, daarna de leverancier en ten slotte het standaardschema. Controleer die volgorde in
-de preview voordat je publiceert.
+Voor bijvoorbeeld een gegraveerd artikel kun je extra verwerkingstijd instellen. Je hebt ruimte
+voor maximaal 25 uitzonderingen. Een regel voor een specifiek product heeft voorrang. Daarna kijkt de
+app naar de eerste passende tag, vervolgens naar de leverancier en ten slotte naar het
+standaardschema. De app gebruikt hiervoor gegevens van de productpagina.
 
 ## Veelgestelde vragen over Delivery Promise NL
 
@@ -118,23 +115,13 @@ checkout, orderbevestiging of carriertracking en houdt geen rekening met postcod
 Nee. De datum of periode is een verwachting volgens de ingestelde regels. Controleer regelmatig
 of die regels overeenkomen met je werkelijke verwerking en transport.
 
-## De relatie met conversie
+### Welke gegevens heeft de app nodig?
 
-Een verwachte datum kan een concrete leveringsvraag beantwoorden en zo onzekerheid vóór de
-koopknop verkleinen. Dat is een conversiehypothese, geen gegarandeerd resultaat. De werkelijke
-impact hangt af van onder meer assortiment, prijs, verzendkosten, merkvertrouwen en de juistheid
-van het ingestelde werkschema. Daarom is de boodschap bewust “verwacht” en blijft meten per winkel
-nodig.
+Het appblok rekent op de productpagina met je eigen instellingen, de producthandle, tags en
+leverancier. Het haalt geen klantgegevens, bestellingen of trackinginformatie op voor de berekening.
 
-## Van kalenderlogica tot thema-appblok
+## Hulp bij het instellen
 
-Ik ontwierp en ontwikkelde de berekeningsregels, de Nederlandstalige embedded beheerinterface,
-de controleerbare preview, het compacte storefront-script en de theme app extension. Ook billing,
-privacy, productiehosting, monitoring en de App Store-listing horen bij het project. De storefront
-kan rekenen zonder klant-, order-, product- of trackinggegevens naar een externe server te sturen.
-
-## Resultaat
-
-Delivery Promise NL is sinds 2 september 2026 publiek beschikbaar in de Shopify App Store. De app
-is bewust klein gehouden: geen carriertracking, postcodebelofte of juridisch klinkende garantie,
-maar een uitlegbare verwachting volgens het werkschema van de merchant.
+Ik ben Chris Snoek, de maker van Delivery Promise NL. Stuur me gerust
+[je vraag over het werkschema of de plaatsing van het appblok](/contact/). Noem bijvoorbeeld de
+besteltijd en de datum die je verwacht, dan kan ik met je meekijken.

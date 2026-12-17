@@ -3,7 +3,7 @@ title: 'SpecFinch: Find Missing Shopify SKUs & Metafields'
 description: 'Find missing Shopify SKUs, barcodes and required metafields after imports or edits. SpecFinch separates new issues from your backlog with read-only scans.'
 heroTitle: 'Find missing SKUs, barcodes & metafields.'
 intro: 'SpecFinch checks the Shopify product data your team requires. See which fields went missing after an import or edit, with new issues separated from existing cleanup.'
-updatedDate: 2026-10-13
+updatedDate: 2026-12-17
 relatedGuide: 'find-missing-shopify-product-data'
 tagline: 'Catch new gaps in your Shopify product data.'
 audience: 'Shopify teams managing product data through supplier imports, integrations, bulk updates and everyday edits.'
@@ -17,15 +17,15 @@ galleryAlts:
   - 'SpecFinch scan history showing baseline and follow-up scans with the status of detected catalog changes.'
 ---
 
-## Shopify product data monitoring, based on your own rules
+## Which SKUs and barcodes went missing after a CSV import?
 
-Supplier files, PIM and ERP integrations, bulk edits and day-to-day changes can leave a field
-empty even when a product page, filter or feed relies on it. The required data differs from
-store to store. A generic catalog score cannot define those requirements for your business.
+Run a full SpecFinch scan before the import and repeat it afterwards using the same rules.
+Suppose the small blue sweater already had a blank barcode, while the medium lost its SKU
+between scans. The missing SKU appears as a new issue. The barcode stays on the existing list.
 
-SpecFinch lets you define the fields your catalog needs and checks for missing values. You
-decide what to review and make any corrections in Shopify. The app reads product data without
-rewriting it.
+If you install SpecFinch after the import, the first scan tells you what is missing now.
+You need an earlier scan or export to compare against yesterday’s catalog. A difference between
+scans alone cannot tell you whether the import or another edit caused it.
 
 ## Define the required fields for your Shopify catalog
 

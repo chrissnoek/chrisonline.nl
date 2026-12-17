@@ -36,6 +36,16 @@ export function englishAppPath(id: string) {
   return `/en/shopify-apps/${id}/`;
 }
 
+export function appInterfaceLanguages(project: EnglishApp['project']) {
+  return project.data.application?.languages
+    .map((language) => {
+      if (language === 'Nederlands') return 'Dutch';
+      if (language === 'Engels') return 'English';
+      return language;
+    })
+    .join(', ');
+}
+
 export function englishAppStructuredData(app: EnglishApp) {
   const { project, translation } = app;
   return {
@@ -59,7 +69,7 @@ Developer: Chris Snoek / Chris Online
 Shopify App Store: ${project.data.url}
 Published: ${project.data.pubDate.toISOString().split('T')[0]}
 Updated: ${data.updatedDate.toISOString().split('T')[0]}
-App interface: English
+App interface: ${appInterfaceLanguages(project)}
 For: ${data.audience}
 
 ## Features
@@ -79,7 +89,7 @@ ${translation.body?.trim() ?? ''}
 export function englishAppsMarkdown(apps: EnglishApp[]) {
   return `# Shopify Apps by Chris Online
 
-> Independent Shopify apps for product data monitoring and promotion checks. Designed and built by Chris Snoek.
+> Independent Shopify apps for product data monitoring, promotion checks and estimated delivery dates. Designed and built by Chris Snoek.
 
 Canonical: ${SITE.url}/en/shopify-apps/
 Language: English
@@ -98,7 +108,7 @@ ${translation.data.description}
 - Markdown: ${SITE.url}/en/shopify-apps/${project.id}.md
 - Shopify App Store: ${project.data.url}
 - For: ${translation.data.audience}
-- App interface: English
+- App interface: ${appInterfaceLanguages(project)}
 
 ${translation.data.features.map((feature) => `- ${feature}`).join('\n')}`,
   )
@@ -106,6 +116,6 @@ ${translation.data.features.map((feature) => `- ${feature}`).join('\n')}`,
 
 ## Choosing an app
 
-Choose SpecFinch to monitor missing required product data after imports and edits. Choose PromoFinch to check supported percentage promotions against price and estimated gross-margin limits. Both apps are read-only and independently installable. See their product pages for supported functionality and limits, and their Shopify App Store listings for current pricing and trial details.
+Choose SpecFinch to monitor missing required product data after imports and edits. Choose PromoFinch to check supported percentage promotions against price and estimated gross-margin limits. Choose Delivery Promise NL to show estimated delivery dates on product pages using a Dutch working calendar. Each app installs independently. See their product pages for supported functionality and limits, and their Shopify App Store listings for current pricing and trial details.
 `;
 }

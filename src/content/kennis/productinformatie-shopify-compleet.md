@@ -5,7 +5,7 @@ intro: 'Goede productinformatie is tegelijk verkooptekst, beslisondersteuning en
 answer: 'Bepaal per producttype welke informatie nodig is om te kiezen en te vergelijken. Modelleer herhaalbare gegevens in Shopify-metafields, toon ze op de juiste plek en controleer na imports of edits of vereiste velden gevuld blijven.'
 category: 'Productinformatie'
 pubDate: 2026-09-05
-updatedDate: 2026-09-05
+updatedDate: 2026-12-17
 readingMinutes: 8
 order: 1
 featured: false
@@ -79,9 +79,26 @@ daarom voor iedere belangrijke wijzigingsroute duidelijk:
 Een steekproef kan bij een kleine catalogus voldoende zijn. Bij grotere of vaker veranderende
 catalogi is een vaste, herhaalbare controle betrouwbaarder.
 
+## Hoe vind je ontbrekende SKU’s en barcodes na een CSV-import?
+
+Exporteer de betrokken producten voor en na je import. Bewaar in beide bestanden de
+producthandle en de opties, zoals kleur en maat. Filter op lege SKU’s en barcodes en vergelijk
+dezelfde varianten. Als een SKU zelf kan verdwijnen, is die ongeschikt als enige sleutel om de
+twee bestanden te vergelijken.
+
+Een product kan in maat S een barcode hebben en in maat M een leeg veld. Loop daarom alle
+varianten na. Controleer ook of een lege cel bij een variant hoort of bijvoorbeeld bij een
+extra afbeelding. Bewaar barcodes als tekst, zodat een spreadsheet voorloopnullen behoudt.
+
+**En als een verplicht metaveld leeg is?** Shopify ondersteunt productmetavelden in de
+[product-CSV](https://help.shopify.com/nl/manual/products/import-export/using-csv).
+Variantmetavelden controleer je apart in de bulk-editor voor varianten. Wie dit na elke
+leveranciersimport doet, kan met [SpecFinch](/werk/specfinch/) de vereiste velden vastleggen
+en de verschillen tussen twee voltooide scans bekijken.
+
 ## Wanneer SpecFinch helpt
 
-[SpecFinch](/werk/specfinch) laat een merchant regels maken voor vereiste ingebouwde product- en
+[SpecFinch](/werk/specfinch/) laat een merchant regels maken voor vereiste ingebouwde product- en
 variantvelden en bestaande metafields. De eerste scan legt een baseline vast; latere scans houden
 nieuwe, teruggekeerde of verergerde afwijkingen apart van de bestaande achterstand. De app vraagt
 alleen productleestoegang en voert geen correcties uit.

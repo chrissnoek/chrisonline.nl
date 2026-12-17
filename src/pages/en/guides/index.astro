@@ -8,12 +8,12 @@ import { SITE } from '../../../config/site';
 
 const guides = await getCollection('englishGuides');
 const description =
-  'Practical Shopify guides to checking missing SKUs, barcodes and metafields, and calculating estimated gross margins after percentage discounts.';
+  'Check missing product data, calculate margins after discounts and show estimated delivery dates using a Dutch holiday calendar in Shopify.';
 const crumbs = [{ label: 'Shopify Apps', href: '/en/shopify-apps/' }, { label: 'Guides' }];
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: 'Shopify product data and discount guides',
+  name: 'Shopify guides to product data, discounts and delivery dates',
   description,
   url: `${SITE.url}/en/guides/`,
   inLanguage: 'en',
@@ -31,7 +31,7 @@ const jsonLd = {
 
 <BaseLayout
   lang="en"
-  title="Shopify Product Data & Discount Margin Guides"
+  title="Shopify Guides for Product Data, Discounts & Delivery Dates"
   description={description}
   jsonLd={[jsonLd, breadcrumbLd(crumbs, '/en/guides/')]}
 >
@@ -40,11 +40,11 @@ const jsonLd = {
       <Breadcrumbs items={crumbs} lang="en" class="enter-up" />
       <header class="guides__header">
         <h1 class="display-lg enter-lines" style="--enter-delay: 0.08s">
-          <span class="line" style="--i:0"><span>Practical checks for your</span></span>
-          <span class="line" style="--i:1"><span>Shopify catalog & campaigns.</span></span>
+          <span class="line" style="--i:0"><span>Practical guides for</span></span>
+          <span class="line" style="--i:1"><span>your Shopify store.</span></span>
         </h1>
         <p class="lead enter-up" style="--enter-delay: 0.3s">
-          Learn the manual workflow, review the inputs and decide when a recurring app check helps.
+          Check an import, plan a sale or work out when an order should arrive.
         </p>
       </header>
 

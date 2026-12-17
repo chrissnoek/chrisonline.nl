@@ -4,11 +4,16 @@ import { getEntry, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../Icon.astro';
 import Breadcrumbs from '../Breadcrumbs.astro';
-import { type EnglishApp, englishAppPath, englishAppStructuredData } from '../../lib/english-apps';
+import {
+  type EnglishApp,
+  appInterfaceLanguages,
+  englishAppPath,
+  englishAppStructuredData,
+} from '../../lib/english-apps';
 import { appName } from '../../lib/shopify-apps';
 import { breadcrumbLd } from '../../lib/seo';
 import { SITE, CONTACT } from '../../config/site';
-import { withUtm } from '../../utils/utm';
+import { withAppStoreUtm } from '../../utils/utm';
 
 interface Props {
   app: EnglishApp;
@@ -55,7 +60,7 @@ const pageLd = {
               <div class="app__actions enter-up" style="--enter-delay: 0.24s">
                 <a
                   class="btn btn--ink btn--up"
-                  href={withUtm(project.data.url)}
+                  href={withAppStoreUtm(project.data.url, project.id, 'app_page_en')}
                   target="_blank"
                   rel="noopener"
                   aria-label={`View ${appName(project)} in the Shopify App Store (new tab)`}
@@ -95,7 +100,7 @@ const pageLd = {
         </div>
         <dl>
           <div><dt>For your team</dt><dd>{data.audience}</dd></div>
-          <div><dt>App interface</dt><dd>English</dd></div>
+          <div><dt>App interface</dt><dd>{appInterfaceLanguages(project)}</dd></div>
           <div><dt>Developed by</dt><dd>Chris Snoek, Chris Online</dd></div>
         </dl>
       </section>
@@ -132,7 +137,7 @@ const pageLd = {
     <div class="shell">
       <section class="app__gallery" aria-labelledby="screens-heading">
         <div class="app__gallery-head lift-in">
-          <h2 id="screens-heading" class="display-md">See the checks in context.</h2>
+          <h2 id="screens-heading" class="display-md">See the app in context.</h2>
           <p class="lead">Real app screens from a Shopify test store.</p>
         </div>
         <div class="app__gallery-grid">
@@ -161,7 +166,7 @@ const pageLd = {
         <div class="app__support-block surface surface--deep">
           <h2 id="support-heading" class="display-sm">Talk to the person who built it.</h2>
           <p>
-            Have a question about setup, supported checks or whether {appName(project)} fits your store?
+            Have a question about setup, supported features or whether {appName(project)} fits your store?
           </p>
           <a href={`mailto:${CONTACT.email}`} class="btn btn--ink"
             >Contact app support <Icon name="arrowRight" size={18} /></a

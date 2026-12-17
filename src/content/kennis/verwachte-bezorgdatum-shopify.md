@@ -1,11 +1,11 @@
 ---
-title: 'Verwachte bezorgdatum tonen in Shopify: van levertijd naar duidelijke datum'
-description: 'Leg leveringsverwachtingen op Shopify-productpagina’s helder uit met cutoffs, werkdagen, feestdagen, productuitzonderingen en eerlijke verwachte datums.'
-intro: '“Op werkdagen vóór 16:00 besteld” laat de klant nog rekenen. Een concrete verwachte datum of periode beantwoordt de vraag directer, zolang de berekening realistisch en controleerbaar blijft.'
-answer: 'Bereken een verwachte bezorgdatum vanuit besteltijd, cutoff, verwerkingsdagen, transportdagen, weekenden, feestdagen en productuitzonderingen. Toon de uitkomst bij de koopknop als verwachting en voorkom taal die op een garantie lijkt.'
+title: 'Verwachte bezorgdatum in Shopify rond weekenden en feestdagen'
+description: 'Toon een bezorgdatum op je Shopify-productpagina. Test je besteltijd, werkdagen en Nederlandse feestdagen aan de hand van een bestelling rond kerst.'
+intro: 'Op donderdag 24 december besteld, vrijdag in huis? Als je op eerste kerstdag gesloten bent, geeft zo’n vaste belofte klanten een verkeerde datum.'
+answer: 'Stel per werkdag een uiterste besteltijd in en tel verwerking en transport apart in werkdagen. Met Delivery Promise NL kun je Nederlandse feestdagen en eigen sluitingsdagen overslaan en de verwachte bezorgdatum bij de koopknop tonen.'
 category: 'Levering'
 pubDate: 2026-09-05
-updatedDate: 2026-10-13
+updatedDate: 2026-12-17
 readingMinutes: 8
 order: 2
 featured: false
@@ -15,6 +15,8 @@ keyTakeaways:
   - 'Zeg verwacht, niet gegarandeerd, tenzij de operatie die garantie werkelijk draagt.'
   - 'Meet naast conversie ook te late leveringen, contactvragen en annuleringen.'
 faqs:
+  - question: 'Kan ik een eigen sluitingsdag toevoegen naast Nederlandse feestdagen?'
+    answer: 'Ja. In Delivery Promise NL kun je bijvoorbeeld een dag voor voorraadtelling uitsluiten. Controleer in de voorvertoning wat er verandert voor bestellingen vlak voor die datum.'
   - question: 'Kan Shopify standaard een verwachte bezorgdatum op de productpagina tonen?'
     answer: 'Shopify heeft eigen bezorgdatumopties. Shop Promise kan voor geschikte winkels ook datums op productpagina’s tonen. Controleer de actuele voorwaarden. Een appblok kan helpen wanneer je je eigen Nederlandse kalender, cutoffs en productuitzonderingen wilt beheren.'
   - question: 'Waar toon je een verwachte bezorgdatum?'
@@ -23,18 +25,33 @@ faqs:
     answer: 'Nee. De app berekent een verwachte datum of periode volgens de ingestelde regels en doet geen carrier- of bezorggarantie.'
 ---
 
-## Maak de klant niet de rekenmachine
+## Hoe voorkom je dat je webshop rond kerst ‘morgen in huis’ belooft?
 
-Een levertijd van “1–2 werkdagen” lijkt duidelijk, maar vraagt nog steeds interpretatie. Geldt
-vrijdagavond als besteldag? Is maandag een feestdag? Heeft dit specifieke product extra
-verwerkingstijd? Hoe concreter het antwoord vóór de aankoop, hoe minder onzekerheid de klant zelf
-hoeft op te lossen.
+Vervang een vaste levertijd door een berekening op basis van de dagen waarop je kunt verzenden
+en bezorgen. Bekijk ook de tekst in je aankondigingsbalk, onder de koopknop en in je
+verzendbeleid. Eén achtergebleven belofte kan de juiste datum op je productpagina tegenspreken.
 
-Baymard vond in productpagina-onderzoek dat verzendinformatie al vóór de winkelmand relevant is;
-veel deelnemers zochten verzendkosten op de productpagina. Dat onderzoek gaat over kosten, maar de
-onderliggende UX-les geldt breder: leveringsvoorwaarden horen bij de productbeslissing, niet alleen
-bij de checkout. Zie [Baymards onderzoek naar verzendinformatie op
-productpagina's](https://baymard.com/blog/show-shipping-costs-on-product-pages).
+Ik heb dit voorbeeld met de rekenregels van [Delivery Promise NL](/werk/delivery-promise-nl/)
+getest. De winkel werkt maandag tot en met vrijdag, verwerkt bestellingen vóór 16.00 uur nog
+dezelfde dag en rekent één werkdag voor vervoer. Beide kerstdagen zijn uitgesloten.
+Alle tijden zijn Nederlandse tijd.
+
+| Besteld op 24 december 2026 | Verwachte verzending | Verwachte bezorging |
+| --------------------------- | -------------------- | ------------------- |
+| 15.59 uur                   | do 24 december       | ma 28 december      |
+| 16.00 uur                   | ma 28 december       | di 29 december      |
+| 16.01 uur                   | ma 28 december       | di 29 december      |
+
+De eerste bestelling kan donderdag nog mee. Vrijdag is het eerste kerstdag en in het weekend
+werkt deze winkel niet. De eerste transportdag is dus maandag. Vanaf precies 16.00 uur moet
+ook de verwerking tot maandag wachten. Daardoor verschuift de verwachte bezorging naar dinsdag.
+
+Wil je de eerste twee tijden zelf testen? Vul in Delivery Promise NL bij **Peilmoment (ISO)**
+eerst `2026-12-24T14:59:00Z` in en daarna `2026-12-24T15:00:00Z`. In december is het in
+Amsterdam een uur later dan de UTC-tijd in deze voorbeelden.
+
+Dit is een rekenvoorbeeld. Controleer het feestdagenrooster van je vervoerder voordat je de
+instellingen voor je eigen winkel overneemt.
 
 ## Begin met de bezorgdatumopties van Shopify
 
@@ -65,17 +82,12 @@ Een bruikbare verwachting combineert minimaal:
 Leg ook vast wat “0 verwerkingsdagen” betekent en hoe een bestelling precies op de cutoff wordt
 behandeld. Zulke randen veroorzaken anders verschillen tussen preview, storefront en servicebelofte.
 
-## Test een weekend en een sluitingsdag
+## Test je eigen kalender
 
-Illustratief testscenario: je werkt maandag tot en met vrijdag, hebt een cutoff van 16:00,
-0 verwerkingsdagen en 1 transportwerkdag. Vrijdag vóór 16:00 valt binnen de vrijdagplanning.
-Precies om 16:00 en later schuift de besteldag in Delivery Promise NL naar de volgende
-beschikbare werkdag. Als maandag in je kalender gesloten is, moet die dag worden overgeslagen.
-
-Test daarom vier momenten met dezelfde productcontext: vóór de cutoff, precies op de cutoff,
-na de cutoff en op een sluitingsdag. Herhaal dit voor een product met een uitzondering. De
-preview moet de gebruikte regel en kalender verklaren. Dit scenario test de configuratie en
-is geen belofte over een echte zending.
+1. Kies in de voorvertoning een vrijdag vóór een gesloten maandag. Test één minuut vóór je uiterste besteltijd, precies op die tijd en één minuut erna.
+2. Haal de sluitingsdag tijdelijk uit je concept en vergelijk de uitkomst in de voorvertoning. Herstel je kalender voordat je publiceert.
+3. Herhaal de test met een product dat extra verwerkingstijd heeft. Controleer welke productregel de app gebruikt.
+4. Vergelijk de boodschap op de productpagina met de datum in je checkout, als je daar een datum toont.
 
 ## Kies datum, periode of neutrale levertijd
 
@@ -98,7 +110,7 @@ duwen en moet na een variantwissel begrijpelijk blijven.
 
 ## Wanneer Delivery Promise NL helpt
 
-[Delivery Promise NL](/werk/delivery-promise-nl) rekent voor Nederlandse en op Nederland gerichte
+[Delivery Promise NL](/werk/delivery-promise-nl/) rekent voor Nederlandse en op Nederland gerichte
 Shopify-winkels met Europe/Amsterdam, dagelijkse cutoffs, verwerking, transport, Nederlandse
 feestdagen, sluitingsdagen en maximaal 25 regels voor producthandle, tag of leverancier. Een vaste
 preview laat zien welke regel op een testmoment wordt toegepast. Daarna plaatst de merchant een
