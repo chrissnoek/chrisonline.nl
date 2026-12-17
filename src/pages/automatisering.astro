@@ -5,10 +5,10 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { breadcrumbLd, faqLd } from '../lib/seo';
-import { CONTACT, SITE } from '../config/site';
+import { breadcrumbLd, faqLd, serviceLd } from '../lib/seo';
+import { CONTACT } from '../config/site';
 
-const contactHref = '/contact?dienst=automatisering#contactformulier';
+const contactHref = '/contact/?dienst=automatisering#contactformulier';
 
 const automations = [
   {
@@ -133,27 +133,21 @@ const faqs = [
   },
 ];
 
-const title = 'Bedrijfsprocessen automatiseren';
+const title = 'Procesautomatisering en AI voor het mkb in Noord-Holland';
 const description =
-  'Laat terugkerende administratie en handmatig regelwerk slim automatiseren. Chris Snoek koppelt je bestaande systemen en bouwt controleerbare workflows voor het mkb.';
+  'Chris Snoek uit Volendam helpt het mkb met offertes opvolgen, administratie automatiseren en webshops aan de boekhouding koppelen. Vraag een gratis procescheck aan.';
 
-const serviceLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: 'Bedrijfsprocessen automatiseren',
-  description,
-  provider: { '@id': `${SITE.url}/#business` },
-  areaServed: 'Nederland',
-  url: `${SITE.url}/automatisering`,
-};
-
-const crumbs = [{ label: 'Home', href: '/' }, { label: title }];
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Procesautomatisering' }];
 ---
 
 <BaseLayout
   title={title}
   description={description}
-  jsonLd={[serviceLd, faqLd(faqs), breadcrumbLd(crumbs, Astro.url.pathname)]}
+  jsonLd={[
+    serviceLd(Astro.url.pathname, title, description, 'Bedrijfsprocessen automatiseren'),
+    faqLd(faqs),
+    breadcrumbLd(crumbs, Astro.url.pathname),
+  ]}
 >
   <section class="auto-hero" aria-labelledby="automation-title">
     <div class="shell shell--wide">
@@ -170,15 +164,15 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: title }];
             <Icon name="arrowLeft" size={16} /> Alle diensten
           </a>
           <p class="kicker enter-up" style="--enter-delay: 0.08s">
-            Procesautomatisering & AI voor het mkb
+            Procesautomatisering en AI vanuit Volendam
           </p>
           <h1 id="automation-title" class="display-xl enter-up" style="--enter-delay: 0.14s">
             Terugkerend regelwerk? Laat je systemen het voorwerk doen.
           </h1>
           <p class="lead enter-up" style="--enter-delay: 0.22s">
-            Offertes opvolgen, werkbonnen overtypen, facturen klaarzetten of een mailbox sorteren.
-            Jij laat zien waar tijd weglekt; ik bouw een betrouwbare workflow rond de programma’s
-            die je al gebruikt.
+            Ik help het mkb in Noord-Holland en de rest van Nederland met offertes opvolgen,
+            werkbonnen verwerken en facturen klaarzetten. Ik koppel de programma’s die je al
+            gebruikt en jij bepaalt wanneer je eerst wilt meekijken.
           </p>
           <div class="auto-hero__actions enter-up" style="--enter-delay: 0.3s">
             <a href={contactHref} class="btn btn--primary">

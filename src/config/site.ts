@@ -33,11 +33,10 @@ export const SITE = {
  * SEO-standaarden. Worden per pagina overschreven waar nodig.
  */
 export const SEO = {
-  defaultTitle: 'GEO-specialist voor AI-vindbaarheid en technische SEO | Chris Online',
+  defaultTitle: 'GEO-specialist in Volendam voor AI-vindbaarheid | Chris Online',
   titleTemplate: '%s | Chris Online',
   defaultDescription:
-    'Chris Snoek helpt bedrijven en webshops beter vindbaar te worden in ChatGPT, Google en Perplexity. ' +
-    'Vraag je gratis persoonlijke AI-scan aan.',
+    'Chris Snoek helpt bedrijven en webshops vanuit Volendam met technische SEO en vindbaarheid in ChatGPT, Google en Perplexity. Vraag je gratis AI-scan aan.',
   /** Standaard Open Graph-afbeelding (in /public, absoluut gemaakt op basis van SITE.url). */
   defaultOgImage: '/og/og-default.png',
 } as const;
@@ -68,6 +67,19 @@ export const BUSINESS = {
     addressCountry: 'NL',
   },
 } as const;
+
+/** Werkgebied voor opdrachten. Alleen BUSINESS.address is een vestigingsadres. */
+export const SERVICE_CITIES = [
+  BUSINESS.address.addressLocality,
+  'Edam',
+  'Purmerend',
+  'Amsterdam',
+  'Hoorn',
+  'Medemblik',
+  'Zaandam',
+  'Alkmaar',
+  'Haarlem',
+] as const;
 
 /**
  * Social profielen. De `url`-waarden komen ook in JSON-LD `sameAs` terecht,

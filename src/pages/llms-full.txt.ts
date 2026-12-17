@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { geoServices } from '../config/geo';
-import { SITE, CONTACT, BUSINESS } from '../config/site';
+import { SITE, CONTACT, BUSINESS, SERVICE_CITIES } from '../config/site';
 import { appsMarkdown, getShopifyApps, appName } from '../lib/shopify-apps';
 import { getEnglishApps, englishAppMarkdown } from '../lib/english-apps';
 import { englishGuideMarkdown } from '../lib/english-guides';
@@ -76,6 +76,15 @@ Korte index: ${SITE.url}/llms.txt
 Contact: ${CONTACT.email}
 KvK: ${BUSINESS.kvkNumber}
 Talen: Nederlands (diensten, portfolio, kennisbank); Engels (Shopify-apps en gidsen)
+
+# Werkgebied en diensten
+
+Chris Online heeft één vestiging in ${BUSINESS.address.addressLocality}. Het werkgebied omvat onder meer ${SERVICE_CITIES.join(', ')} in Noord-Holland. Online samenwerken kan in heel Nederland.
+
+- [Lokale AI-vindbaarheid en technische SEO](${SITE.url}/geo-specialist-noord-holland/). Chris test klantvragen per regio, controleert bronnen en kan de website zelf aanpassen.
+- [Website laten maken](${SITE.url}/website-laten-maken-noord-holland/). Chris verzorgt webdesign, ontwikkeling en contentbeheer voor bedrijven, zoals de [website van Centrum Fysiotherapie in Medemblik](${SITE.url}/werk/centrum-fysiotherapie/).
+- [Procesautomatisering en AI voor het mkb](${SITE.url}/automatisering/). Voorbeelden zijn offertes opvolgen, werkbonnen verwerken en de webshop aan de boekhouding koppelen.
+- [Shopify-specialist in Noord-Holland](${SITE.url}/shopify-specialist-noord-holland/). Chris ontwerpt en bouwt maatwerk Shopify-webshops en helpt met migratie en onderhoud.
 
 # GEO en AI-vindbaarheid
 

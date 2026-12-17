@@ -179,6 +179,11 @@ De `netlify.toml` is al ingesteld (`build = npm run build`, `publish = dist`, No
 
 ### Zoekmachines en IndexNow
 
+De [regionale zoektermen, webzoektest en meetaanpak](docs/marketing/lokale-vindbaarheid-2026-12-17.md)
+koppelen elke zoekvraag aan een pagina. De vestigingsplaats staat in `BUSINESS.address` en het
+werkgebied in `SERVICE_CITIES` in `src/config/site.ts`. Gebruik `serviceLd` uit `src/lib/seo.ts`
+voor de aanbieder, URL en het werkgebied van nieuwe Nederlandse dienstpagina’s.
+
 De sitemap wordt bij elke build bijgewerkt op `/sitemap-index.xml`. Dien deze URL in
 bij Google Search Console en Bing Webmaster Tools. Google gebruikt geen IndexNow;
 individuele indexeringsverzoeken blijven beschikbaar via URL-inspectie in Search Console.

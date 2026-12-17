@@ -3,6 +3,7 @@ export const geoServices = [
   {
     slug: 'geo-audit',
     title: 'GEO-audit',
+    pageTitle: 'GEO-audit voor ChatGPT, Google AI en Perplexity',
     price: '€ 495',
     action: 'Vraag een GEO-audit aan',
     headline: 'Welke bedrijven noemt AI bij jouw klantvragen?',
@@ -40,11 +41,12 @@ export const geoServices = [
   {
     slug: 'geo-optimalisatie',
     title: 'GEO-optimalisatie',
+    pageTitle: 'GEO-optimalisatie en technische SEO voor je website',
     price: 'Vanaf € 1.500',
     action: 'Bespreek je website',
     headline: 'Maak je expertise vindbaar in AI-antwoorden.',
     intro:
-      'Ik verbeter de techniek en inhoud van je belangrijkste pagina’s, zodat klanten en zoekmachines kunnen nagaan wat je aanbiedt, voor wie en onder welke voorwaarden.',
+      'Ik combineer technische SEO met betere antwoorden op klantvragen. Zo kunnen zoekmachines je diensten vinden en zien klanten direct of je aanbod bij ze past.',
     example:
       'Als de installatiekosten van een product afhangen van reistijd en montage, zegt “prijs op aanvraag” weinig. We publiceren de factoren, een rekenvoorbeeld en wat wel en niet bij de installatie hoort. Diezelfde informatie komt terug op de relevante productpagina’s.',
     points: [
@@ -73,6 +75,11 @@ export const geoServices = [
           'Vaak wel. Ik kijk vooraf welke aanpassingen mogelijk zijn in je CMS of thema. Als je een eigen ontwikkelteam hebt, kan ik ook met hen samenwerken.',
       },
       {
+        question: 'Wat controleer je bij technische SEO?',
+        answer:
+          'Ik kijk of zoekrobots je belangrijkste pagina’s kunnen openen, welke URL als hoofdversie is opgegeven en welke interne links ernaartoe leiden. Na een verhuizing test ik ook of oude links uitkomen bij de juiste dienst of het juiste product.',
+      },
+      {
         question: 'Kun je een aanbeveling garanderen?',
         answer:
           'Nee. Een platform bepaalt zelf welke bronnen het gebruikt. Ik laat zien welke wijzigingen ik uitvoer en hoe de antwoorden zich bij herhaalde metingen ontwikkelen.',
@@ -82,6 +89,7 @@ export const geoServices = [
   {
     slug: 'geo-monitoring',
     title: 'GEO-monitoring',
+    pageTitle: 'GEO-monitoring voor merkvermeldingen in AI',
     price: 'Vanaf € 495 per maand',
     action: 'Bespreek monitoring',
     headline: 'Blijft het antwoord over jouw bedrijf kloppen?',
@@ -119,11 +127,12 @@ export const geoServices = [
   {
     slug: 'geo-voor-webshops',
     title: 'GEO voor webshops',
+    pageTitle: 'GEO voor webshops en AI-vindbaarheid van Shopify-producten',
     price: 'Vanaf € 1.250',
     action: 'Bespreek je webshop',
     headline: 'Help klanten het juiste product te vinden.',
     intro:
-      'Ik breng productpagina’s, varianten en feeds met elkaar in lijn. Zo zijn eigenschappen die klanten gebruiken om te kiezen ook beschikbaar voor zoekmachines en AI-zoekers.',
+      'Ik verbeter de AI-vindbaarheid van je webshop door productpagina’s, varianten en feeds op elkaar af te stemmen. In Shopify pas ik ook het thema en de productvelden aan.',
     example:
       'Welke cafeïnevrije koffie past bij een volautomaat en smaakt naar chocolade? Een foto van de verpakking geeft daar weinig houvast voor. Ik controleer of zetmethode, smaakprofiel en de juiste variant terug te vinden zijn in de producttekst, de keuzehulp en de catalogus.',
     points: [

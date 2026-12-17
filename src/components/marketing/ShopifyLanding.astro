@@ -5,8 +5,7 @@ import Breadcrumbs from '../Breadcrumbs.astro';
 import SectionHeading from '../SectionHeading.astro';
 import Faq from '../Faq.astro';
 import CtaBand from '../CtaBand.astro';
-import { SITE } from '../../config/site';
-import { breadcrumbLd, faqLd } from '../../lib/seo';
+import { breadcrumbLd, faqLd, serviceLd } from '../../lib/seo';
 
 interface ContentItem {
   title: string;
@@ -50,7 +49,6 @@ interface Props {
   related: RelatedItem[];
   serviceName: string;
   serviceType: string;
-  areaServed?: string | string[];
 }
 
 const {
@@ -79,26 +77,7 @@ const {
   related,
   serviceName,
   serviceType,
-  areaServed = 'Nederland',
 } = Astro.props;
-
-const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
-const normalizedAreas = (Array.isArray(areaServed) ? areaServed : [areaServed]).map((name) => ({
-  '@type': name === 'Nederland' ? 'Country' : 'AdministrativeArea',
-  name,
-}));
-
-const serviceLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  '@id': `${pageUrl}#service`,
-  name: serviceName,
-  serviceType,
-  description,
-  url: pageUrl,
-  provider: { '@id': `${SITE.url}/#business` },
-  areaServed: normalizedAreas,
-};
 
 const crumbs = [{ label: 'Home', href: '/' }, { label: title }];
 ---
@@ -106,7 +85,11 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: title }];
 <BaseLayout
   title={title}
   description={description}
-  jsonLd={[serviceLd, faqLd(faqs), breadcrumbLd(crumbs, Astro.url.pathname)]}
+  jsonLd={[
+    serviceLd(Astro.url.pathname, serviceName, description, serviceType),
+    faqLd(faqs),
+    breadcrumbLd(crumbs, Astro.url.pathname),
+  ]}
 >
   <article class="landing">
     <section class="landing-hero" aria-labelledby="shopify-page-title">

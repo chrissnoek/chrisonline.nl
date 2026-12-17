@@ -1,6 +1,8 @@
 ---
 import { BUSINESS, SITE, SEO, SOCIALS, CONTACT } from '../config/site';
-import { Font } from 'astro:assets';
+import { Font, getImage } from 'astro:assets';
+import portrait from '../assets/me/chris-snoek.jpg';
+import { areaServed } from '../lib/seo';
 import type { AppLocale } from '../config/app-locales';
 import Daylight from './Daylight.astro';
 
@@ -41,6 +43,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const socialImageURL = new URL(image, Astro.site);
 const origin = Astro.site!.origin;
 const logoURL = new URL('/logo/chrisonline-mark.svg', Astro.site).href;
+const personImage = await getImage({ src: portrait, width: 640, format: 'webp' });
 
 // Site-brede JSON-LD: Person + ProfessionalService + WebSite. Per-pagina nodes worden toegevoegd.
 const personLd = {
@@ -50,18 +53,21 @@ const personLd = {
   name: SITE.author,
   jobTitle: lang === 'en' ? 'GEO specialist and developer' : SITE.jobTitle,
   url: origin,
-  image: new URL('/og/og-default.png', Astro.site).href,
+  image: new URL(personImage.src, Astro.site).href,
   sameAs: SOCIALS.filter((s) => s.url.startsWith('http')).map((s) => s.url),
   worksFor: { '@id': `${origin}/#business` },
   homeLocation: {
     '@type': 'Place',
-    name: 'Volendam, Noord-Holland',
+    name: `${BUSINESS.address.addressLocality}, ${BUSINESS.address.addressRegion}`,
   },
   knowsLanguage: ['nl', 'en'],
   knowsAbout: [
     'Generative Engine Optimization',
     'AI-vindbaarheid',
     'Technische SEO',
+    'Lokale SEO',
+    'Webdesign',
+    'Procesautomatisering',
     'Shopify',
     'Shopify Liquid',
     'Webshopdesign',
@@ -86,8 +92,8 @@ const businessLd = {
   email: CONTACT.email,
   description:
     lang === 'en'
-      ? 'Chris Snoek helps businesses improve AI search visibility and technical SEO, builds Shopify stores and develops Shopify apps.'
-      : SEO.defaultDescription,
+      ? 'Chris Snoek helps businesses with AI search visibility, technical SEO, website design, Shopify development and process automation from Volendam, the Netherlands.'
+      : 'Chris Online is de zelfstandige praktijk van Chris Snoek in Volendam. Hij helpt bedrijven met AI-vindbaarheid, technische SEO, webdesign, Shopify-webshops en procesautomatisering.',
   image: new URL('/og/og-default.png', Astro.site).href,
   founder: { '@id': `${origin}/#person` },
   identifier: {
@@ -99,29 +105,27 @@ const businessLd = {
     '@type': 'PostalAddress',
     ...BUSINESS.address,
   },
-  areaServed: [
-    { '@type': 'City', name: 'Volendam' },
-    { '@type': 'AdministrativeArea', name: 'Noord-Holland' },
-    { '@type': 'Country', name: 'Nederland' },
-  ],
+  areaServed,
   knowsAbout: [
     'Generative Engine Optimization',
     'AI-vindbaarheid',
     'Technische SEO',
+    'Lokale SEO',
+    'Webdesign',
+    'Procesautomatisering',
     'Shopify',
     'Shopify Liquid',
     'Webshopdesign',
     'Frontenddevelopment',
     'E-commerce',
   ],
-  sameAs: SOCIALS.filter((s) => s.url.startsWith('http')).map((s) => s.url),
 };
 
 const websiteLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   '@id': `${origin}/#website`,
-  name: `${SITE.author} | ${SITE.brand}`,
+  name: SITE.brand,
   url: origin,
   inLanguage: ['nl', 'en'],
   publisher: { '@id': `${origin}/#business` },

@@ -1,0 +1,98 @@
+---
+import RegionalService from '../layouts/RegionalService.astro';
+import portrait from '../assets/me/chris-snoek.jpg';
+import { geoServices } from '../config/geo';
+
+const faq = [
+  {
+    question: 'Kan ik je inschakelen vanuit Purmerend of Amsterdam?',
+    answer:
+      'Ja. Chris Online is gevestigd in Volendam. Ik help ondernemers in de regio Waterland, waaronder Edam en Purmerend, en in Amsterdam, Hoorn, de Zaanstreek en de rest van Noord-Holland. We kunnen ook volledig online samenwerken, overal in Nederland.',
+  },
+  {
+    question: 'Wat is het verschil tussen lokale SEO en GEO?',
+    answer:
+      'Bij lokale SEO kijk ik of iemand je bedrijf kan vinden als die zoekt naar een dienst in een bepaalde plaats. Met GEO, oftewel Generative Engine Optimization, onderzoek ik ook welke bedrijven AI noemt, welke bronnen het antwoord gebruikt en of de beschrijving van je aanbod klopt.',
+  },
+  {
+    question: 'Moet ik overstappen naar een nieuwe website?',
+    answer:
+      'Vaak kan ik je bestaande site aanpassen. Ik kijk eerst of je zelf dienstpagina’s kunt bijwerken en welke technische wijzigingen je CMS toelaat. Als je al een webbouwer hebt, kan die de aanpassingen ook uitvoeren.',
+  },
+  {
+    question: 'Kun je garanderen dat ChatGPT mijn bedrijf aanbeveelt?',
+    answer:
+      'Nee. Antwoorden wisselen per vraag, plaats en moment. Ik laat je zien wat er bij elke test stond, welke bron erbij hoorde en wat je op die bronpagina kunt veranderen.',
+  },
+];
+---
+
+<RegionalService
+  title="GEO-specialist Noord-Holland voor AI-vindbaarheid"
+  breadcrumb="Lokale AI-vindbaarheid"
+  description="Chris Snoek uit Volendam helpt bedrijven in Purmerend, Amsterdam en heel Noord-Holland met lokale SEO en vindbaarheid in ChatGPT, Google AI en Perplexity."
+  service="Lokale AI-vindbaarheid, GEO en technische SEO"
+  heading="GEO-specialist in Noord-Holland"
+  lead="Noemen ChatGPT, Google AI en Perplexity je bedrijf als iemand in jouw regio een aanbieder zoekt? Ik ben Chris Snoek uit Volendam. Ik test dat met vragen van je klanten en verbeter zelf je teksten en technische SEO."
+  image={portrait}
+  alt="Chris Snoek, oprichter van Chris Online"
+  primary={{ label: 'Vraag je gratis AI-scan aan', href: '/gratis-ai-scan/' }}
+  secondary={{
+    label: 'Bespreek je werkgebied',
+    href: '/contact/?dienst=geo&vraag=noord-holland#contactformulier',
+  }}
+  invitation="Wat zou een klant uit jouw buurt aan AI vragen?"
+  {faq}
+>
+  <span slot="caption">Chris Snoek · GEO-specialist en developer in Volendam</span>
+
+  <h2>Vinden klanten je ook buiten je vestigingsplaats?</h2>
+  <p>
+    Stel, je maakt in Volendam kasten op maat en monteert ze bij mensen thuis. Een klant wil van
+    ChatGPT weten wie in Purmerend een inbouwkast onder een schuin dak kan plaatsen. Op je
+    contactpagina staat alleen het adres van je werkplaats. Hoe weet die klant of je ook in
+    Purmerend komt inmeten?
+  </p>
+  <p>
+    Ik vergelijk de antwoorden op die vraag met wat er op je site en in je bedrijfsprofielen staat.
+    Op de pagina over inbouwkasten zou ik uitleggen waar je inmeet en monteert en hoe je de
+    voorrijkosten berekent. Met een foto van een kast die je al onder een schuin dak hebt geplaatst,
+    laat je ook meteen zien dat je ervaring hebt met zo’n klus.
+  </p>
+
+  <h2>Wat krijg je bij de gratis AI-scan?</h2>
+  <p>
+    Geef je dienst en werkgebied door. Ik test twee klantvragen in ChatGPT Search, Google AI-modus
+    en Perplexity. Binnen twee werkdagen mail ik je welke bedrijven en bronnen ik tegenkwam en drie
+    concrete tips voor je website. Wil je het eerst zelf proberen? Lees <a
+      href="/kennis/lokaal-vindbaar-in-ai/">hoe je een lokale zoekvraag test</a
+    >.
+  </p>
+
+  <h2>Wat kost hulp bij AI-vindbaarheid?</h2>
+  <p>Je kiest per stap waar je hulp bij wilt. Dit zijn richtprijzen exclusief btw.</p>
+  <ul>
+    {
+      geoServices.map(({ title, slug, price, intro }) => (
+        <li>
+          <a href={`/${slug}/`}>{title}</a> <strong>({price})</strong>. {intro}
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2>Wie voert de verbeteringen door?</h2>
+  <p>
+    Je werkt direct met mij. Ik bouw ook <a href="/website-laten-maken-noord-holland/"
+      >websites voor bedrijven in Noord-Holland</a
+    >. Op de site van <a href="/werk/centrum-fysiotherapie/">Centrum Fysiotherapie in Medemblik</a> kunnen
+    patiënten bijvoorbeeld een behandeling vinden via hun klacht. Voor de webshop van <a
+      href="/werk/boonsoir/">Boonsoir</a
+    > bouwde ik een smaakwijzer waarmee klanten drie soorten cafeïnevrije koffie kunnen vergelijken.
+  </p>
+  <p>
+    Heb je een webshop? Dan kijk ik bijvoorbeeld of eigenschappen uit je keuzehulp ook op de juiste
+    productpagina staan. Bekijk wat ik als
+    <a href="/shopify-specialist-noord-holland/">Shopify-specialist in Noord-Holland</a> kan aanpassen.
+  </p>
+</RegionalService>

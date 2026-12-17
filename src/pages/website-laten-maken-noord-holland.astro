@@ -1,0 +1,94 @@
+---
+import RegionalService from '../layouts/RegionalService.astro';
+import practice from '../assets/projects/centrum-fysiotherapie.png';
+
+const faq = [
+  {
+    question: 'Wat kost een website op maat?',
+    answer:
+      'Dat hangt vooral af van het aantal verschillende soorten pagina’s, de teksten die al klaar zijn en de functies die je nodig hebt. Een contactformulier vraagt ander werk dan een boekingssysteem. Stuur me een voorbeeld en je wensen, dan kan ik een gericht voorstel maken.',
+  },
+  {
+    question: 'Kan ik straks zelf teksten, foto’s en diensten aanpassen?',
+    answer:
+      'Ja. We spreken van tevoren af wat je zelf wilt bijhouden. Voor een praktijk kan dat bijvoorbeeld het team zijn, voor een aannemer een overzicht van projecten. Ik richt het beheersysteem daarop in.',
+  },
+  {
+    question: 'Kan ik mijn bestaande domein en pagina’s behouden?',
+    answer:
+      'We kunnen je domein blijven gebruiken. Bij een redesign kijk ik welke pagina’s al bezoekers en aanvragen opleveren. Waar mogelijk behouden we die adressen. Verandert een adres, dan verwijs ik de oude link door naar de bijbehorende nieuwe pagina.',
+  },
+  {
+    question: 'Werk je ook voor bedrijven buiten Volendam?',
+    answer:
+      'Ja. Mijn studio zit in Volendam. Ik werk onder meer voor ondernemers in Purmerend, Amsterdam en de rest van Noord-Holland. Van de eerste schets tot het testen van de website kunnen we ook volledig online samenwerken.',
+  },
+];
+---
+
+<RegionalService
+  title="Website laten maken in Noord-Holland"
+  breadcrumb="Webdesign"
+  description="Chris Snoek uit Volendam ontwerpt en bouwt websites op maat voor het mkb in Purmerend, Amsterdam en heel Noord-Holland. Met CMS en technische SEO."
+  service="Webdesign en ontwikkeling van websites op maat"
+  heading="Website laten maken in Noord-Holland"
+  lead="Ik ben Chris Snoek, webdesigner en developer uit Volendam. Ik bouw websites voor het mkb waarop klanten je diensten kunnen vergelijken, een offerte aanvragen of een afspraak maken. Je kunt de inhoud zelf bijhouden."
+  image={practice}
+  alt="De website van Centrum Fysiotherapie in Medemblik op een tablet"
+  primary={{ label: 'Bespreek je website', href: '/contact/?dienst=website#contactformulier' }}
+  secondary={{ label: 'Bekijk mijn werk', href: '/#werk' }}
+  invitation="Wat moeten klanten op jouw website kunnen doen?"
+  {faq}
+>
+  <a slot="caption" class="text-link" href="/werk/centrum-fysiotherapie/">
+    Bekijk de website voor Centrum Fysiotherapie in Medemblik
+  </a>
+
+  <h2>Een website die begint bij de vraag van je klant</h2>
+  <p>
+    Wie last heeft van een schouder weet misschien nog niet welke behandeling daarbij past. Op de
+    website van <a href="/werk/centrum-fysiotherapie/">Centrum Fysiotherapie in Medemblik</a>
+    kun je daarom zowel bij een klacht als bij een specialisatie beginnen. Wie direct contact wil, vindt
+    de openingstijden en het terugbelverzoek al op de homepage.
+  </p>
+  <p>
+    Ik verzorgde het webdesign, de technische bouw en het beheersysteem in ProcessWire. Het team kan
+    zelf informatie over behandelingen en medewerkers bijwerken.
+  </p>
+
+  <h2>Zo werken we aan jouw bedrijfswebsite</h2>
+  <ol>
+    <li>
+      <strong>Je aanbod en werkgebied.</strong> We kiezen de vragen die je vaak aan de telefoon krijgt.
+      Lever je vanuit Edam ook in Amsterdam? Dan moet een klant kunnen vinden wat bezorging daar kost
+      en hoe lang die duurt.
+    </li>
+    <li>
+      <strong>Ontwerp en inhoud.</strong> Ik teken de route van de eerste pagina tot de aanvraag. Je ziet
+      vooraf hoe je diensten, praktijkvoorbeelden en contactformulier op mobiel werken.
+    </li>
+    <li>
+      <strong>Bouw en beheer.</strong> Ik bouw de pagina’s en het CMS. Samen testen we of jij zelf een
+      dienst kunt toevoegen en of een bezoeker die dienst kan vinden en aanvragen.
+    </li>
+    <li>
+      <strong>Technische SEO en livegang.</strong> Ik controleer de links, paginatitels, formulieren en
+      toegang voor zoekmachines. Bij een nieuwe versie van je website test ik ook de oude adressen.
+    </li>
+  </ol>
+
+  <h2>Heb je een nieuwe website nodig?</h2>
+  <p>
+    Als je website goed werkt maar je bedrijf nauwelijks terugkomt in zoekresultaten, kan een
+    gerichte verbetering genoeg zijn. Ik kan eerst de <a href="/geo-specialist-noord-holland/"
+      >lokale vindbaarheid in Google en AI</a
+    > onderzoeken. Met een
+    <a href="/gratis-ai-scan/">gratis AI-scan</a> kun je ook vóór de bouw zien welke vragen je nieuwe
+    site moet beantwoorden.
+  </p>
+  <p>
+    Wil je producten verkopen en voorraad, betalingen en verzending beheren? Bekijk dan hoe ik een <a
+      href="/shopify-webshop-laten-maken/">Shopify-webshop op maat</a
+    > bouw.
+  </p>
+</RegionalService>

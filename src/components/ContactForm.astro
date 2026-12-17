@@ -122,6 +122,7 @@ import Icon from './Icon.astro';
         ['scan', 'de resultaten van mijn gratis AI-scan'],
         ['geo-audit', 'een GEO-audit'],
         ['geo-optimalisatie', 'GEO-optimalisatie'],
+        ['noord-holland', 'de lokale vindbaarheid van mijn bedrijf in Noord-Holland'],
         ['geo-voor-webshops', 'de AI-vindbaarheid van mijn webshop'],
         ['geo-monitoring', 'maandelijkse GEO-monitoring'],
       ]);
@@ -135,6 +136,10 @@ import Icon from './Icon.astro';
         ' bespreken.\n\nWebsite: ' +
         domain +
         '\nEen vraag van mijn klanten: ';
+    }
+    if (service === 'website' && !input('message').value) {
+      input('message').value =
+        'Ik wil graag een website laten maken.\n\nDit doet mijn bedrijf: \nMijn werkgebied: \nDit moeten bezoekers kunnen doen: ';
     }
     if (service === 'automatisering' && !input('message').value) {
       input('message').value =

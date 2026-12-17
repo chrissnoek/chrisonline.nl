@@ -5,8 +5,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Faq from '../components/Faq.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { SITE } from '../config/site';
-import { breadcrumbLd, faqLd } from '../lib/seo';
+import { breadcrumbLd, faqLd, serviceLd } from '../lib/seo';
 
 export function getStaticPaths() {
   return geoServices.map((service) => ({ params: { geo: service.slug }, props: { service } }));
@@ -18,22 +17,12 @@ const crumbs = [
   { label: 'Diensten', href: '/#diensten' },
   { label: title },
 ];
-const contact = '/contact?dienst=geo&vraag=' + slug;
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: title,
-  description: intro,
-  url: new URL(Astro.url.pathname, Astro.site).href,
-  provider: { '@id': SITE.url + '/#business' },
-  areaServed: 'Nederland',
-};
+const contact = '/contact/?dienst=geo&vraag=' + slug;
+const schema = serviceLd(Astro.url.pathname, title, intro, service.pageTitle);
 ---
 
 <BaseLayout
-  title={slug === 'geo-voor-webshops'
-    ? 'GEO voor webshops en productvindbaarheid'
-    : title + ' voor bedrijven en merken'}
+  title={service.pageTitle}
   description={intro}
   jsonLd={[schema, breadcrumbLd(crumbs, Astro.url.pathname), faqLd(faq)]}
 >
@@ -74,7 +63,20 @@ const schema = {
     </div>
     <section class="stage stage--ink geo-block">
       <h2 class="display-md">Zo kan dat eruitzien</h2>
-      <p class="lead">{example}</p>
+      <div>
+        <p class="lead">{example}</p>
+        {
+          slug === 'geo-voor-webshops' ? (
+            <a class="example-link text-link" href="/werk/boonsoir/">
+              Bekijk de smaakwijzer en productpagina’s van Boonsoir
+            </a>
+          ) : (
+            <a class="example-link text-link" href="/geo-specialist-noord-holland/">
+              AI-vindbaarheid voor bedrijven in Noord-Holland
+            </a>
+          )
+        }
+      </div>
     </section>
     <section class="geo-block section">
       <h2 class="display-md">Veelgestelde vragen</h2>
@@ -149,6 +151,11 @@ const schema = {
   }
   .stage--ink .lead {
     color: var(--stage-soft);
+  }
+  .example-link {
+    display: inline-block;
+    margin-top: 1.25rem;
+    color: var(--stage-ink);
   }
   @media (max-width: 820px) {
     .geo-hero,

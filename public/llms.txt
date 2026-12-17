@@ -1,15 +1,17 @@
 # Chris Online
 
-> Chris Online is de zelfstandige praktijk van Chris Snoek, GEO-specialist en developer in Volendam, Noord-Holland. Chris helpt Nederlandse bedrijven en webshops met AI-vindbaarheid, technische SEO, productinformatie en Shopify-development.
+> Chris Online is de zelfstandige praktijk van Chris Snoek, GEO-specialist en developer in Volendam, Noord-Holland. Chris helpt bedrijven en webshops met AI-vindbaarheid, technische SEO, webdesign, Shopify-development en procesautomatisering.
 
 Canonical website: https://www.chrisonline.nl/
 Languages: Dutch (nl-NL) for services and portfolio; Dutch and English for the Shopify app product pages.
 Contact: info@chrisonline.nl
 Location: Volendam, Noord-Holland, Netherlands
-Service area: Noord-Holland and the rest of the Netherlands; collaboration can be fully remote.
+Service area: Noord-Holland, including Edam, Purmerend, Amsterdam, Hoorn, Medemblik, Zaandam, Alkmaar and Haarlem. Remote collaboration throughout the Netherlands.
 
 ## Primary pages
 
+- [GEO-specialist in Noord-Holland](https://www.chrisonline.nl/geo-specialist-noord-holland/): lokale AI-vindbaarheid en technische SEO voor bedrijven en webshops vanuit Volendam.
+- [Lokaal vindbaar in AI](https://www.chrisonline.nl/kennis/lokaal-vindbaar-in-ai/): zoekvragen vergelijken, het werkgebied beschrijven en bronlinks controleren.
 - [AI-vindbaarheid](https://www.chrisonline.nl/ai-vindbaarheid/): uitleg over Generative Engine Optimization, merkvermeldingen en bronlinks.
 - [Gratis AI-scan](https://www.chrisonline.nl/gratis-ai-scan/): vraag een persoonlijke analyse aan. Chris test twee klantvragen in ChatGPT Search, Google AI-modus en Perplexity en mailt binnen twee werkdagen drie tips.
 - [GEO-audit](https://www.chrisonline.nl/geo-audit/): klantvragen, concurrenten, brononderzoek en een verbeterplan.
@@ -22,6 +24,9 @@ Service area: Noord-Holland and the rest of the Netherlands; collaboration can b
 
 ## Shopify and development
 
+- [Website laten maken in Noord-Holland](https://www.chrisonline.nl/website-laten-maken-noord-holland/): webdesign, ontwikkeling, CMS en technische SEO voor het mkb.
+- [Centrum Fysiotherapie in Medemblik](https://www.chrisonline.nl/werk/centrum-fysiotherapie/): website met een overzicht van behandelingen en een ProcessWire-CMS.
+- [Procesautomatisering en AI voor het mkb](https://www.chrisonline.nl/automatisering/): offertes opvolgen, werkbonnen verwerken en een webshop aan de boekhouding koppelen.
 - [Shopify webshop laten maken](https://www.chrisonline.nl/shopify-webshop-laten-maken/): custom Shopify design and frontend development from strategy through launch.
 - [Shopify migration](https://www.chrisonline.nl/shopify-migratie/): controlled migrations from WooCommerce, Magento, Shopware or custom platforms to Shopify.
 - [Shopify maintenance](https://www.chrisonline.nl/shopify-onderhoud/): ongoing Shopify theme development, technical direction, performance and new sections.

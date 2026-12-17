@@ -1,4 +1,26 @@
-import { SITE } from '../config/site';
+import { BUSINESS, SERVICE_CITIES, SITE } from '../config/site';
+
+export const areaServed = [
+  { '@type': 'Country', name: 'Nederland' },
+  { '@type': 'AdministrativeArea', name: BUSINESS.address.addressRegion },
+  ...SERVICE_CITIES.map((name) => ({ '@type': 'City', name })),
+];
+
+/** Dezelfde aanbieder, regio en canonieke URL voor alle Nederlandse dienstpagina's. */
+export function serviceLd(path: string, name: string, description: string, serviceType = name) {
+  const url = new URL(path, SITE.url).href;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name,
+    serviceType,
+    description,
+    url,
+    provider: { '@id': `${SITE.url}/#business` },
+    areaServed,
+  };
+}
 
 export interface Crumb {
   label: string;
