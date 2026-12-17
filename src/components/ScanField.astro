@@ -6,7 +6,6 @@ interface Props {
 const { field: f } = Astro.props;
 const id = 'sc-' + f.name;
 const attrs = {
-  id,
   name: f.name,
   required: !f.optional,
   'aria-describedby': (f.hint ? id + '-hint ' : '') + id + '-error',
@@ -36,13 +35,14 @@ const attrs = {
         {f.type === 'textarea' ? (
           <textarea
             {...attrs}
+            id={id}
             class="input"
             rows="3"
             maxlength="1500"
             placeholder={f.placeholder}
           />
         ) : f.type === 'select' ? (
-          <select {...attrs} class="input">
+          <select {...attrs} id={id} class="input">
             <option value="">Maak een keuze</option>
             {f.options?.map((option) => (
               <option value={option}>{option}</option>
@@ -51,6 +51,7 @@ const attrs = {
         ) : (
           <input
             {...attrs}
+            id={id}
             class="input"
             type={f.type || 'text'}
             autocomplete={f.autocomplete}
