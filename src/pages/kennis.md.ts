@@ -23,8 +23,9 @@ ${list}
 
 ## Shopify-apps van Chris Online
 
-- [SpecFinch](https://apps.shopify.com/specfinch): read-only catalogusregels en change-only monitoring.
-- [Delivery Promise NL](https://apps.shopify.com/delivery-promise-nl): verwachte bezorgdatums volgens het werkschema van de merchant.
+- [SpecFinch](https://apps.shopify.com/specfinch): gratis zien welke producten een SKU, barcode, foto, categorie of beschrijving missen.
+- [PromoFinch](https://apps.shopify.com/promoproof-3): gratis zien welke kortingscodes nog werken op saleartikelen en welke producten je onder de kostprijs verkoopt.
+- [Delivery Promise NL](https://apps.shopify.com/delivery-promise-nl): gratis een verwachte bezorgdatum op de productpagina, met eigen verzenddagen en feestdagen.
 
 De apps lossen afgebakende problemen op. Ze garanderen geen conversie- of omzetstijging; effect moet per winkel worden gemeten.
 `;

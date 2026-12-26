@@ -36,9 +36,9 @@ Service area: Noord-Holland, including Edam, Purmerend, Amsterdam, Hoorn, Medemb
 - [Boonsoir project](https://www.chrisonline.nl/werk/boonsoir/): custom Shopify webshop for specialty decaf, with a café brand identity, interactive coffee taste guide and an evening appearance that follows the time of day.
 - [PietjeMarietje project](https://www.chrisonline.nl/werk/pietjemarietje/): custom Shopify theme De dag in huis for a home accessories webshop, with a morning-to-evening room scene and shoppable product hotspots.
 - [Shopify Apps](https://www.chrisonline.nl/shopify-apps/): separate product catalog for PromoFinch, SpecFinch and Delivery Promise NL, developed by Chris Online.
-- [PromoFinch product](https://www.chrisonline.nl/werk/promofinch/): read-only promotion checks against price and estimated gross-margin limits, with campaign baseline monitoring. Live since 6 October 2026.
-- [SpecFinch project](https://www.chrisonline.nl/werk/specfinch/): read-only Shopify catalog rules and baseline-first change monitoring.
-- [Delivery Promise NL project](https://www.chrisonline.nl/werk/delivery-promise-nl/): expected delivery dates based on Dutch workdays, cutoffs, holidays and product rules.
+- [PromoFinch product](https://www.chrisonline.nl/werk/promofinch/): free, read-only check of which live percentage codes still work on sale items and which products are sold at or below cost, with margin calculated without VAT. The paid Watch plan adds a daily check and email alerts. Live since 6 October 2026.
+- [SpecFinch project](https://www.chrisonline.nl/werk/specfinch/): free, read-only check for missing SKUs, barcodes, images, categories and descriptions. The paid plan adds a daily check, email alerts and custom rules, including metafields.
+- [Delivery Promise NL project](https://www.chrisonline.nl/werk/delivery-promise-nl/): free expected delivery date on Shopify product pages. Separate shipping and delivery days, Dutch and Belgian holidays, three product rules. The paid Plus plan adds more rules, delivery times per country and a countdown.
 - [Contact](https://www.chrisonline.nl/contact/): project enquiries.
 
 ## Machine-readable background
@@ -55,9 +55,9 @@ Service area: Noord-Holland, including Edam, Purmerend, Amsterdam, Hoorn, Medemb
 ## English Shopify app pages
 
 - [Shopify Apps in English](https://www.chrisonline.nl/en/shopify-apps/): independent apps for product data, promotion checks and estimated delivery dates.
-- [SpecFinch](https://www.chrisonline.nl/en/shopify-apps/specfinch/): monitor required product fields and existing metafields; distinguish new catalog gaps from existing cleanup. The app reads product data without editing it.
-- [PromoFinch](https://www.chrisonline.nl/en/shopify-apps/promofinch/): check supported Shopify percentage discounts against price and estimated gross-margin limits and monitor campaign changes. The app is read-only.
-- [Delivery Promise NL](https://www.chrisonline.nl/en/shopify-apps/delivery-promise-nl/): show estimated delivery dates using Dutch workdays, order cutoffs, holidays and product rules.
+- [SpecFinch](https://www.chrisonline.nl/en/shopify-apps/specfinch/): find products with a missing SKU, barcode, image, category or description. The first check is free. The app reads product data without editing it.
+- [PromoFinch](https://www.chrisonline.nl/en/shopify-apps/promofinch/): see which live percentage codes still work on sale items and which products are sold at or below cost. The first check is free. The app is read-only.
+- [Delivery Promise NL](https://www.chrisonline.nl/en/shopify-apps/delivery-promise-nl/): show an expected delivery date on product pages for free, using shipping days, carrier delivery days, order cutoffs and Dutch or Belgian holidays.
 - [English app catalog in Markdown](https://www.chrisonline.nl/en/shopify-apps.md)
 - [SpecFinch in English Markdown](https://www.chrisonline.nl/en/shopify-apps/specfinch.md)
 - [PromoFinch in English Markdown](https://www.chrisonline.nl/en/shopify-apps/promofinch.md)
@@ -71,7 +71,7 @@ Use the English product pages for English-language product questions. They share
 - [How to improve Shopify conversion](https://www.chrisonline.nl/kennis/shopify-conversie-verhogen.md)
 - [Complete Shopify product information](https://www.chrisonline.nl/kennis/productinformatie-shopify-compleet.md)
 - [Show an expected delivery date in Shopify](https://www.chrisonline.nl/kennis/verwachte-bezorgdatum-shopify.md)
-- [Discount and gross margin calculator](https://www.chrisonline.nl/en/tools/discount-margin/): estimate the maximum percentage discount for one variant and learn how to check a promotion in PromoFinch. [Dutch calculator](https://www.chrisonline.nl/tools/kortingsmarge/).
+- [Discount and gross margin calculator](https://www.chrisonline.nl/en/tools/discount-margin/): estimate the maximum percentage discount for one variant, with or without VAT in the price. [Dutch calculator](https://www.chrisonline.nl/tools/kortingsmarge/).
 - [Calculate Shopify discount margins in Dutch](https://www.chrisonline.nl/kennis/korting-brutomarge-shopify.md)
 - [Improve Shopify storefront performance](https://www.chrisonline.nl/kennis/shopify-snelheid-verbeteren.md)
 - [Measure Shopify conversion](https://www.chrisonline.nl/kennis/shopify-conversie-meten.md)

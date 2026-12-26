@@ -5,7 +5,7 @@ intro: 'Goede productinformatie is tegelijk verkooptekst, beslisondersteuning en
 answer: 'Bepaal per producttype welke informatie nodig is om te kiezen en te vergelijken. Modelleer herhaalbare gegevens in Shopify-metafields, toon ze op de juiste plek en controleer na imports of edits of vereiste velden gevuld blijven.'
 category: 'Productinformatie'
 pubDate: 2026-09-05
-updatedDate: 2026-12-17
+updatedDate: 2026-12-26
 readingMinutes: 8
 order: 1
 featured: false
@@ -20,7 +20,7 @@ faqs:
   - question: 'Wanneer gebruik je een Shopify-metafield?'
     answer: 'Gebruik een metafield voor een herhaalbare, getypeerde waarde die je apart wilt beheren of hergebruiken, zoals materiaal, afmetingen, onderhoudsinstructies of een maattabel.'
   - question: 'Kan SpecFinch productinformatie automatisch herstellen?'
-    answer: 'Nee. SpecFinch is bewust read-only: de app signaleert afwijkingen volgens de regels van de merchant, maar wijzigt geen productdata.'
+    answer: 'Nee. SpecFinch leest alleen mee. De app laat zien welk product, welke variant en welke SKU aandacht nodig hebben en opent het product in Shopify. De waarde vul je zelf in.'
 ---
 
 ## Begin bij de vraag van de klant
@@ -93,19 +93,18 @@ extra afbeelding. Bewaar barcodes als tekst, zodat een spreadsheet voorloopnulle
 **En als een verplicht metaveld leeg is?** Shopify ondersteunt productmetavelden in de
 [product-CSV](https://help.shopify.com/nl/manual/products/import-export/using-csv).
 Variantmetavelden controleer je apart in de bulk-editor voor varianten. Wie dit na elke
-leveranciersimport doet, kan met [SpecFinch](/werk/specfinch/) de vereiste velden vastleggen
-en de verschillen tussen twee voltooide scans bekijken.
+leveranciersimport doet, kan het ook aan [SpecFinch](/werk/specfinch/) overlaten.
 
 ## Wanneer SpecFinch helpt
 
-[SpecFinch](/werk/specfinch/) laat een merchant regels maken voor vereiste ingebouwde product- en
-variantvelden en bestaande metafields. De eerste scan legt een baseline vast; latere scans houden
-nieuwe, teruggekeerde of verergerde afwijkingen apart van de bestaande achterstand. De app vraagt
-alleen productleestoegang en voert geen correcties uit.
+[SpecFinch](/werk/specfinch/) laat gratis zien welke actieve producten een SKU, barcode, foto,
+categorie of beschrijving missen. De eerste controle start als je de app opent. Ook barcodes met een
+verkeerde lengte of een fout controlecijfer komen naar voren.
 
-Dat past vooral bij winkels waar imports, leveranciers of meerdere redacteuren een expliciet
-datacontract nodig maken. Voor inhoudelijke kwaliteit, spelling of overtuigingskracht blijft
-menselijke beoordeling nodig.
+Met het betaalde abonnement controleert de app elke dag en krijg je een e-mail als er iets nieuws
+ontbreekt. Je kunt dan ook eigen regels maken, bijvoorbeeld voor een verplicht metaveld per
+producttype. De app leest alleen mee en vult zelf niets in. Of een tekst goed en overtuigend is, blijft
+jouw beoordeling.
 
 ## Praktische controlelijst
 

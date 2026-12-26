@@ -93,15 +93,15 @@ Voorbeelden:
 
 Een app is pas relevant nadat het probleem scherp is.
 
-[SpecFinch](/werk/specfinch) past wanneer productvelden en metafields na imports of edits
-onbetrouwbaar compleet blijven. De app maakt nieuw ontbrekende informatie zichtbaar zonder de
-catalogus zelf te wijzigen. Dat ondersteunt consistente productpagina's, filters of feeds, maar is
-geen zelfstandige conversiegarantie.
+[SpecFinch](/werk/specfinch) past wanneer er na imports of wijzigingen gegevens ontbreken. De app laat
+gratis zien welke producten een SKU, barcode, foto, categorie of beschrijving missen. Aanvullen doe
+je zelf in Shopify. Dat helpt om productpagina's, filters en feeds compleet te houden, maar is geen
+garantie op meer conversie.
 
-[Delivery Promise NL](/werk/delivery-promise-nl) past wanneer een Nederlandse of op Nederland
-gerichte winkel een verwachte bezorgdatum op productpagina's wil tonen op basis van het eigen
-werkschema. De app maakt de leveringsverwachting concreter; de merchant blijft verantwoordelijk
-voor een realistische configuratie en voor het meten van effect.
+[Delivery Promise NL](/werk/delivery-promise-nl) past bij een winkel die vanuit Nederland of België
+verzendt en op de productpagina een verwachte bezorgdatum wil tonen. De app rekent met je eigen
+verzenddagen, de bezorgdagen van je vervoerder en feestdagen. Je blijft zelf verantwoordelijk voor
+realistische instellingen en voor het meten van effect.
 
 ## Test alsof je ook ongelijk kunt hebben
 

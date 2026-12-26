@@ -1,10 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { example, checkMargin, displayMargin } from '../src/lib/discount-margin.ts';
+import { example, examples, checkMargin, displayMargin } from '../src/lib/discount-margin.ts';
 const check = (changes = {}) => checkMargin({ ...example, ...changes });
 
 test('gross margin uses the discounted selling price and both limits', () => {
-  assert.deepEqual(check(), {
+  const { margin, ...amounts } = check();
+  assert.equal(margin, 0.125);
+  assert.deepEqual(amounts, {
     sale: 8000n,
     belowFloor: true,
     missing: false,
@@ -41,6 +43,33 @@ test('reject invalid or ambiguous inputs instead of showing the previous result'
     target: ['100', '120'],
     discount: ['100.01', 'NaN'],
     floor: ['1.000,00', 'X'],
+    vat: ['-1', '101', '21%'],
   }))
     for (const value of bad) assert.equal(check({ [field]: value }).error, field);
+});
+test('margin leaves out the VAT that is included in the selling price', () => {
+  const r = check({ price: '80', cost: '60', vat: '21', discount: '0', floor: '' });
+  assert.equal(r.gross, 612n);
+  assert.equal(r.margin.toFixed(4), '0.0925');
+  assert.equal(r.minimum, 9075n);
+  assert.equal(r.max, null);
+  assert.deepEqual(displayMargin(examples.nl, 'nl').values, [
+    '€\u00a080,00',
+    '24,38%',
+    '€\u00a016,12',
+    '€\u00a075,63',
+    '24,37%',
+  ]);
+  assert.deepEqual(check({ vat: '' }), check({ vat: '0' }));
+  // Whatever the rate, selling at the required price reaches the target and one cent less does not.
+  for (const vat of ['0', '5.5', '9', '21', '25'])
+    for (const cost of ['0.37', '12.34', '49.99']) {
+      const { minimum } = check({ cost, vat, floor: '' });
+      const at = (cents) =>
+        check({ price: (Number(cents) / 100).toFixed(2), cost, vat, floor: '', discount: '0' });
+      assert.equal(at(minimum).belowTarget, false);
+      assert.equal(at(minimum).margin >= 0.2 - 1e-9, true);
+      assert.equal(at(minimum - 1n).belowTarget, true);
+      assert.equal(at(minimum - 1n).margin < 0.2, true);
+    }
 });

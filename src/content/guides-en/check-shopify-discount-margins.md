@@ -1,17 +1,17 @@
 ---
 title: 'How to Check Shopify Discount Prices & Gross Margins'
-description: 'Calculate the gross margin after a Shopify percentage discount, check price floors and missing costs, and review campaign coverage before a sale.'
+description: 'Calculate the gross margin after a Shopify discount, with or without VAT, and find codes that still work on sale items before your sale starts.'
 intro: 'A discount percentage is not a margin percentage. Calculate the selling price first, then compare the estimated gross margin with the rule your team chose.'
-answer: 'For a supported percentage discount, multiply selling price by one minus the discount rate. Estimated gross margin is discounted price minus product cost, divided by discounted price, times 100. Check missing costs, product scope and discount coverage before treating a promotion check as passed.'
+answer: 'For a supported percentage discount, multiply selling price by one minus the discount rate. Take out any VAT that is included. Estimated gross margin is that price minus product cost, divided by that price, times 100. Also check which always-on codes still work on items that are already reduced.'
 pubDate: 2026-10-13
-updatedDate: 2026-12-17
+updatedDate: 2026-12-26
 appId: 'promofinch'
 appName: 'PromoFinch'
 keyTakeaways:
-  - 'Gross margin is calculated against the discounted selling price.'
+  - 'Gross margin is calculated against the discounted selling price, without VAT.'
   - 'A missing cost is an unknown input, not a zero cost.'
   - 'Check which products and buyers qualify before the sale.'
-  - 'Monitor price and cost changes during the sale and compare prices afterward.'
+  - 'A welcome or influencer code can also cut the price of items already on sale.'
 ---
 
 [Try the discount and gross margin calculator](/en/tools/discount-margin/) with your own numbers.
@@ -27,8 +27,8 @@ discount, the calculation is:
 **Estimated gross margin = (discounted price − product cost) ÷ discounted price × 100**
 
 If the discounted price is zero or the cost is unavailable, do not report a normal margin
-percentage. Resolve the inputs first. This estimate is not net profit: taxes, shipping,
-payment fees and other business costs need a separate assessment.
+percentage. Resolve the inputs first. This estimate is not net profit: shipping, payment fees
+and other business costs need a separate assessment.
 
 ## Worked example: $100 price, $70 cost, 20% discount
 
@@ -50,6 +50,14 @@ It is not 30%, which would describe the margin before this discount.
 
 The thresholds are your team's choices. This example does not recommend a universal price
 floor or margin target.
+
+## What if my Shopify prices include VAT?
+
+Many European stores show prices with VAT included, while the cost per item is recorded without it.
+Divide the discounted price by one plus the VAT rate before you calculate the margin.
+
+A price of €80 including 21% VAT is €66.12 without VAT. With a cost of €60, €6.12 is left. That is a
+gross margin of **9.25%**, not the 25% you get when you forget the VAT.
 
 ## How much can I discount an item and still keep a 20% gross margin?
 
@@ -79,45 +87,40 @@ discounts can combine with it. Shopify's
 explains why checkout behavior needs its own review. A simple calculation cannot represent
 every combination, customer condition or checkout outcome.
 
-## Choose a spreadsheet or a recurring check
+## Do always-on codes still work on your sale items?
 
-A spreadsheet can work for a small, one-off promotion with clear inputs. Keep a copy of the
-scope, calculation and thresholds you approved. If prices, costs or discounts change during
-the campaign, repeat the calculation using the changed inputs.
+A welcome, influencer or loyalty code often stays active all year. It may also apply to products you
+have already reduced. A jacket reduced from $100 to $80 sells for $72 when a customer adds a 10%
+code. Before each sale, list the active codes and the products they apply to. A common solution is to
+limit those codes to a collection of full-price products.
 
-[PromoFinch](/en/shopify-apps/promofinch/) brings defined price floors, estimated gross-margin
-limits and maximum discounts together for a supported subset of basic Shopify percentage
-discount codes and automatic product percentage discounts. It reports findings with the inputs
-behind each calculation. Missing costs and unsupported conditions remain visible.
+## Choose a spreadsheet or an app
+
+A spreadsheet can work for a small, one-off promotion with clear inputs. Repeat the calculation when
+prices, costs or discounts change.
+
+[PromoFinch](/en/shopify-apps/promofinch/) does the check for your whole store. The first check is
+free and starts when you open the app. It lists sale items that still accept a live percentage code,
+products at or below cost, and products without a cost. You can also test a percentage before you
+create the discount. The paid Watch plan checks every day and emails you when a new problem appears.
 
 ## Know what PromoFinch can check
 
-PromoFinch uses the store's base currency and available product costs. Uncertain discount
-conditions remain unsupported. Basic discounts with active or scheduled Shopify Rollouts
-are outside the supported check. Do not approve a campaign just because the supported part
-looks acceptable: review the report's coverage and unresolved inputs too.
+PromoFinch calculates active percentage codes and automatic percentage discounts, and combined codes
+where Shopify's rules allow it. Fixed amounts, buy X get Y, market-specific discounts, subscription
+discounts, discounts from other apps and discounts in a Shopify Rollout are listed as not checked,
+with the reason. Prices are checked in your store currency.
 
-The app is read-only. It does not block a checkout discount, change prices, automatically
-restore prices or simulate a full checkout. It does not calculate net profit or certify
-legal price compliance.
+The app only reads your store. It does not block a discount at checkout, change prices or calculate
+net profit.
 
-## Monitor the campaign and its ending
+## A checklist before your sale
 
-When a complete check passes before the promotion ends, PromoFinch saves the starting
-prices and starts monitoring automatically. Review new findings when a price, cost or discount
-changes. Afterward, compare selling and compare-at prices against the approved starting
-values, and investigate differences in Shopify.
+1. Confirm the cost per item for each variant.
+2. Check whether your prices include VAT, and at which rate.
+3. List every active code and automatic discount, including the ones without an end date.
+4. Decide which codes may apply to products that are already reduced.
+5. Calculate the lowest price a customer can pay, and compare it with your minimum price and margin.
+6. Place a test order before the sale starts, and check again when prices or codes change.
 
-A compare-at value, a current selling price and a percentage discount are separate inputs.
-Do not assume that every crossed-out price implies the same discount calculation.
-
-## A campaign review checklist
-
-1. Select the campaign's products and variants.
-2. Confirm usable product costs and the base currency.
-3. Record minimum price, minimum estimated gross margin and maximum discount rules.
-4. Review unsupported discounts and missing inputs.
-5. Calculate supported scenarios and resolve findings before the sale.
-6. Review changes during the sale and compare prices when it ends.
-
-See [PromoFinch's supported discount checks and installation link](/en/shopify-apps/promofinch/).
+See [which discounts PromoFinch checks and how to install it](/en/shopify-apps/promofinch/).

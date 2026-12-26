@@ -4,7 +4,7 @@ description: 'A practical Shopify product data audit: check missing SKUs and bar
 intro: 'Start with the fields your catalog actually needs. A blank value matters when a product page, supplier workflow or integration depends on it.'
 answer: 'Export Shopify products to inspect SKU and barcode columns, then review required product and variant metafields separately. Define which fields are required for each product group, record existing gaps, and repeat the same checks after imports or bulk edits.'
 pubDate: 2026-10-13
-updatedDate: 2026-12-17
+updatedDate: 2026-12-26
 appId: 'specfinch'
 appName: 'SpecFinch'
 keyTakeaways:
@@ -63,34 +63,32 @@ numbers illustrate the workflow; they are not customer results.
 
 ## When SpecFinch fits this workflow
 
-[SpecFinch](/en/shopify-apps/specfinch/) checks merchant-defined required product fields,
-variant SKUs, barcodes and existing product or variant metafields. You can create up to ten
-data contracts for active products, selected product types or collections.
+[SpecFinch](/en/shopify-apps/specfinch/) checks active products for missing SKUs, barcodes, images,
+categories and descriptions. The first check is free and starts when you open the app. For each gap
+you see the product, variant and SKU, and you can open the product in Shopify to fix it.
 
-The first successful full scan establishes the baseline. Subsequent scans distinguish new,
-returned, worsened and resolved findings. Manual and daily scans, CSV exports and Shopify
-product links support follow-up. The app reads product data without changing it.
+The paid plan repeats the check every day and emails you when something new goes missing. It also
+adds your own rules, including rules for product and variant metafields, and CSV export.
 
-Use a manual review for a one-off cleanup. Consider recurring scans when imports or several
-editors can repeatedly remove required data. SpecFinch does not create SKUs, verify GTIN
-authenticity, fill metafields or guarantee feed acceptance or search rankings.
+A manual review is enough for a one-time cleanup of a small catalog. SpecFinch does not change your
+products, create SKUs or guarantee that a feed is accepted.
 
 ## Questions to answer before installing
 
 ### Can I use SpecFinch as a barcode validator?
 
-You can require a barcode to be present. Presence is not authenticity: the app does not
-validate GTIN ownership or certify the identifier. Check questionable values with the supplier.
+Partly. The app finds barcode numbers with a wrong length or check digit. It cannot tell who owns a
+GTIN or whether the number belongs to that product. Check questionable values with the supplier.
 
 ### Does a missing field always mean an error?
 
-No. It is a finding against your selected requirements. Optional fields should remain optional,
-and your team decides whether a value needs correction.
+No. Some products do not need a barcode, for example. You can ignore a finding in SpecFinch and
+restore it later.
 
 ### How do I keep the report useful?
 
-Start with one product group and a few important fields. Review the baseline, assign ownership,
-then check the next import. Expand the scope once the team can act on the findings.
+Start with the problem that affects the most products. Fix it, then check the next import. Add your
+own rules once the standard gaps are under control.
 
 ## Before your next import
 

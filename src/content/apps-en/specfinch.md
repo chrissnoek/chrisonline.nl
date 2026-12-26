@@ -1,113 +1,109 @@
 ---
-title: 'SpecFinch: Find Missing Shopify SKUs & Metafields'
-description: 'Find missing Shopify SKUs, barcodes and required metafields after imports or edits. SpecFinch separates new issues from your backlog with read-only scans.'
-heroTitle: 'Find missing SKUs, barcodes & metafields.'
-intro: 'SpecFinch checks the Shopify product data your team requires. See which fields went missing after an import or edit, with new issues separated from existing cleanup.'
-updatedDate: 2026-12-17
+title: 'SpecFinch: Find Missing Shopify SKUs & Barcodes'
+description: 'See which Shopify products are missing a SKU, barcode, image, category or description. The first check is free and starts when you open the app.'
+heroTitle: 'Find missing SKUs and barcodes.'
+intro: 'SpecFinch shows which products are missing a SKU, barcode, image, category or description. The first check is free and starts as soon as you open the app.'
+updatedDate: 2026-12-26
 relatedGuide: 'find-missing-shopify-product-data'
-tagline: 'Catch new gaps in your Shopify product data.'
-audience: 'Shopify teams managing product data through supplier imports, integrations, bulk updates and everyday edits.'
+tagline: 'See which products are missing a SKU or barcode.'
+audience: 'Shopify stores with many variants, fed by supplier files, imports or several editors.'
 features:
-  - 'Check missing variant SKUs, barcodes and required product or variant metafields using your own rules'
-  - 'Separate new, returned, worsened and resolved findings from existing cleanup work'
-  - 'Review daily scans, scan history and CSV exports without changing product data'
-coverAlt: 'SpecFinch in Shopify Admin showing a data contract, current findings and the last completed catalog scan in a test store.'
+  - 'Free check for missing SKUs, barcodes, images, categories and descriptions, without setup'
+  - 'Find barcodes with a wrong length or check digit'
+  - 'See the exact product, variant and SKU for every gap'
+  - 'Paid plan: a daily check, an email when a new gap appears, your own rules and CSV export'
+coverAlt: 'SpecFinch in Shopify Admin showing how many products miss a SKU, barcode, image, category or description in a test store.'
 galleryAlts:
-  - 'The SpecFinch contract builder with required product fields and existing metafields selected for monitoring.'
-  - 'SpecFinch scan history showing baseline and follow-up scans with the status of detected catalog changes.'
+  - 'The SpecFinch findings list with the product, variant and SKU for each missing value.'
+  - 'A SpecFinch rule with the required product fields and metafields for a group of products.'
 ---
 
-## Which SKUs and barcodes went missing after a CSV import?
+## Which products are missing a SKU or barcode?
 
-Run a full SpecFinch scan before the import and repeat it afterwards using the same rules.
-Suppose the small blue sweater already had a blank barcode, while the medium lost its SKU
-between scans. The missing SKU appears as a new issue. The barcode stays on the existing list.
+Open SpecFinch and the first check starts by itself. There is nothing to set up. The app reads your
+active products and counts each problem:
 
-If you install SpecFinch after the import, the first scan tells you what is missing now.
-You need an earlier scan or export to compare against yesterday’s catalog. A difference between
-scans alone cannot tell you whether the import or another edit caused it.
+- missing SKUs and barcodes, per variant;
+- products without an image or video;
+- products without a category;
+- products without a description;
+- barcodes with a wrong length or check digit.
 
-## Define the required fields for your Shopify catalog
+If you use your own numbers as barcodes, switch that last check off. Barcodes with letters are never
+flagged.
 
-Create up to ten data contracts for all active products, selected product types or collections.
-Mark built-in product fields, variant fields and existing metafields as required within each
-contract. Your rules describe the data your team expects to be present.
+## Fix the gap in Shopify
 
-For example, a store might require a material metafield for a product group because its filters
-depend on that value. A later import that leaves that field empty can then produce a finding
-against that specific rule.
+Open a problem to see the product, variant and SKU. **Fix in Shopify** opens Shopify's own editor
+on top of the app. Fill in the value, save, and SpecFinch checks that product again.
 
-## Check missing SKUs and barcodes after a Shopify import
+SpecFinch only reads your products. It can tell that a barcode number is built correctly, but not
+that it belongs to the right product. Your supplier has to confirm that.
 
-An import can leave a variant SKU or barcode empty while the product still appears in your
-catalog. Make these fields required only for the products that need them. After a successful
-follow-up scan, investigate newly missing values through the finding's Shopify product link.
+## What went missing since the last import?
 
-SpecFinch checks whether required values are present. It does not verify GTIN authenticity,
-check barcode ownership or certify a product feed. A non-empty value can still be wrong.
+On the paid plan, SpecFinch checks your store every day. Suppose the small blue sweater never had a
+barcode, and the medium lost its SKU during an import. The missing SKU is new, so you get an email
+about it. The old barcode gap stays on your list without a daily reminder.
 
-For a one-off review, a Shopify product CSV can help you inspect SKU and barcode columns.
-Recurring rule-based scans are useful when the same requirements need checking after each
-change. See the [step-by-step product data guide](/en/guides/find-missing-shopify-product-data/)
-for a manual workflow and the limits of product CSVs.
+The comparison shows what changed, not why. If you install the app after an import, the first check
+shows what is missing now.
 
-## Keep new missing fields separate from existing cleanup
+## Check metafields and your own requirements
 
-The first completed full scan establishes a baseline. Existing gaps remain visible as cleanup
-work. Later successful scans distinguish newly missing, returned, worsened and resolved findings.
-This gives your team a way to review changes without treating the same old backlog as a new
-problem every day.
+The paid plan lets you create up to ten rules for all active products, product types or
+collections. For example, require a material metafield for every sweater, or a minimum length for
+descriptions. Product and variant metafields are both supported.
 
-Daily full scans and a manual scan option support regular checks. Filterable findings,
-scan history, direct links to Shopify products and CSV exports help you investigate. An optional
-email digest reports relevant changes.
+## Free plan and paid plan
+
+|                                                           | Free                            | Paid               |
+| --------------------------------------------------------- | ------------------------------- | ------------------ |
+| Check SKUs, barcodes, images, categories and descriptions | Whenever you want               | Also every day     |
+| Number of products                                        | The first 1,000 active products | Without that limit |
+| All findings on screen                                    | Yes                             | Yes                |
+| Email for new gaps, your own rules and CSV export         | No                              | Yes                |
+
+You find the current price and trial in the
+[Shopify App Store](https://apps.shopify.com/specfinch).
 
 ## Who is SpecFinch for?
 
-SpecFinch fits Shopify teams that manage a changing catalog through several people or systems
-and already know which fields their storefront or downstream processes require. It is useful
-when the question is: “What required product data has gone missing since our last successful
-check?”
-
-It does not write descriptions, fill metafields or decide which values are correct. Complete
-data can support product pages, filters and feeds, but the app does not guarantee search rankings,
-conversion or revenue.
+SpecFinch suits stores with many variants that are filled by supplier files, integrations or several
+people. For a one-time cleanup of a small catalog, a product export and a spreadsheet may be enough.
+The [product data guide](/en/guides/find-missing-shopify-product-data/) shows how to do that.
 
 ## Questions about SpecFinch
 
-### Does SpecFinch change my products or metafields?
+### Does SpecFinch change my products?
 
-No. SpecFinch uses product read access. It identifies missing required data; your team reviews
-the findings and makes any corrections in Shopify.
+No. The app only has permission to read products. You make every change in Shopify.
 
-### Can I monitor Shopify metafields?
+### Does SpecFinch validate barcodes?
 
-Yes. Existing product and variant metafields can be marked as required in a data contract,
-alongside supported built-in fields. SpecFinch checks whether required data is present.
+It checks the length and the check digit of barcode numbers. It does not check who owns a GTIN or
+whether the number belongs to that product.
 
-### Does SpecFinch validate barcodes or fix missing SKUs?
+### Can SpecFinch create missing SKUs?
 
-It can check that a required SKU or barcode is present. It does not validate GTIN authenticity,
-create identifiers or edit your data. Review the value with the responsible supplier or team.
+No. It shows which variants have no SKU and opens them in Shopify, so you can fill them in.
 
-### What happens to issues that existed before installation?
+### What happens to gaps that existed before I installed the app?
 
-The first completed full scan records them in the baseline. They remain available as existing
-cleanup work, separate from changes detected in later successful scans.
+They are on your list after the first check. Emails only report gaps that are new, came back or got
+worse.
 
-### Can I export findings for my team?
+### What if I have more than 1,000 products?
 
-Yes. Findings are filterable and can be exported as CSV. Scan history and direct product links
-provide context for follow-up work.
+The free plan checks the first 1,000 active products and says that the result is partial. The paid
+plan checks the rest as well.
 
 ### Is the app available in English?
 
-Yes. SpecFinch's interface is in English. Installation, current pricing and trial details are
-available in the [Shopify App Store](https://apps.shopify.com/specfinch).
+Yes. The interface is in English. Support is available in English and Dutch.
 
 ## Built and supported by Chris Online
 
-SpecFinch is an independent Shopify app designed and developed by Chris Snoek, Chris Online.
-It has been publicly available since 3 September 2026. The screenshots show genuine app screens
-from a test store. Contact [info@chrisonline.nl](mailto:info@chrisonline.nl) with product or setup
-questions.
+I'm Chris Snoek, and I build and support SpecFinch myself. You can message me anytime, 24/7, and I
+reply personally as soon as I can: [info@chrisonline.nl](mailto:info@chrisonline.nl). The app has
+been in the Shopify App Store since 3 September 2026. The screenshots come from a test store.

@@ -1,5 +1,17 @@
-export const example = { price: '100', cost: '70', discount: '20', target: '20', floor: '85' };
+export const example = {
+  price: '100',
+  cost: '70',
+  vat: '0',
+  discount: '20',
+  target: '20',
+  floor: '85',
+};
 type Inputs = typeof example;
+// Dutch shops show prices including VAT, so the Dutch example does too.
+export const examples: Record<'nl' | 'en', Inputs> = {
+  nl: { ...example, cost: '50', vat: '21', floor: '75' },
+  en: example,
+};
 const full = 10000n;
 
 // Money in cents and rates in basis points. A blank cost differs from a recorded zero.
@@ -13,18 +25,23 @@ export function checkMargin(input: Inputs) {
     discount = parse(input.discount),
     target = parse(input.target);
   const cost = parse(input.cost),
-    floor = parse(input.floor);
+    floor = parse(input.floor),
+    vat = input.vat.trim() ? parse(input.vat) : 0n;
   if (price === null || price === 0n) return { error: 'price' } as const;
   if (cost === null && input.cost.trim()) return { error: 'cost' } as const;
+  if (vat === null || vat > full) return { error: 'vat' } as const;
   if (discount === null || discount > full) return { error: 'discount' } as const;
   if (target === null || target >= full) return { error: 'target' } as const;
   if (floor === null && input.floor.trim()) return { error: 'floor' } as const;
   const sale = (price * (full - discount) + full / 2n) / full;
   const belowFloor = sale < (floor ?? 0n);
   if (cost === null) return { sale, belowFloor, missing: true } as const;
-  const gross = sale - cost;
+  // Selling prices may include VAT; the unit cost never does.
+  const withVat = full + vat;
+  const gross = (sale * full + withVat / 2n) / withVat - cost;
+  const margin = sale === 0n ? null : 1 - Number(cost * withVat) / Number(sale * full);
   const divisor = full - target;
-  const required = (cost * full + divisor - 1n) / divisor;
+  const required = (cost * withVat + divisor - 1n) / divisor;
   // A zero selling price has no defined margin, even when the cost is zero.
   const min = required === 0n ? 1n : required;
   const minimum = floor !== null && floor > min ? floor : min;
@@ -34,6 +51,7 @@ export function checkMargin(input: Inputs) {
     belowFloor,
     missing: false,
     gross,
+    margin,
     minimum,
     max,
     belowTarget: sale < min,
@@ -49,6 +67,7 @@ export function displayMargin(input: Inputs, lang: 'nl' | 'en') {
       ? {
           price: 'Vul een verkoopprijs boven nul in.',
           cost: 'Vul een geldige kostprijs in of laat die leeg.',
+          vat: 'Kies een btw-tarief van 0 tot en met 100%.',
           discount: 'Kies een korting van 0 tot en met 100%.',
           target: 'Kies een marge van 0 tot 100% (exclusief 100%).',
           floor: 'Vul een geldige minimumprijs in of laat die leeg.',
@@ -56,6 +75,7 @@ export function displayMargin(input: Inputs, lang: 'nl' | 'en') {
       : {
           price: 'Enter a selling price above zero.',
           cost: 'Enter a valid cost or leave it blank.',
+          vat: 'Enter a VAT rate from 0% to 100%.',
           discount: 'Enter a discount from 0% to 100%.',
           target: 'Enter a margin from 0% to less than 100%.',
           floor: 'Enter a valid price floor or leave it blank.',
@@ -83,7 +103,7 @@ export function displayMargin(input: Inputs, lang: 'nl' | 'en') {
     empty[0] = amount(sale);
     return { values: empty, status: notes.join(' ') };
   }
-  const { max, minimum, gross, belowTarget } = result;
+  const { max, minimum, gross, margin, belowTarget } = result;
   if (!sale)
     notes.push(
       nl
@@ -107,7 +127,7 @@ export function displayMargin(input: Inputs, lang: 'nl' | 'en') {
   return {
     values: [
       amount(sale),
-      sale ? pct(Number(gross * 100n) / Number(sale)) : '—',
+      margin === null ? '—' : pct(margin * 100),
       amount(gross),
       amount(minimum),
       max === null ? (nl ? 'Geen ruimte' : 'Not feasible') : pct(Number(max) / 100),

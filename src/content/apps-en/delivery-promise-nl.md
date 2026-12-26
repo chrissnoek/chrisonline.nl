@@ -1,16 +1,16 @@
 ---
-title: 'Delivery Promise NL | Shopify Delivery Dates for Dutch Holidays'
-description: 'Delivery Promise NL shows estimated delivery dates on Shopify product pages using Dutch public holidays, order cutoffs, workdays and store closures.'
+title: 'Delivery Promise NL | Free Delivery Dates for Shopify'
+description: 'Show a free estimated delivery date on Shopify product pages. Set your shipping days, your carrier’s delivery days and Dutch or Belgian holidays.'
 heroTitle: 'Show an estimated delivery date before checkout.'
-intro: 'Give shoppers a date or range beside the buy button. Delivery Promise NL calculates it from your workdays, order cutoffs, Dutch public holidays and product-specific lead times.'
-updatedDate: 2026-12-17
+intro: 'Put an expected delivery date beside the buy button. Delivery Promise NL counts your shipping days, your carrier’s delivery days and Dutch or Belgian public holidays.'
+updatedDate: 2026-12-26
 relatedGuide: 'show-estimated-delivery-date-shopify'
-tagline: 'Show shoppers when their order is expected to arrive.'
-audience: 'Shopify stores selling to customers in the Netherlands with a predictable packing and shipping schedule.'
+tagline: 'Show shoppers when to expect their parcel.'
+audience: 'Shopify stores that ship from the Netherlands or Belgium on a predictable schedule.'
 features:
-  - 'Show a date or range near the buy button using an Online Store 2.0 app block'
-  - 'Account for Dutch public holidays, closures and product-specific lead times'
-  - 'Preview different order times and write the storefront message in Dutch or English'
+  - 'Show an expected date or range near the buy button, free and without a limit on views'
+  - 'Set shipping days and delivery days separately, including Saturday delivery'
+  - 'Use Dutch or Belgian public holidays, your own closed days and product rules'
 coverAlt: 'Delivery Promise NL preview showing an estimated delivery range and the schedule used to calculate it.'
 galleryAlts:
   - 'Delivery Promise NL in Shopify Admin with processing days, order cutoffs and publication status.'
@@ -19,48 +19,65 @@ galleryAlts:
   - 'Delivery Promise NL shown in the Shopify theme editor’s mobile preview.'
 ---
 
-## Which Shopify app accounts for Dutch public holidays?
+## Which Shopify app shows a delivery date for free?
 
-Delivery Promise NL lets you exclude Dutch holidays and your own closure dates when calculating
-an estimated arrival date on the product page. Review the preselected holidays and clear any
-dates when your team works as usual.
+Delivery Promise NL puts an expected delivery date beside your buy button at no cost and with no
+limit on views. A shopper reads, for example: “Order before 16:00: expected tomorrow.” After your
+cutoff, the app moves the day and the date by itself.
 
-For example, consider an order placed on Thursday 24 December 2026. A store that ships on
-weekdays before 16:00 Amsterdam time, closes for Christmas and allows one working day in transit
-would show **Monday 28 December** at 15:59. At 16:00 the order moves to Monday’s dispatch, so
-the estimated arrival becomes **Tuesday 29 December**.
+## Set shipping days and delivery days separately
 
-## Set the calendar your store actually works to
+Your team may pack from Monday to Friday while your carrier also delivers on Saturday. The app
+treats those as two schedules. With a 16:00 cutoff and next-day delivery by PostNL:
 
-Choose your working days, daily cutoff, processing and transit time. The app starts with the
-Europe/Amsterdam time zone. You can enable Dutch public holidays and add dates when your business
-is closed. Set a different lead time for a product, tag or vendor when it needs extra processing.
+- **Ordered on Friday 8 January 2027 at 14:00:** expected on Saturday 9 January.
+- **Ordered the same Friday at 18:00:** expected on Tuesday 12 January, because the parcel leaves on Monday.
 
-Use the preview to see what happens before and after the cutoff, or when the next working day
-is a holiday. It shows which schedule and product rule it used. Try the
+Around Christmas, an order on Thursday 24 December 2026 at 15:59 is expected on
+**Monday 28 December**. At 16:00 the order moves to Monday’s dispatch, so shoppers see
+**Tuesday 29 December**. Try the
 [worked cutoff and holiday example](/en/guides/show-estimated-delivery-date-shopify/).
 
-## Add the estimate to your product template
+## Three questions and one block
 
-Delivery Promise NL uses an app block in the Shopify theme editor. In a compatible Online Store
-2.0 product template, place the block near the buy button and check it on desktop and mobile.
-Write the message in Dutch or English and choose a single date or a range that fits your schedule.
+1. **When do you ship?** Choose your shipping days and the cutoff for each day.
+2. **Who delivers your parcels?** The app fills in delivery days for PostNL and DHL. Check them against your own agreement.
+3. **When are you closed?** Pick Dutch or Belgian public holidays and add your own closed days.
+
+Then place the block near the buy button in the Shopify theme editor. While you set things up, the
+app shows the exact sentence a shopper would read at that moment.
+
+## What is free and what is in Plus?
+
+- **Free:** the delivery date on your product page, Dutch and Belgian holidays, your own texts in Dutch and English, and three product rules.
+- **Plus:** 25 product rules, delivery times per country and a countdown to your cutoff.
+
+The [Shopify App Store](https://apps.shopify.com/delivery-promise-nl) shows the price of Plus and
+its trial. If you stop Plus, your delivery date stays on the page.
 
 ## Questions about Delivery Promise NL
 
 ### Can Shopify already show delivery dates?
 
-Shopify has its own delivery-date options. Shop Promise can also show dates on product pages for
-eligible stores. Delivery Promise NL gives you a product-page block based on the Dutch calendar,
-cutoffs and product exceptions you configure. Check [Shopify’s delivery-date options](https://help.shopify.com/en/manual/fulfillment/setup/delivery-expectations/overview).
+Shopify can show its own date at checkout, and Shop Promise can also show dates on product pages for
+eligible stores. Delivery Promise NL covers the product page with your own shipping days and
+holidays. Check that both dates match. See [Shopify’s delivery-date options](https://help.shopify.com/en/manual/fulfillment/setup/delivery-expectations/overview).
 
-### What information goes into the date?
+### What do shoppers see when a product is sold out?
 
-The estimate uses the configured calendar and product rule. It has no destination, stock or
-live carrier inputs. Keep the wording as an estimate and allow a range when packing or transit varies.
+No delivery date, so your store does not promise something it cannot ship.
+
+### Is the date guaranteed?
+
+No. It is an estimate based on your settings. The app does not track parcels and does not know about
+carrier delays.
+
+### What access does the app need?
+
+It asks for no access to your products, orders or customers. The date is calculated in the
+visitor’s browser from your settings and details already on the product page.
 
 ### What do I need to use the app?
 
-Use an Online Store 2.0 theme that supports app blocks. The Shopify App Store listing shows the
-current price and trial details. You can contact the developer for help with the calendar, wording
-or block placement.
+An Online Store 2.0 theme that supports app blocks. I’m Chris Snoek, the maker. Send me a message
+if you would like help with your schedule, wording or block placement.

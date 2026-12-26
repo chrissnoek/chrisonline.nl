@@ -2,19 +2,20 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import { breadcrumbLd } from '../lib/seo';
-import { example, displayMargin } from '../lib/discount-margin';
+import { examples, displayMargin } from '../lib/discount-margin';
 
 interface Props {
   lang: 'nl' | 'en';
 }
 const { lang } = Astro.props;
 const nl = lang === 'nl';
+const example = examples[lang];
 const title = nl
   ? 'Maximale korting en brutomarge berekenen'
   : 'Discount and gross margin calculator';
 const description = nl
-  ? 'Bereken de actieprijs, brutomarge en maximale korting per variant. Leer daarna hoe je in PromoFinch je Shopify-actie controleert.'
-  : 'Find the sale price, gross margin and maximum discount for one variant. Then check your Shopify promotion in PromoFinch.';
+  ? 'Bereken de actieprijs, brutomarge en maximale korting per variant, met of zonder btw in je prijs. Controleer daarna je hele Shopify-winkel met PromoFinch.'
+  : 'Find the sale price, gross margin and maximum discount for one variant, with or without VAT in the price. Then check your whole Shopify store with PromoFinch.';
 const product = nl ? '/werk/promofinch/' : '/en/shopify-apps/promofinch/';
 const crumbs = [
   { label: 'Shopify Apps', href: nl ? '/shopify-apps/' : '/en/shopify-apps/' },
@@ -24,7 +25,8 @@ const crumbs = [
 const labels = nl
   ? {
       price: 'Verkoopprijs (€)',
-      cost: 'Kostprijs per stuk (€)',
+      cost: 'Kostprijs zonder btw (€)',
+      vat: 'Btw in je verkoopprijs (%)',
       discount: 'Korting (%)',
       target: 'Gewenste brutomarge (%)',
       floor: 'Minimumprijs (€)',
@@ -32,6 +34,7 @@ const labels = nl
   : {
       price: 'Selling price ($)',
       cost: 'Cost per item ($)',
+      vat: 'VAT included in the price (%)',
       discount: 'Discount (%)',
       target: 'Target gross margin (%)',
       floor: 'Price floor ($)',
@@ -83,7 +86,7 @@ const initial = displayMargin(example, lang);
                 inputmode="decimal"
                 autocomplete="off"
                 value={example[key]}
-                required={key !== 'cost' && key !== 'floor'}
+                required={key !== 'cost' && key !== 'floor' && key !== 'vat'}
                 aria-describedby="hint"
               />
             </label>
@@ -93,8 +96,8 @@ const initial = displayMargin(example, lang);
         <p id="hint">
           {
             nl
-              ? 'Laat een onbekende kostprijs of een ongebruikte minimumprijs leeg. Gebruik maximaal twee decimalen en geen duizendtallenpunten.'
-              : 'Leave cost blank if unknown and price floor blank if unused. Use up to two decimals without thousands separators.'
+              ? 'Zijn je prijzen exclusief btw? Vul dan 0 in bij btw. Laat een onbekende kostprijs of een ongebruikte minimumprijs leeg. Gebruik maximaal twee decimalen en geen duizendtallenpunten.'
+              : 'Keep VAT at 0 if tax is added at checkout. Leave cost blank if unknown and price floor blank if unused. Use up to two decimals without thousands separators.'
           }
         </p>
       </fieldset>
@@ -127,45 +130,35 @@ const initial = displayMargin(example, lang);
           <>
             <h2>Wat blijft er over na 20% korting?</h2>
             <p>
-              Bij €100 verkoopprijs en €70 kostprijs houd je na 20% korting €10 per stuk over. Je
-              deelt die €10 door de actieprijs van €80. Je brutomarge is dus <strong>12,5%</strong>.
-              Een tweede variant die €60 kost, haalt bij dezelfde actieprijs 25%.
+              Een jas kost in je winkel €100 inclusief 21% btw. Na 20% korting betaalt de klant €80.
+              Daarvan is €66,12 voor jou, de rest is btw. Bij een kostprijs van €50 houd je €16,12
+              per stuk over. Je brutomarge is dus <strong>24,38%</strong>. Zonder naar de btw te
+              kijken zou je op 37,5% uitkomen.
             </p>
             <p>
-              Wil je minstens 20% brutomarge op de eerste variant? Deel €70 door 0,80. De uitkomst
-              van €87,50 ligt boven je minimumprijs van €85. De hoogste grens bepaalt hoeveel
+              Wil je minstens 20% brutomarge? Deel €50 door 0,80 en tel de btw erbij op. De uitkomst
+              van €75,63 ligt boven je minimumprijs van €75. De hoogste grens bepaalt hoeveel
               korting er mogelijk is. In dit voorbeeld is dat{' '}
-              <strong>maximaal 12,5% korting</strong>.
+              <strong>maximaal 24,37% korting</strong>.
             </p>
             <p>
-              Gebruik voor beide bedragen dezelfde btw-basis. De rekenhulp rondt de actieprijs af op
-              centen, de benodigde prijs naar boven en de maximale korting naar beneden op twee
-              decimalen. Verzendkosten, betaalfees en retouren blijven buiten de berekening. Je
-              invoer wordt in je browser verwerkt.
+              Vul je kostprijs altijd zonder btw in. De rekenhulp rondt de actieprijs af op centen,
+              de benodigde prijs naar boven en de maximale korting naar beneden op twee decimalen.
+              Verzendkosten, betaalfees en retouren blijven buiten de berekening. Je invoer wordt in
+              je browser verwerkt.
             </p>
-            <h2>Hoe controleer ik meer varianten in PromoFinch?</h2>
-            <ol>
-              <li>
-                Controleer in Shopify per variant de kostprijs. Zorg dat je account kostprijzen mag
-                zien. Een leeg veld betekent dat je de marge nog niet kunt beoordelen.
-              </li>
-              <li>
-                Stel in <a href={product}>PromoFinch</a> je minimumprijs, minimale brutomarge en
-                maximale korting in.
-              </li>
-              <li>
-                Kies een ondersteunde procentuele productkorting met een einddatum in de toekomst.
-                Geef je actie een naam en start de controle.
-              </li>
-              <li>
-                Open een melding en vergelijk de actieprijs en kostprijs met je ingestelde grens.
-                Corrigeer de gegevens in Shopify en klik op <strong>Check again now</strong>.
-              </li>
-            </ol>
+            <h2>Hoe controleer ik mijn hele winkel?</h2>
             <p>
-              Bij een volledige, geslaagde controle van een nog niet afgelopen actie start de
-              monitoring automatisch. PromoFinch toont ontbrekende gegevens en niet-ondersteunde
-              voorwaarden. De app wijzigt geen prijzen en blokkeert geen korting in de checkout.
+              <a href={product}>PromoFinch</a> doet deze berekening voor alle varianten in je
+              Shopify-winkel. De eerste controle is gratis en start als je de app opent. Bevestig je
+              btw-tarief en bekijk daarna welke saleartikelen nog een kortingscode accepteren en
+              welke producten je op of onder de kostprijs verkoopt.
+            </p>
+            <p>
+              Plan je een sale? Vul bij <strong>Test a percentage</strong> je korting in. Je ziet
+              welke producten daarmee onder de kostprijs uitkomen, zonder eerst een korting aan te
+              maken. PromoFinch leest alleen mee: de app wijzigt geen prijzen en blokkeert geen
+              korting in de checkout.
             </p>
             <p>
               Lees{' '}
@@ -194,34 +187,28 @@ const initial = displayMargin(example, lang);
               <strong>maximum discount of 12.5%</strong>.
             </p>
             <p>
-              Use the same tax basis for both amounts. This calculator rounds the sale price to
-              cents, the required price up to the next cent when needed and the maximum discount
-              down to two decimals. Shipping, payment fees and returns are excluded. Your inputs are
+              This example uses prices without tax. The calculator rounds the sale price to cents,
+              the required price up to the next cent when needed and the maximum discount down to
+              two decimals. Shipping, payment fees and returns are excluded. Your inputs are
               processed in your browser.
             </p>
-            <h2>How do I check multiple variants in PromoFinch?</h2>
-            <ol>
-              <li>
-                Check each variant’s cost per item in Shopify. Make sure your account can view
-                costs. A blank cost means you cannot assess that variant’s margin yet.
-              </li>
-              <li>
-                In <a href={product}>PromoFinch</a>, set your price floor, minimum gross margin and
-                maximum discount.
-              </li>
-              <li>
-                Choose a supported product percentage discount with a future end date. Name the
-                promotion and run the first check.
-              </li>
-              <li>
-                Open a finding and compare the sale price and cost with your rule. Make corrections
-                in Shopify and select <strong>Check again now</strong>.
-              </li>
-            </ol>
+            <h2>What if my prices include VAT?</h2>
             <p>
-              Monitoring starts automatically once a complete check passes for a promotion that
-              hasn’t ended. PromoFinch flags missing inputs and unsupported conditions. It cannot
-              change prices or block checkout discounts.
+              Enter the VAT rate that is in your price and keep the cost without VAT. A price of €80
+              including 21% VAT is €66.12 without it. With a cost of €60, the margin is 9.25%, not
+              25%.
+            </p>
+            <h2>How do I check my whole store?</h2>
+            <p>
+              <a href={product}>PromoFinch</a> does this calculation for every variant in your
+              Shopify store. The first check is free and starts when you open the app. It lists the
+              sale items that still accept a discount code and the products you sell at or below
+              cost.
+            </p>
+            <p>
+              Planning a sale? Enter your discount under <strong>Test a percentage</strong> to see
+              which products would drop below cost, without creating a discount first. PromoFinch
+              only reads your store. It cannot change prices or block checkout discounts.
             </p>
             <p>
               Learn{' '}
@@ -238,14 +225,15 @@ const initial = displayMargin(example, lang);
   </div>
 </BaseLayout>
 <script>
-  import { example, displayMargin } from '../lib/discount-margin';
+  import { examples, displayMargin } from '../lib/discount-margin';
   class DiscountMargin extends HTMLElement {
     connectedCallback() {
       const inputs = this.querySelectorAll('input');
+      const lang = this.lang === 'nl' ? 'nl' : 'en';
       const update = () => {
-        const data = { ...example };
+        const data = { ...examples[lang] };
         inputs.forEach((input) => (data[input.name as keyof typeof data] = input.value));
-        const { values, status, error } = displayMargin(data, this.lang === 'nl' ? 'nl' : 'en');
+        const { values, status, error } = displayMargin(data, lang);
         this.querySelectorAll('dd').forEach((el, i) => (el.textContent = values[i]));
         this.querySelector('[data-status]')!.textContent = status;
         inputs.forEach((input) => input.setAttribute('aria-invalid', String(error === input.name)));
@@ -317,7 +305,8 @@ const initial = displayMargin(example, lang);
     color: var(--vermilion-ink);
     text-decoration: underline;
     text-underline-offset: 0.2em;
-    align-self: end;
+    grid-column: 1/-1;
+    justify-self: start;
     min-height: 3rem;
   }
   #hint {

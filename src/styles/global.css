@@ -815,6 +815,11 @@
     color: var(--ink);
     font-weight: 600;
   }
+  @media (min-width: 22rem) {
+    .prose th {
+      overflow-wrap: normal;
+    }
+  }
   .prose code {
     padding: 0.1em 0.35em;
     border-radius: 0.3em;

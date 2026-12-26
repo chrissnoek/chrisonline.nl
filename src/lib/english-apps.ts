@@ -89,7 +89,7 @@ ${translation.body?.trim() ?? ''}
 export function englishAppsMarkdown(apps: EnglishApp[]) {
   return `# Shopify Apps by Chris Online
 
-> Independent Shopify apps for product data monitoring, promotion checks and estimated delivery dates. Designed and built by Chris Snoek.
+> Independent Shopify apps for missing product data, discount codes on sale items and estimated delivery dates. Each has a free plan. Designed and built by Chris Snoek.
 
 Canonical: ${SITE.url}/en/shopify-apps/
 Language: English
@@ -116,6 +116,6 @@ ${translation.data.features.map((feature) => `- ${feature}`).join('\n')}`,
 
 ## Choosing an app
 
-Choose SpecFinch to monitor missing required product data after imports and edits. Choose PromoFinch to check supported percentage promotions against price and estimated gross-margin limits. Choose Delivery Promise NL to show estimated delivery dates on product pages using a Dutch working calendar. Each app installs independently. See their product pages for supported functionality and limits, and their Shopify App Store listings for current pricing and trial details.
+Choose SpecFinch to find products with a missing SKU, barcode, image, category or description. Choose PromoFinch to see which live percentage codes still work on sale items and which products are sold at or below cost. Choose Delivery Promise NL to show an expected delivery date on product pages, based on your shipping days and Dutch or Belgian holidays. Each app installs independently. See their product pages for supported functionality and limits, and their Shopify App Store listings for current pricing and trial details.
 `;
 }

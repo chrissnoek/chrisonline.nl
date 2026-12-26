@@ -1,111 +1,107 @@
 ---
-title: 'PromoFinch: Shopify Discount Margin Checker'
-description: 'Check Shopify percentage discounts against price and gross-margin limits. Monitor campaign changes and review missing costs with read-only PromoFinch.'
-heroTitle: 'Check Shopify discount prices & margins.'
-intro: 'PromoFinch checks supported percentage discounts against your price floor and estimated gross-margin limits. Review missing costs and monitor changes during your sale.'
-updatedDate: 2026-12-17
+title: 'PromoFinch: Discount Codes on Shopify Sale Items'
+description: 'See which live Shopify discount codes still work on sale items, and which products that pushes below cost. Free, read-only check of your whole store.'
+heroTitle: 'Which codes still work on your sale items?'
+intro: 'PromoFinch shows which live discount codes cut your sale prices further, and which products that pushes below cost. The first check is free and starts when you open the app.'
+updatedDate: 2026-12-26
 relatedGuide: 'check-shopify-discount-margins'
-tagline: 'Check discount prices and estimated gross margins before your sale.'
-audience: 'Shopify teams running recurring promotions with available product costs and their own price or gross-margin limits.'
+tagline: 'See which codes cut your sale prices even further.'
+audience: 'Shopify stores with always-on codes, such as a welcome or influencer code, that also run sale prices.'
 features:
-  - 'Check supported percentage discounts against your price and estimated gross-margin limits'
-  - 'Review missing costs, pricing issues and the inputs behind each calculation'
-  - 'Monitor campaign changes and compare final prices with approved starting values'
-coverAlt: 'PromoFinch showing an active campaign monitor, approved starting values and a completed promotion check in a test store.'
+  - 'See which sale items a live percentage code still makes cheaper'
+  - 'Find products sold at or below cost, with price, cost and margin'
+  - 'Test a percentage before your sale, without creating a discount first'
+  - 'Calculate margin without VAT when your store prices include tax'
+  - 'With Watch: a daily check, an email when a new problem appears and CSV export'
+coverAlt: 'PromoFinch showing named sale items that still accept a discount code, products below cost and products without a cost in a test store.'
 galleryAlts:
-  - 'PromoFinch test findings showing a discounted price below the price floor and an estimated gross margin below the selected limit, with calculation inputs.'
-  - 'PromoFinch rules for minimum price, minimum estimated gross margin, maximum discount and a required usable product cost.'
+  - 'The PromoFinch list of products at or below cost, with the lowest price, cost per item and estimated margin.'
+  - 'Testing a percentage in PromoFinch to see which products would be sold at or below cost.'
 ---
 
-## Which Shopify variants fall below my price floor after a 20% discount?
+## Which discount codes still work on my sale items?
 
-PromoFinch checks supported percentage discounts against a minimum selling price and an
-estimated gross margin you choose. It shows the inputs behind each finding, so you can
-review individual variants before a sale.
+Open PromoFinch and the first check starts by itself. You get three lists:
 
-Take two sizes of a jacket that both sell for $100. A 20% discount brings each down to $80.
-If your price floor is $85, both sizes fall below it. Their margins tell a different story.
+- **Sale items that still accept a code**, with the sale price and what the customer pays with the code.
+- **Products at or below cost**, with the lowest price, the cost and the estimated margin.
+- **Products without a cost**, because the app cannot calculate their margin.
 
-- **Small costs $60.** The $20 left on an $80 sale gives an estimated gross margin of 25%.
-- **Medium costs $70.** The $10 left on an $80 sale gives an estimated gross margin of 12.5%.
+Take a jacket reduced from $100 to $80. If your newsletter code gives 10% off, the customer pays
+$72 instead of $80. PromoFinch names each product and links to it in Shopify.
 
-Only medium falls below a 20% margin threshold. If a third size has no recorded cost, its margin
-is unknown. PromoFinch flags missing costs for review.
+## Margin without VAT
 
-## How do I check a campaign before it goes live?
+If your prices include VAT, part of the price is not yours. An €80 price including 21% VAT is €66.12
+without VAT. With a cost of €60, the gross margin is not 25% but **9.25%**.
 
-Set your minimum price, minimum estimated gross margin and maximum discount. Select a supported
-Shopify product discount and run the first check. Review missing costs and unsupported conditions
-alongside the price and margin findings. Use the
-[discount margin guide](/en/guides/check-shopify-discount-margins/) to check the arithmetic or
-[calculate the maximum discount for one variant](/en/tools/discount-margin/).
+PromoFinch asks once which VAT rate is in your prices. Add exceptions by tag, product type or vendor
+for products with a lower rate. Until you confirm the rate, the app shows no margins. You only
+get this question if your Shopify prices include tax.
 
-## Monitor changes during and after a promotion
+You can also [calculate the maximum discount for one variant](/en/tools/discount-margin/).
 
-When a complete check passes before the promotion ends, PromoFinch saves the starting prices
-and automatically starts monitoring. After the campaign and your waiting period, it compares
-prices with those starting values. This can help
-your team investigate a changed selling price or compare-at price.
+## Test a sale before it starts
 
-Filterable findings, CSV exports and email notifications for relevant changes support follow-up.
-PromoFinch does not change prices or discounts and does not automatically restore campaign prices.
+Enter a percentage, such as 25%, to see which products would be sold at or below cost. You do not
+need to create a discount in Shopify first.
 
-## Understand what the discount check covers
+## Free plan and Watch
 
-PromoFinch supports a defined subset of basic Shopify percentage discount codes and automatic
-product percentage discounts. It calculates using the store's base currency and available
-product costs. It is not a full checkout simulation or a net-profit calculation.
+|                                                           | Free              | Watch          |
+| --------------------------------------------------------- | ----------------- | -------------- |
+| Check your whole store                                    | Whenever you want | Also every day |
+| Totals for each list                                      | Yes               | Yes            |
+| Products shown                                            | The first 25      | All            |
+| Test a percentage                                         | Yes               | Yes            |
+| Email for new problems and CSV export                     | No                | Yes            |
+| Follow a promotion with your own minimum price and margin | No                | Yes            |
 
-Other discount constructions and uncertain conditions are reported as unsupported. A basic
-discount with an active or scheduled Shopify Rollout is outside the supported check. The app
-does not infer buyer coverage from a discount's dates alone.
+You find the current price and trial in the
+[Shopify App Store](https://apps.shopify.com/promoproof-3).
 
-## Who is PromoFinch for?
+## Which discounts are checked?
 
-PromoFinch fits e-commerce and merchandising teams with recurring promotions, maintained product
-costs and defined price or gross-margin limits. Typical situations include a seasonal sale,
-Black Friday or a campaign where several colleagues manage prices and discounts.
+Active percentage codes and automatic percentage discounts, including those without an end date, for
+some customers or with a minimum order. If codes may be combined, the app also works out the lowest
+combined price where Shopify's rules allow it.
 
-The useful question is: “Which supported promotion calculations now fall outside our rules?”
-The app does not provide automatic repricing, universal discount coverage or legal price
-compliance certification.
+Fixed amounts, buy X get Y, market-specific discounts, subscription discounts, discounts from other
+apps and discounts in a Shopify Rollout are listed as not checked, with the reason. Prices are
+checked in your store currency.
 
 ## Questions about PromoFinch
 
+### Can PromoFinch stop a code from working on sale items?
+
+No. It shows where the problem is. You change the discount in Shopify, for example by limiting the
+code to a collection of full-price products.
+
 ### Does PromoFinch change my prices or discounts?
 
-No. PromoFinch is read-only. You review the findings and make any corrections in Shopify.
-
-### Does PromoFinch block a discount or restore prices automatically?
-
-No. It reports findings for your team to review. It does not block checkout discounts,
-change selling prices or automatically restore prices after a sale.
+No. The app only reads your products and discounts.
 
 ### Is gross margin the same as net profit?
 
-No. The estimate uses the calculated selling price and available product cost in your store's
-base currency. Shipping, taxes, payment fees and other business costs are not a net-profit
-calculation.
+No. The app uses the price without VAT and the cost per item. Shipping, payment fees, returns and
+advertising are not included.
 
-### Does the app support every Shopify discount?
+### What happens to products without a cost?
 
-No. Only supported percentage discounts with sufficiently clear inputs are calculated.
-Unknown or uncertain conditions are visible. Full checkout behavior, customer-specific prices,
-all discount combinations and active or scheduled Rollouts are outside the supported check.
+They are in a separate list. A blank cost is never counted as zero.
 
-### What does a successful check mean?
+### Does an empty list mean my sale is safe?
 
-It means the selected rules and supported calculations passed with the available data.
-It does not guarantee campaign profit, legal compliance or every possible checkout outcome.
+It means that a full check found no problem at that moment, for the discounts the app can calculate.
+The page also shows which discounts were not checked.
 
 ### Where can I install PromoFinch?
 
-Install through the [Shopify App Store](https://apps.shopify.com/promoproof-3), where you can find
-current pricing and trial details. The app interface is in English. The listing URL retains
-the app's earlier internal working name, PromoProof.
+In the [Shopify App Store](https://apps.shopify.com/promoproof-3). The interface is in English. The
+address still contains PromoProof, the working name of the app.
 
 ## Built and supported by Chris Online
 
-PromoFinch is designed and developed by Chris Snoek, Chris Online, and has been publicly
-available since 6 October 2026. Screenshots on this page show real checks in a test store.
-Contact [info@chrisonline.nl](mailto:info@chrisonline.nl) with product or setup questions.
+I'm Chris Snoek, and I build and support PromoFinch myself. You can message me anytime, 24/7, and I
+reply personally as soon as I can: [info@chrisonline.nl](mailto:info@chrisonline.nl). The app has
+been in the Shopify App Store since 6 October 2026. The screenshots come from a test store.

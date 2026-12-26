@@ -1,8 +1,8 @@
 ---
 title: 'SpecFinch | Ontbrekende SKU’s en barcodes in Shopify vinden'
-heroTitle: 'Welke velden zijn sinds de import leeg?'
+heroTitle: 'Welke producten missen een SKU of barcode?'
 client: 'Chris Online'
-summary: 'SpecFinch vindt ontbrekende SKU’s, barcodes en verplichte metavelden in Shopify. Na een CSV-import zie je welke gegevens sinds de vorige scan ontbreken.'
+summary: 'SpecFinch laat gratis zien welke Shopify-producten een SKU, barcode, foto, categorie of beschrijving missen. De eerste controle start als je de app opent.'
 role: 'Productstrategie, design & development'
 skills:
   - Shopify app-development
@@ -12,7 +12,7 @@ skills:
 cover: '../../assets/projects/specfinch/overview.png'
 coverAlt: 'Het SpecFinch-overzicht in Shopify Admin met één actief datacontract, nul actuele bevindingen en de laatst voltooide scan.'
 pubDate: 2026-09-03
-updatedDate: 2026-12-17
+updatedDate: 2026-12-26
 order: 0
 url: 'https://apps.shopify.com/specfinch'
 urlLabel: 'Bekijk in de Shopify App Store'
@@ -21,21 +21,22 @@ placeholder: false
 projectType: 'shopify-app'
 application:
   name: 'SpecFinch'
-  tagline: 'Zie wat er na een import ontbreekt.'
-  audience: 'Shopify-teams die productdata beheren via imports, koppelingen en dagelijkse bewerkingen.'
+  tagline: 'Zie welke producten een SKU of barcode missen.'
+  audience: 'Shopify-winkels met veel varianten, gevuld door leveranciersbestanden, imports of meerdere mensen.'
   features:
-    - 'Ontbrekende variant-SKU’s, barcodes en vereiste product- of variantmetafields controleren met eigen regels'
-    - 'Nieuwe problemen onderscheiden van velden die bij de eerste scan al leeg waren'
-    - 'Dagelijkse scans, scanhistorie en CSV-export zonder productdata te wijzigen'
+    - 'Gratis controle op ontbrekende SKU’s, barcodes, foto’s, categorieën en beschrijvingen, zonder instellen'
+    - 'Barcodes met een verkeerde lengte of een fout controlecijfer vinden'
+    - 'Per probleem zien om welk product, welke variant en welke SKU het gaat'
+    - 'Met het betaalde abonnement: dagelijkse controle, e-mail bij nieuwe problemen, eigen regels en CSV-export'
   languages:
     - 'Engels'
 highlights:
   - title: 'Het probleem'
-    description: 'Imports, koppelingen en dagelijkse edits kunnen vereiste velden ongemerkt leeg achterlaten.'
-  - title: 'Het mechanisme'
-    description: 'De winkel bepaalt de regels; een eerste baseline houdt oude achterstand los van nieuwe afwijkingen.'
-  - title: 'Het doel'
-    description: 'Catalogusproblemen eerder en gerichter laten beoordelen, zonder productdata door de app te laten wijzigen.'
+    description: 'Leveranciersbestanden, imports en snelle wijzigingen laten ongemerkt gaten achter in je producten.'
+  - title: 'Hoe het werkt'
+    description: 'De app controleert je actieve producten en opent het juiste product in Shopify, zodat jij het gat kunt vullen.'
+  - title: 'Wat de app niet doet'
+    description: 'SpecFinch leest alleen mee. De app verandert je producten niet en bedenkt geen SKU’s of barcodes.'
 relatedKnowledge:
   - title: 'Engelse gids: ontbrekende SKU’s, barcodes en metafields controleren'
     href: '/en/guides/find-missing-shopify-product-data/'
@@ -52,42 +53,60 @@ gallery:
     url: 'Shopify Admin · SpecFinch · Scanhistorie'
 ---
 
-## Hoe vind je ontbrekende SKU’s en barcodes na een CSV-import?
+## Welke producten missen een SKU of barcode?
 
-SpecFinch vergelijkt je Shopify-catalogus met de vorige voltooide scan. Stel vooraf in welke
-velden per product of variant verplicht zijn en voer een eerste volledige scan uit. Start na de
-import een nieuwe scan of wacht op de dagelijkse controle.
+Open SpecFinch en de eerste controle begint vanzelf. Je hoeft niets in te stellen. De app leest je
+actieve producten en telt per probleem hoeveel producten of varianten het betreft:
 
-Stel dat de blauwe trui in maat S al geen barcode had en de SKU van maat M pas bij de tweede scan
-ontbreekt. **De ontbrekende SKU van maat M is nieuw.** De ontbrekende barcode van maat S blijft
-op de lijst met bestaand werk. De vergelijking laat zien wat er is veranderd. Als er ook andere
-bewerkingen zijn geweest, moet je zelf nagaan waardoor dat kwam.
+- ontbrekende SKU’s en barcodes, per variant;
+- producten zonder foto of video;
+- producten zonder categorie;
+- producten zonder beschrijving;
+- barcodes met een verkeerde lengte of een fout controlecijfer.
 
-Heb je pas na de import voor het eerst gescand? Dan zie je welke velden nu leeg zijn. Voor een
-vergelijking met de situatie van gisteren heb je een eerdere scan of export nodig.
+Gebruik je eigen nummers als barcode? Dan zet je die laatste controle uit. Barcodes met letters
+worden nooit gemeld.
 
-## Kan ik zien welke metavelden sinds gisteren leeg zijn?
+## Hoe vul ik de ontbrekende gegevens aan?
 
-Ja, als je het metaveld al als verplicht had ingesteld en beide controles zijn voltooid.
-Kies bijvoorbeeld het productmetaveld ‘materiaal’ voor de collectie truien. SpecFinch houdt
-nieuwe, teruggekeerde, verergerde en opgeloste problemen apart. Je kunt per e-mail een
-overzicht van relevante wijzigingen ontvangen.
+Open een probleem en je ziet het product, de variant en de SKU. Met **Fix in Shopify** opent het
+bewerkscherm van Shopify boven de app. Je vult de waarde in en bewaart. Daarna controleert
+SpecFinch dat ene product opnieuw.
 
-Je kunt maximaal tien sets regels maken voor alle actieve producten, voor producttypen of voor
-geselecteerde collecties. Elke set kan zowel standaardvelden als bestaande product- en
-variantmetavelden bevatten.
+De app heeft alleen leestoegang. Welke barcode bij een product hoort, weet je leverancier.
+SpecFinch ziet of een nummer goed is opgebouwd, maar niet of het van het juiste product is.
 
-## Hoe herstel ik de ontbrekende gegevens?
+## Wat is er sinds de laatste import bijgekomen?
 
-Open het product vanuit de bevinding in Shopify of exporteer de lijst als CSV voor je team.
-Controleer de juiste waarde bij de leverancier en vul die in Shopify in. Bij de volgende
-volledige scan zie je of het probleem is opgelost.
+Met het betaalde abonnement controleert SpecFinch je winkel elke dag. Stel dat de blauwe trui in
+maat S al geen barcode had en maat M na de import ook zijn SKU kwijt is. **Alleen de SKU van maat M
+is nieuw.** Daarover krijg je een e-mail. De barcode van maat S blijft op je lijst staan, zonder dat
+je er elke dag opnieuw bericht over krijgt.
 
-SpecFinch heeft alleen leestoegang. De app maakt geen SKU’s aan en controleert evenmin of een
-ingevulde barcode bij het juiste product hoort. Voor een eenmalige controle kun je ook
-[zelf de productexport nalopen](/kennis/productinformatie-shopify-compleet/).
+De vergelijking laat zien wat er is veranderd, niet waardoor. Heb je pas na de import voor het
+eerst gecontroleerd? Dan zie je wat er nu ontbreekt.
 
-## Hulp bij je eerste scan
+## Kan ik ook metafields en eigen eisen controleren?
 
-Ik ben Chris Snoek, de maker van SpecFinch. De app is Engelstalig. Ik help je
-[graag met het kiezen van verplichte velden](/contact/) of met het lezen van de scanresultaten.
+Ja, met het betaalde abonnement. Je maakt maximaal tien regels, voor alle actieve producten, voor
+bepaalde producttypen of voor gekozen collecties. Een regel kan bijvoorbeeld eisen dat elke trui het
+metafield ‘materiaal’ heeft, of dat een beschrijving een minimale lengte heeft.
+
+## Gratis of betaald?
+
+|                                                           | Gratis                            | Betaald          |
+| --------------------------------------------------------- | --------------------------------- | ---------------- |
+| Controle op SKU, barcode, foto, categorie en beschrijving | Wanneer jij wilt                  | Ook elke dag     |
+| Aantal producten                                          | De eerste 1.000 actieve producten | Zonder die grens |
+| Alle gevonden problemen op het scherm                     | Ja                                | Ja               |
+| E-mail bij een nieuw probleem, eigen regels en CSV-export | Nee                               | Ja               |
+
+De actuele prijs en proefperiode staan in de
+[Shopify App Store](https://apps.shopify.com/specfinch). Voor een eenmalige controle kun je ook
+[zelf je productexport nalopen](/kennis/productinformatie-shopify-compleet/).
+
+## Hulp bij je eerste controle
+
+Ik ben Chris Snoek, de maker van SpecFinch. De app is Engelstalig. Loop je ergens op vast of mis je
+een controle voor jouw winkel? [Stuur me een bericht](/contact/), dat kan 24/7. Je krijgt zo snel
+mogelijk persoonlijk antwoord.
