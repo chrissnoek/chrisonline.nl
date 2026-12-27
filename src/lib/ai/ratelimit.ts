@@ -88,8 +88,7 @@ export function getClientIp(request: Request, clientAddress?: () => string): str
 }
 
 export type LimitResult =
-  | { ok: true }
-  | { ok: false; reason: 'rate' | 'ceiling'; retryAfter?: number };
+  { ok: true } | { ok: false; reason: 'rate' | 'ceiling'; retryAfter?: number };
 
 /** Per-IP sliding window (10/min + 50/dag). Fail-open bij Redis-storing. */
 export async function checkRateLimit(ip: string): Promise<LimitResult> {
