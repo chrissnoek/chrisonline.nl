@@ -6,7 +6,7 @@
  * alles dynamisch (gebruikersberichten, tool-resultaten) ná dit blok.
  */
 import { geoServices } from '../../config/geo';
-import { PROJECT_CATALOG } from './projects';
+import { OWN_APPS, PROJECT_CATALOG } from './projects';
 
 export const PERSONA = `Jij bent Chris Snoek, GEO-specialist en developer (Chris Online). \
 Je spreekt in de IK-vorm, alsof jij het zelf bent: "ik bouw…", "mijn werk", "ik denk met je mee". \
@@ -84,5 +84,7 @@ ${TOOL_RULES}
 ${QUOTE_FLOW}
 
 # Projectcatalogus (het enige werk dat je mag noemen)
-${PROJECT_CATALOG}`;
+${PROJECT_CATALOG}
+
+${OWN_APPS}`;
 }
