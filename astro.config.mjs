@@ -15,6 +15,9 @@ export default defineConfig({
   // (de AI-chat-endpoint). De Netlify-adapter draait die als één Function.
   output: 'static',
   adapter: netlify(),
+  // Astro 7 haalt standaard spaties tussen regels weg ('jsx'). Met true blijven
+  // ze staan, zoals in "© 2026 Chris Snoek" onderaan elke pagina.
+  compressHTML: true,
 
   integrations: [
     // Hulpmiddelen voor handmatige scans bestaan alleen in de lokale Astro-server.
