@@ -159,7 +159,7 @@ const crumbs = [
         {
           data.updatedDate && (
             <p class="meta">
-              Productinformatie bijgewerkt op{' '}
+              Productinformatie bijgewerkt:{' '}
               <time datetime={data.updatedDate.toISOString().split('T')[0]}>
                 {data.updatedDate.toLocaleDateString('nl-NL', {
                   day: 'numeric',
@@ -167,7 +167,6 @@ const crumbs = [
                   year: 'numeric',
                 })}
               </time>
-              {'.'}
             </p>
           )
         }
