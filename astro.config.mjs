@@ -59,13 +59,42 @@ export default defineConfig({
   // generates fallback metrics (zero CLS) and injects the preload links.
   fonts: [
     {
-      provider: fontProviders.fontsource(),
+      // Inter komt uit het npm-pakket en niet van fontsource(): die levert nu een
+      // versie met optische maten, die 25 KB groter is en grote letters anders tekent.
+      provider: fontProviders.local(),
       name: 'Inter',
       cssVariable: '--font-sans',
-      weights: ['100 900'],
-      styles: ['normal'],
-      subsets: ['latin'],
       fallbacks: ['system-ui', 'sans-serif'],
+      options: {
+        variants: [
+          {
+            src: ['@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'],
+            weight: '100 900',
+            style: 'normal',
+            unicodeRange: [
+              'U+0000-00FF',
+              'U+0131',
+              'U+0152-0153',
+              'U+02BB-02BC',
+              'U+02C6',
+              'U+02DA',
+              'U+02DC',
+              'U+0304',
+              'U+0308',
+              'U+0329',
+              'U+2000-206F',
+              'U+20AC',
+              'U+2122',
+              'U+2191',
+              'U+2193',
+              'U+2212',
+              'U+2215',
+              'U+FEFF',
+              'U+FFFD',
+            ],
+          },
+        ],
+      },
     },
     // Display-face: Instrument Serif voor h1/h2 en grote uitspraken. Romein én
     // cursief (de cursief draagt nadruk in koppen). Body en UI blijven Inter.
