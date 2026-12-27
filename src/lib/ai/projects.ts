@@ -52,6 +52,13 @@ export const PROJECT_CATALOG: string = PROJECTS.map(
     `- ${p.title} (${p.client}); type: ${p.projectType === 'shopify-app' ? 'eigen Shopify-app' : 'website/webshop-project'}; rol: ${p.role}; skills: ${p.skills.join(', ') || 'onbekend'}. ${p.summary}`,
 ).join('\n');
 
+const ownApps = PROJECTS.filter((p) => p.projectType === 'shopify-app').map((p) => p.title);
+
+/** Vaste regel met alle eigen apps: zonder deze regel liet de chat er soms een weg. */
+export const OWN_APPS: string = ownApps.length
+  ? `Chris heeft ${ownApps.length} eigen Shopify-apps: ${ownApps.join(', ')}. Vraagt iemand naar de apps, noem ze dan allemaal.`
+  : '';
+
 /**
  * Filtert de catalogus op vrije trefwoorden en/of skills.
  * Server-side gebruikt door de `showProjects`-tool zodat het model alleen de
