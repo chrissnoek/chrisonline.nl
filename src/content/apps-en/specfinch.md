@@ -1,22 +1,30 @@
 ---
 title: 'SpecFinch: Find Missing Shopify SKUs & Barcodes'
-description: 'See which Shopify products are missing a SKU, barcode, image, category or description. The first check is free and starts when you open the app.'
+description: 'Find Shopify products with a missing SKU, barcode, image or description, and duplicate SKUs and barcodes. The first check is free and needs no setup.'
 heroTitle: 'Find missing SKUs and barcodes.'
-intro: 'SpecFinch shows which products are missing a SKU, barcode, image, category or description. The first check is free and starts as soon as you open the app.'
+intro: 'SpecFinch shows which products are missing a SKU, barcode, image or description, and which SKUs and barcodes are used twice. The first check is free and starts as soon as you open the app.'
 updatedDate: 2026-12-27
 relatedGuide: 'find-missing-shopify-product-data'
 tagline: 'See which products are missing a SKU or barcode.'
 audience: 'Shopify stores with many variants, fed by supplier files, imports or several editors.'
+pricing: 'Free. The daily check costs $9 per 30 days, with a 14-day free trial.'
 features:
   - 'Free check for missing SKUs, barcodes, images, categories and descriptions, without setup'
-  - 'Find barcodes with a wrong length or check digit'
-  - 'See the exact product, variant and SKU for every gap'
+  - 'Find duplicate SKUs and duplicate barcodes'
+  - 'Find barcodes with a wrong length or check digit, with the number shown'
+  - 'Open a whole page of findings at once in Shopify’s bulk editor'
   - 'Paid plan: a daily check, an email when a new gap appears, your own rules and CSV export'
-coverAlt: 'SpecFinch overview with the number of missing SKUs, barcodes, images, categories and descriptions.'
+cover: '../../assets/projects/specfinch/overview-en.png'
+coverAlt: 'SpecFinch overview with the number of missing and duplicate SKUs and barcodes.'
+galleryImages:
+  - '../../assets/projects/specfinch/duplicates-en.png'
+  - '../../assets/projects/specfinch/barcodes-en.png'
+  - '../../assets/projects/specfinch/email-en.png'
+  - '../../assets/projects/specfinch/own-rules-en.png'
 galleryAlts:
-  - 'The list of variants without a barcode, with a button on each row to open the product in Shopify.'
-  - 'Barcodes with a wrong length or a check digit that is off.'
-  - 'The daily check switched on, with the email about two new gaps.'
+  - 'Variants that share a SKU, with the button that opens them together in the Shopify bulk editor.'
+  - 'Barcodes with a wrong length or last digit, with the digit that should be there.'
+  - 'The email about two new problems after the daily check.'
   - 'A rule of your own with required variant fields and metafields.'
 ---
 
@@ -29,6 +37,7 @@ active products and counts each problem:
 - products without an image or video;
 - products without a category;
 - products without a description;
+- the same SKU or barcode on several variants;
 - barcodes with a wrong length or check digit.
 
 If you use your own numbers as barcodes, switch that last check off. Barcodes with letters are never
@@ -36,11 +45,18 @@ flagged.
 
 ## Fix the gap in Shopify
 
-Open a problem to see the product, variant and SKU. **Fix in Shopify** opens Shopify's own editor
-on top of the app. Fill in the value, save, and SpecFinch checks that product again.
+Open a problem to see the product, variant and SKU. If there are many, open all products on that page
+in Shopify's bulk editor, fill in the values like a spreadsheet and let SpecFinch check them again.
+For a single product, Shopify's own editor opens on top of the app.
 
 SpecFinch only reads your products. It can tell that a barcode number is built correctly, but not
 that it belongs to the right product. Your supplier has to confirm that.
+
+## Find duplicate SKUs and barcodes
+
+Duplicate SKUs often come from copying a product or from an import. SpecFinch lists every variant
+that shares a SKU or barcode and names the other products that use it. If you share SKUs on purpose,
+switch that check off.
 
 ## What went missing since the last import?
 
@@ -59,15 +75,15 @@ descriptions. Product and variant metafields are both supported.
 
 ## Free plan and paid plan
 
-|                                                           | Free                            | Paid               |
-| --------------------------------------------------------- | ------------------------------- | ------------------ |
-| Check SKUs, barcodes, images, categories and descriptions | Whenever you want               | Also every day     |
-| Number of products                                        | The first 1,000 active products | Without that limit |
-| All findings on screen                                    | Yes                             | Yes                |
-| Email for new gaps, your own rules and CSV export         | No                              | Yes                |
+|                                                   | Free                             | Paid               |
+| ------------------------------------------------- | -------------------------------- | ------------------ |
+| Check for missing, duplicate and wrong data       | Whenever you want                | Also every day     |
+| Number of products                                | The newest 1,000 active products | Without that limit |
+| All findings on screen                            | Yes                              | Yes                |
+| Email for new gaps, your own rules and CSV export | No                               | Yes                |
 
-You find the current price and trial in the
-[Shopify App Store](https://apps.shopify.com/specfinch).
+The paid plan costs $9 per 30 days, with a 14-day free trial. The
+[Shopify App Store](https://apps.shopify.com/specfinch) shows the current price.
 
 ## Who is SpecFinch for?
 
@@ -97,15 +113,15 @@ worse.
 
 ### What if I have more than 1,000 products?
 
-The free plan checks the first 1,000 active products and says that the result is partial. The paid
+The free plan checks the newest 1,000 active products and says that the result is partial. The paid
 plan checks the rest as well.
 
-### Is the app available in English?
+### Which languages does the app support?
 
-Yes. The interface is in English. Support is available in English and Dutch.
+English and Dutch. The app follows the language of your Shopify admin. Support is available in both.
 
 ## Built and supported by Chris Online
 
 I'm Chris Snoek, and I build and support SpecFinch myself. You can message me anytime, 24/7, and I
 reply personally as soon as I can: [info@chrisonline.nl](mailto:info@chrisonline.nl). The app has
-been in the Shopify App Store since 3 September 2026. The screenshots come from a test store.
+been in the Shopify App Store since 3 September 2026. The screenshots show sample data.

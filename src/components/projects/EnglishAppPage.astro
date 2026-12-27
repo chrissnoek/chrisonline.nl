@@ -73,11 +73,11 @@ const pageLd = {
             )
           }
         </div>
-        <figure
-          class="app__cover enter-unveil"
-          style="--enter-delay: 0.2s; --unveil-radius: var(--radius-stage)"
-        >
-          <div class="frame frame--lift">
+        <figure class="app__cover">
+          <div
+            class="frame frame--lift enter-unveil"
+            style="--enter-delay: 0.2s; --unveil-radius: var(--radius-stage)"
+          >
             <Image
               src={images.cover}
               alt={data.coverAlt}
@@ -102,6 +102,7 @@ const pageLd = {
         </div>
         <dl>
           <div><dt>For your team</dt><dd>{data.audience}</dd></div>
+          <div><dt>Price</dt><dd>{data.pricing}</dd></div>
           <div><dt>App interface</dt><dd>{appInterfaceLanguages(project)}</dd></div>
           <div><dt>Developed by</dt><dd>Chris Snoek, Chris Online</dd></div>
         </dl>

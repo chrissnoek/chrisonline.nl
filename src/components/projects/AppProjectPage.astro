@@ -80,11 +80,11 @@ const crumbs = [
           </div>
         </div>
 
-        <figure
-          class="app__cover enter-unveil"
-          style="--enter-delay: 0.2s; --unveil-radius: var(--radius-stage)"
-        >
-          <div class="frame frame--lift">
+        <figure class="app__cover">
+          <div
+            class="frame frame--lift enter-unveil"
+            style="--enter-delay: 0.2s; --unveil-radius: var(--radius-stage)"
+          >
             <Image
               src={data.cover}
               alt={data.coverAlt}
@@ -121,6 +121,12 @@ const crumbs = [
                 <dt>Voor wie</dt>
                 <dd>{data.application.audience}</dd>
               </div>
+              {data.application.pricing && (
+                <div>
+                  <dt>Prijs</dt>
+                  <dd>{data.application.pricing}</dd>
+                </div>
+              )}
               <div>
                 <dt>App-talen</dt>
                 <dd>{data.application.languages.join(' en ')}</dd>
@@ -161,7 +167,7 @@ const crumbs = [
                   year: 'numeric',
                 })}
               </time>
-              .
+              {'.'}
             </p>
           )
         }

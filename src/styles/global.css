@@ -816,7 +816,8 @@
     font-weight: 600;
   }
   @media (min-width: 22rem) {
-    .prose th {
+    .prose th,
+    .prose td {
       overflow-wrap: normal;
     }
   }

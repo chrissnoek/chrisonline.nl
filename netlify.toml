@@ -25,6 +25,37 @@
 [[plugins]]
   package = "./plugins/indexnow"
 
+# Korte adressen voor de appvermeldingen: daar mag "Shopify" niet in de URL staan.
+[[redirects]]
+  from = "/en/apps/promofinch"
+  to = "/en/shopify-apps/promofinch/"
+  status = 301
+
+[[redirects]]
+  from = "/en/apps/specfinch"
+  to = "/en/shopify-apps/specfinch/"
+  status = 301
+
+[[redirects]]
+  from = "/en/apps/delivery-promise"
+  to = "/en/shopify-apps/delivery-promise-nl/"
+  status = 301
+
+[[redirects]]
+  from = "/en/guides/discount-margins"
+  to = "/en/guides/check-shopify-discount-margins/"
+  status = 301
+
+[[redirects]]
+  from = "/en/guides/missing-product-data"
+  to = "/en/guides/find-missing-shopify-product-data/"
+  status = 301
+
+[[redirects]]
+  from = "/en/guides/delivery-dates"
+  to = "/en/guides/show-estimated-delivery-date-shopify/"
+  status = 301
+
 # Veiligheids- en performance-headers.
 [[headers]]
   for = "/*"

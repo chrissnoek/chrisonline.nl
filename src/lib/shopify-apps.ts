@@ -70,7 +70,7 @@ ${data.summary}
 - Productpagina in Markdown: ${SITE.url}/werk/${entry.id}.md
 ${englishPage ? `- English product page: ${SITE.url}${englishPage.href}\n` : ''}- Shopify App Store: ${data.url}
 - Gepubliceerd: ${data.pubDate.toISOString().split('T')[0]}
-${data.application ? `- Voor wie: ${data.application.audience}\n- App-talen: ${data.application.languages.join(', ')}\n\n### Functionaliteit\n\n${data.application.features.map((feature) => `- ${feature}`).join('\n')}` : ''}`;
+${data.application ? `- Voor wie: ${data.application.audience}\n- App-talen: ${data.application.languages.join(', ')}${data.application.pricing ? `\n- Prijs: ${data.application.pricing}` : ''}\n\n### Functionaliteit\n\n${data.application.features.map((feature) => `- ${feature}`).join('\n')}` : ''}`;
   })
   .join('\n\n')}
 

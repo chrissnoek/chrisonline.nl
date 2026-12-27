@@ -2,15 +2,15 @@
 title: 'SpecFinch | Ontbrekende SKU’s en barcodes in Shopify vinden'
 heroTitle: 'Welke producten missen een SKU of barcode?'
 client: 'Chris Online'
-summary: 'SpecFinch laat gratis zien welke Shopify-producten een SKU, barcode, foto, categorie of beschrijving missen. De eerste controle start als je de app opent.'
+summary: 'SpecFinch laat gratis zien welke Shopify-producten een SKU, barcode, foto of beschrijving missen en welke SKU’s en barcodes dubbel zijn. Je lost ze per pagina op in Shopify.'
 role: 'Productstrategie, design & development'
 skills:
   - Shopify app-development
   - Productdata
   - UX
   - React
-cover: '../../assets/projects/specfinch/overview.png'
-coverAlt: 'SpecFinch-overzicht met het aantal ontbrekende SKU’s, barcodes, foto’s, categorieën en beschrijvingen.'
+cover: '../../assets/projects/specfinch/overview-nl.png'
+coverAlt: 'SpecFinch-overzicht met het aantal ontbrekende en dubbele SKU’s en barcodes.'
 pubDate: 2026-09-03
 updatedDate: 2026-12-27
 order: 0
@@ -23,12 +23,15 @@ application:
   name: 'SpecFinch'
   tagline: 'Zie welke producten een SKU of barcode missen.'
   audience: 'Shopify-winkels met veel varianten, gevuld door leveranciersbestanden, imports of meerdere mensen.'
+  pricing: 'Gratis. De dagelijkse controle kost $9 per 30 dagen en kun je 14 dagen gratis proberen.'
   features:
     - 'Gratis controle op ontbrekende SKU’s, barcodes, foto’s, categorieën en beschrijvingen, zonder instellen'
-    - 'Barcodes met een verkeerde lengte of een fout controlecijfer vinden'
-    - 'Per probleem zien om welk product, welke variant en welke SKU het gaat'
+    - 'Dubbele SKU’s en dubbele barcodes vinden'
+    - 'Barcodes met een verkeerde lengte of een fout controlecijfer vinden, met het nummer erbij'
+    - 'Een hele pagina met problemen in één keer openen in de bulkeditor van Shopify'
     - 'Met het betaalde abonnement: dagelijkse controle, e-mail bij nieuwe problemen, eigen regels en CSV-export'
   languages:
+    - 'Nederlands'
     - 'Engels'
 highlights:
   - title: 'Het probleem'
@@ -45,16 +48,16 @@ relatedKnowledge:
   - title: 'Shopify-conversie verhogen: begin bij de twijfels vóór de koopknop'
     href: '/kennis/shopify-conversie-verhogen'
 gallery:
-  - src: '../../assets/projects/specfinch/variants.png'
-    alt: 'De lijst met varianten zonder barcode, met per rij een knop om het product in Shopify te openen.'
-    url: 'SpecFinch · Varianten zonder barcode'
-  - src: '../../assets/projects/specfinch/barcodes.png'
-    alt: 'Barcodes met een verkeerde lengte of een controlecijfer dat niet klopt.'
+  - src: '../../assets/projects/specfinch/duplicates-nl.png'
+    alt: 'Varianten met dezelfde SKU, met de knop die ze samen opent in de bulkeditor van Shopify.'
+    url: 'SpecFinch · Dubbele SKU’s'
+  - src: '../../assets/projects/specfinch/barcodes-nl.png'
+    alt: 'Barcodes met een verkeerde lengte of een fout laatste cijfer, met het cijfer dat er hoort te staan.'
     url: 'SpecFinch · Barcodes controleren'
-  - src: '../../assets/projects/specfinch/email.png'
-    alt: 'De dagelijkse controle staat aan, met de e-mail over twee nieuwe problemen.'
-    url: 'SpecFinch · Dagelijkse controle en e-mail'
-  - src: '../../assets/projects/specfinch/own-rules.png'
+  - src: '../../assets/projects/specfinch/email-nl.png'
+    alt: 'De e-mail over twee nieuwe problemen na de dagelijkse controle.'
+    url: 'SpecFinch · E-mail bij een nieuw probleem'
+  - src: '../../assets/projects/specfinch/own-rules-nl.png'
     alt: 'Een eigen regel met verplichte variantvelden en metafields.'
     url: 'SpecFinch · Eigen regels'
 ---
@@ -68,6 +71,7 @@ actieve producten en telt per probleem hoeveel producten of varianten het betref
 - producten zonder foto of video;
 - producten zonder categorie;
 - producten zonder beschrijving;
+- dezelfde SKU of barcode op meer varianten;
 - barcodes met een verkeerde lengte of een fout controlecijfer.
 
 Gebruik je eigen nummers als barcode? Dan zet je die laatste controle uit. Barcodes met letters
@@ -75,9 +79,16 @@ worden nooit gemeld.
 
 ## Hoe vul ik de ontbrekende gegevens aan?
 
-Open een probleem en je ziet het product, de variant en de SKU. Met **Fix in Shopify** opent het
-bewerkscherm van Shopify boven de app. Je vult de waarde in en bewaart. Daarna controleert
-SpecFinch dat ene product opnieuw.
+Open een probleem en je ziet het product, de variant en de SKU. Moet je er veel aanvullen? Open dan
+alle producten van die pagina in de bulkeditor van Shopify, vul de waarden in als in een spreadsheet
+en laat SpecFinch die producten opnieuw controleren. Voor één product opent het bewerkscherm van
+Shopify boven de app.
+
+## Hoe vind ik dubbele SKU’s en barcodes?
+
+Een dubbele SKU ontstaat vaak bij het kopiëren van een product of bij een import. SpecFinch noemt
+elke variant met dezelfde SKU of barcode, en welke andere producten die waarde ook gebruiken. Zijn
+dubbele SKU’s in jouw winkel bewust? Dan zet je die controle uit.
 
 De app heeft alleen leestoegang. Welke barcode bij een product hoort, weet je leverancier.
 SpecFinch ziet of een nummer goed is opgebouwd, maar niet of het van het juiste product is.
@@ -100,19 +111,19 @@ metafield ‘materiaal’ heeft, of dat een beschrijving een minimale lengte hee
 
 ## Gratis of betaald?
 
-|                                                           | Gratis                            | Betaald          |
-| --------------------------------------------------------- | --------------------------------- | ---------------- |
-| Controle op SKU, barcode, foto, categorie en beschrijving | Wanneer jij wilt                  | Ook elke dag     |
-| Aantal producten                                          | De eerste 1.000 actieve producten | Zonder die grens |
-| Alle gevonden problemen op het scherm                     | Ja                                | Ja               |
-| E-mail bij een nieuw probleem, eigen regels en CSV-export | Nee                               | Ja               |
+|                                                           | Gratis                              | Betaald          |
+| --------------------------------------------------------- | ----------------------------------- | ---------------- |
+| Controle op ontbrekende, dubbele en foute gegevens        | Wanneer jij wilt                    | Ook elke dag     |
+| Aantal producten                                          | De nieuwste 1.000 actieve producten | Zonder die grens |
+| Alle gevonden problemen op het scherm                     | Ja                                  | Ja               |
+| E-mail bij een nieuw probleem, eigen regels en CSV-export | Nee                                 | Ja               |
 
-De actuele prijs en proefperiode staan in de
-[Shopify App Store](https://apps.shopify.com/specfinch). Voor een eenmalige controle kun je ook
+Het betaalde abonnement kost $9 per 30 dagen en kun je 14 dagen gratis proberen. De actuele prijs
+staat in de [Shopify App Store](https://apps.shopify.com/specfinch). Voor een eenmalige controle kun je ook
 [zelf je productexport nalopen](/kennis/productinformatie-shopify-compleet/).
 
 ## Hulp bij je eerste controle
 
-Ik ben Chris Snoek, de maker van SpecFinch. De app is Engelstalig. Loop je ergens op vast of mis je
+Ik ben Chris Snoek, de maker van SpecFinch. Loop je ergens op vast of mis je
 een controle voor jouw winkel? [Stuur me een bericht](/contact/), dat kan 24/7. Je krijgt zo snel
 mogelijk persoonlijk antwoord.

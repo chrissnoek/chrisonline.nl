@@ -83,6 +83,7 @@ Published: ${project.data.pubDate.toISOString().split('T')[0]}
 Updated: ${data.updatedDate.toISOString().split('T')[0]}
 App interface: ${appInterfaceLanguages(project)}
 For: ${data.audience}
+Price: ${data.pricing}
 
 ## Features
 

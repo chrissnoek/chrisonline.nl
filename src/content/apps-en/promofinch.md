@@ -1,24 +1,32 @@
 ---
 title: 'PromoFinch: Discount Codes on Shopify Sale Items'
 description: 'See which live Shopify discount codes still work on sale items, and which products that pushes below cost. Free, read-only check of your whole store.'
-heroTitle: 'Which codes still work on your sale items?'
+heroTitle: 'Which codes sell your products below cost?'
 intro: 'PromoFinch shows which live discount codes cut your sale prices further, and which products that pushes below cost. The first check is free and starts when you open the app.'
 updatedDate: 2026-12-27
 relatedGuide: 'check-shopify-discount-margins'
 tagline: 'See which codes cut your sale prices even further.'
 audience: 'Shopify stores with always-on codes, such as a welcome or influencer code, that also run sale prices.'
+pricing: 'Free. Watch costs $9 per 30 days, with a 14-day free trial.'
 features:
   - 'See which sale items a live percentage code still makes cheaper'
   - 'Find products sold at or below cost, with price, cost and margin'
-  - 'Test a percentage before your sale, without creating a discount first'
+  - 'Test a percentage before your sale, together with the codes you already have'
+  - 'Check scheduled percentage discounts before they start'
   - 'Calculate margin without VAT when your store prices include tax'
   - 'With Watch: a daily check, an email when a new problem appears and CSV export'
-coverAlt: 'PromoFinch showing sale items that still accept a discount code, with the lowest price and estimated margin.'
+cover: '../../assets/projects/promofinch/below-cost-en.png'
+coverAlt: 'A canvas bag that the code FRIENDS20 sells below cost.'
+galleryImages:
+  - '../../assets/projects/promofinch/sale-items-en.png'
+  - '../../assets/projects/promofinch/test-percentage-en.png'
+  - '../../assets/projects/promofinch/scheduled-en.png'
+  - '../../assets/projects/promofinch/email-en.png'
 galleryAlts:
-  - 'Products at or below cost, with the discount that causes it.'
-  - 'A test of 30% off in which two products would sell below cost.'
-  - 'The question about your VAT rate, followed by a margin without VAT.'
-  - 'The email about new sale items and a product below cost.'
+  - 'Sale items that still accept a discount code, with the lowest price and margin.'
+  - 'A test of 20% off. The code WELCOME10 counts too, which makes it 28%.'
+  - 'A discount that starts on January 1 and pushes a wool coat below cost.'
+  - 'The email about sale items and a product variant at or below cost.'
 ---
 
 ## Which discount codes still work on my sale items?
@@ -26,11 +34,12 @@ galleryAlts:
 Open PromoFinch and the first check starts by itself. You get three lists:
 
 - **Sale items that still accept a code**, with the sale price and what the customer pays with the code.
-- **Products at or below cost**, with the lowest price, the cost and the estimated margin.
+- **Products at or below cost**, with the lowest price, the cost and the amount you lose per item. Want an earlier warning? Set your own minimum margin.
 - **Products without a cost**, because the app cannot calculate their margin.
 
 Take a jacket reduced from $100 to $80. If your newsletter code gives 10% off, the customer pays
-$72 instead of $80. PromoFinch names each product and links to it in Shopify.
+$72 instead of $80. PromoFinch names each product, opens the discount in Shopify with one click and
+tells you above the list how to fix it.
 
 ## Margin without VAT
 
@@ -46,7 +55,11 @@ You can also [calculate the maximum discount for one variant](/en/tools/discount
 ## Test a sale before it starts
 
 Enter a percentage, such as 25%, to see which products would be sold at or below cost. You do not
-need to create a discount in Shopify first.
+need to create a discount in Shopify first. The app also counts your active codes that customers may
+combine with it.
+
+If a percentage discount is already scheduled, the app checks it now, apart from the discounts
+customers can use today.
 
 ## Free plan and Watch
 
@@ -59,8 +72,8 @@ need to create a discount in Shopify first.
 | Email for new problems and CSV export                     | No                | Yes            |
 | Follow a promotion with your own minimum price and margin | No                | Yes            |
 
-You find the current price and trial in the
-[Shopify App Store](https://apps.shopify.com/promoproof-3).
+Watch costs $9 per 30 days, with a 14-day free trial. The
+[Shopify App Store](https://apps.shopify.com/promoproof-3) shows the current price.
 
 ## Which discounts are checked?
 
@@ -99,11 +112,11 @@ The page also shows which discounts were not checked.
 
 ### Where can I install PromoFinch?
 
-In the [Shopify App Store](https://apps.shopify.com/promoproof-3). The interface is in English. The
-address still contains PromoProof, the working name of the app.
+In the [Shopify App Store](https://apps.shopify.com/promoproof-3). The interface is in English and Dutch.
+The address still contains PromoProof, the working name of the app.
 
 ## Built and supported by Chris Online
 
 I'm Chris Snoek, and I build and support PromoFinch myself. You can message me anytime, 24/7, and I
 reply personally as soon as I can: [info@chrisonline.nl](mailto:info@chrisonline.nl). The app has
-been in the Shopify App Store since 6 October 2026. The screenshots come from a test store.
+been in the Shopify App Store since 6 October 2026. The screenshots show sample data.

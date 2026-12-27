@@ -7,29 +7,34 @@ updatedDate: 2026-12-27
 relatedGuide: 'show-estimated-delivery-date-shopify'
 tagline: 'Show shoppers when to expect their parcel.'
 audience: 'Shopify stores that ship from the Netherlands or Belgium on a predictable schedule.'
+pricing: 'Free. Plus costs $6.99 per 30 days, with a 14-day free trial.'
 features:
   - 'Show an expected date or range near the buy button, free and without a limit on views'
   - 'Set shipping days and delivery days separately, including Saturday delivery'
   - 'Use Dutch or Belgian public holidays, your own closed days and product rules'
+  - 'A card with an icon that follows the colors of your theme'
 cover: '../../assets/projects/delivery-promise-nl/product-page-en.png'
-coverAlt: 'Shopify product page with the expected delivery date above the buy button.'
+coverAlt: 'Product page with the expected delivery date by the buy button.'
 galleryImages:
   - '../../assets/projects/delivery-promise-nl/friday-en.png'
   - '../../assets/projects/delivery-promise-nl/setup-en.png'
   - '../../assets/projects/delivery-promise-nl/kings-day-en.png'
-  - '../../assets/projects/delivery-promise-nl/belgium-en.png'
+  - '../../assets/projects/delivery-promise-nl/countries-en.png'
 galleryAlts:
-  - 'The delivery text on a Friday, before and after the 16:00 cutoff.'
+  - 'The delivery date on Friday at 3:59 pm and at 4:01 pm, before and after the cutoff.'
   - 'Settings for shipping days, order cutoff and carrier.'
-  - 'The public holiday list with King’s Day and the delivery date that moves because of it.'
-  - 'Settings for the countdown and a separate delivery time for Belgium.'
+  - 'The delivery date around King’s Day, with the public holiday list below it.'
+  - 'A separate delivery time for Belgium and no date in other countries.'
 ---
 
 ## Which Shopify app shows a delivery date for free?
 
 Delivery Promise NL puts an expected delivery date beside your buy button at no cost and with no
-limit on views. A shopper reads, for example: “Order before 16:00: expected tomorrow.” After your
-cutoff, the app moves the day and the date by itself.
+limit on views. A shopper reads, for example: “Order before 16:00. Expected delivery: tomorrow.”
+After your cutoff, the app moves the day and the date by itself.
+
+The text sits in a card with an icon and takes on the colors of your theme. Prefer plain text? Pick
+that in the theme editor.
 
 ## Set shipping days and delivery days separately
 
@@ -47,7 +52,7 @@ Around Christmas, an order on Thursday 24 December 2026 at 15:59 is expected on
 ## Three questions and one block
 
 1. **When do you ship?** Choose your shipping days and the cutoff for each day.
-2. **Who delivers your parcels?** The app fills in delivery days for PostNL and DHL. Check them against your own agreement.
+2. **Who delivers your parcels?** The app fills in delivery days for PostNL, DHL, bpost, DPD and GLS. Check them against your own agreement.
 3. **When are you closed?** Pick Dutch or Belgian public holidays and add your own closed days.
 
 Then place the block near the buy button in the Shopify theme editor. While you set things up, the
@@ -55,11 +60,12 @@ app shows the exact sentence a shopper would read at that moment.
 
 ## What is free and what is in Plus?
 
-- **Free:** the delivery date on your product page, Dutch and Belgian holidays, your own texts in Dutch and English, and three product rules.
+- **Free:** the delivery date on your product page, Dutch and Belgian holidays, your own texts in Dutch and English, three product rules, and the choice to show no date to shoppers in other countries.
 - **Plus:** 25 product rules, delivery times per country and a countdown to your cutoff.
 
-The [Shopify App Store](https://apps.shopify.com/delivery-promise-nl) shows the price of Plus and
-its trial. If you stop Plus, your delivery date stays on the page.
+Plus costs $6.99 per 30 days, with a 14-day free trial. The
+[Shopify App Store](https://apps.shopify.com/delivery-promise-nl) shows the current price. If you
+stop Plus, your delivery date stays on the page.
 
 ## Questions about Delivery Promise NL
 

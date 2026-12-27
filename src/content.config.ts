@@ -84,6 +84,7 @@ const projects = defineCollection({
           name: z.string(),
           tagline: z.string(),
           audience: z.string(),
+          pricing: z.string().optional(),
           features: z.array(z.string()).min(1),
           languages: z.array(z.string()).min(1),
         })
@@ -153,6 +154,7 @@ const englishApps = defineCollection({
       intro: z.string(),
       tagline: z.string(),
       audience: z.string(),
+      pricing: z.string(),
       features: z.array(z.string()).min(1),
       cover: image().optional(),
       coverAlt: z.string(),
