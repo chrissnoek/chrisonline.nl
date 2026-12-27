@@ -67,7 +67,8 @@ customers can use today.
 | --------------------------------------------------------- | ----------------- | -------------- |
 | Check your whole store                                    | Whenever you want | Also every day |
 | Totals for each list                                      | Yes               | Yes            |
-| Products shown                                            | The first 25      | All            |
+| Products at or below cost                                 | All               | All            |
+| Sale items and scheduled discounts                        | The first 25      | All            |
 | Test a percentage                                         | Yes               | Yes            |
 | Email for new problems and CSV export                     | No                | Yes            |
 | Follow a promotion with your own minimum price and margin | No                | Yes            |
