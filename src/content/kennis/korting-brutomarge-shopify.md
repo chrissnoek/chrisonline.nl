@@ -5,7 +5,7 @@ intro: 'Twee maten van dezelfde jas doen mee aan je sale. Toch kan 20% korting v
 answer: 'Deel de kostprijs door 1 min je gewenste brutomarge als decimaal en tel de btw erbij op. Bij €50 kosten, 20% gewenste brutomarge en 21% btw is de laagste verkoopprijs €75,63. Vanaf €100 kun je dan maximaal 24,37% korting geven, tenzij je eigen minimumprijs hoger ligt.'
 category: 'Kortingen'
 pubDate: 2026-12-17
-updatedDate: 2026-12-26
+updatedDate: 2026-12-27
 readingMinutes: 5
 order: 5
 featured: false

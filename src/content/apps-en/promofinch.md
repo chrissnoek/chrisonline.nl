@@ -3,7 +3,7 @@ title: 'PromoFinch: Discount Codes on Shopify Sale Items'
 description: 'See which live Shopify discount codes still work on sale items, and which products that pushes below cost. Free, read-only check of your whole store.'
 heroTitle: 'Which codes still work on your sale items?'
 intro: 'PromoFinch shows which live discount codes cut your sale prices further, and which products that pushes below cost. The first check is free and starts when you open the app.'
-updatedDate: 2026-12-26
+updatedDate: 2026-12-27
 relatedGuide: 'check-shopify-discount-margins'
 tagline: 'See which codes cut your sale prices even further.'
 audience: 'Shopify stores with always-on codes, such as a welcome or influencer code, that also run sale prices.'
@@ -13,10 +13,12 @@ features:
   - 'Test a percentage before your sale, without creating a discount first'
   - 'Calculate margin without VAT when your store prices include tax'
   - 'With Watch: a daily check, an email when a new problem appears and CSV export'
-coverAlt: 'PromoFinch showing named sale items that still accept a discount code, products below cost and products without a cost in a test store.'
+coverAlt: 'PromoFinch showing sale items that still accept a discount code, with the lowest price and estimated margin.'
 galleryAlts:
-  - 'The PromoFinch list of products at or below cost, with the lowest price, cost per item and estimated margin.'
-  - 'Testing a percentage in PromoFinch to see which products would be sold at or below cost.'
+  - 'Products at or below cost, with the discount that causes it.'
+  - 'A test of 30% off in which two products would sell below cost.'
+  - 'The question about your VAT rate, followed by a margin without VAT.'
+  - 'The email about new sale items and a product below cost.'
 ---
 
 ## Which discount codes still work on my sale items?

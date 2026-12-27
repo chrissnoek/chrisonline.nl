@@ -3,7 +3,7 @@ title: 'Delivery Promise NL | Free Delivery Dates for Shopify'
 description: 'Show a free estimated delivery date on Shopify product pages. Set your shipping days, your carrier’s delivery days and Dutch or Belgian holidays.'
 heroTitle: 'Show an estimated delivery date before checkout.'
 intro: 'Put an expected delivery date beside the buy button. Delivery Promise NL counts your shipping days, your carrier’s delivery days and Dutch or Belgian public holidays.'
-updatedDate: 2026-12-26
+updatedDate: 2026-12-27
 relatedGuide: 'show-estimated-delivery-date-shopify'
 tagline: 'Show shoppers when to expect their parcel.'
 audience: 'Shopify stores that ship from the Netherlands or Belgium on a predictable schedule.'
@@ -11,12 +11,18 @@ features:
   - 'Show an expected date or range near the buy button, free and without a limit on views'
   - 'Set shipping days and delivery days separately, including Saturday delivery'
   - 'Use Dutch or Belgian public holidays, your own closed days and product rules'
-coverAlt: 'Delivery Promise NL preview showing an estimated delivery range and the schedule used to calculate it.'
+cover: '../../assets/projects/delivery-promise-nl/product-page-en.png'
+coverAlt: 'Shopify product page with the expected delivery date above the buy button.'
+galleryImages:
+  - '../../assets/projects/delivery-promise-nl/friday-en.png'
+  - '../../assets/projects/delivery-promise-nl/setup-en.png'
+  - '../../assets/projects/delivery-promise-nl/kings-day-en.png'
+  - '../../assets/projects/delivery-promise-nl/belgium-en.png'
 galleryAlts:
-  - 'Delivery Promise NL in Shopify Admin with processing days, order cutoffs and publication status.'
-  - 'A Shopify product page with an estimated delivery message beside the buy buttons.'
-  - 'Delivery Promise NL placed on a desktop product page in the Shopify theme editor.'
-  - 'Delivery Promise NL shown in the Shopify theme editor’s mobile preview.'
+  - 'The delivery text on a Friday, before and after the 16:00 cutoff.'
+  - 'Settings for shipping days, order cutoff and carrier.'
+  - 'The public holiday list with King’s Day and the delivery date that moves because of it.'
+  - 'Settings for the countdown and a separate delivery time for Belgium.'
 ---
 
 ## Which Shopify app shows a delivery date for free?

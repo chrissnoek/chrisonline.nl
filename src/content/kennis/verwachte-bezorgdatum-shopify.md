@@ -5,7 +5,7 @@ intro: 'Op donderdag 24 december besteld, vrijdag in huis? Als je op eerste kers
 answer: 'Stel per verzenddag een uiterste besteltijd in en reken apart met de dagen waarop je vervoerder bezorgt. Sla feestdagen en eigen vrije dagen over. Met Delivery Promise NL toon je de verwachte bezorgdatum gratis bij de koopknop.'
 category: 'Levering'
 pubDate: 2026-09-05
-updatedDate: 2026-12-26
+updatedDate: 2026-12-27
 readingMinutes: 8
 order: 2
 featured: false

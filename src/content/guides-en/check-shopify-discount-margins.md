@@ -4,7 +4,7 @@ description: 'Calculate the gross margin after a Shopify discount, with or witho
 intro: 'A discount percentage is not a margin percentage. Calculate the selling price first, then compare the estimated gross margin with the rule your team chose.'
 answer: 'For a supported percentage discount, multiply selling price by one minus the discount rate. Take out any VAT that is included. Estimated gross margin is that price minus product cost, divided by that price, times 100. Also check which always-on codes still work on items that are already reduced.'
 pubDate: 2026-10-13
-updatedDate: 2026-12-26
+updatedDate: 2026-12-27
 appId: 'promofinch'
 appName: 'PromoFinch'
 keyTakeaways:

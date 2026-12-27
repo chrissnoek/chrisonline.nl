@@ -177,18 +177,23 @@ const crumbs = [
               <h2 id="app-gallery-heading" class="display-md">
                 Van beheer naar zichtbaar resultaat
               </h2>
-              <p class="lead">Echte schermen uit de gepubliceerde app en de Shopify-omgeving.</p>
+              <p class="lead">Schermen uit de app, met voorbeeldproducten.</p>
             </div>
             <div class="app__gallery-grid">
               {data.gallery.map((shot, index) => (
-                <figure class:list={['reveal-up', index === 0 && 'app__gallery-featured']}>
+                <figure
+                  class:list={[
+                    'reveal-up',
+                    index === 0 && data.gallery.length % 2 === 1 && 'app__gallery-featured',
+                  ]}
+                >
                   <div class="frame">
                     <Image
                       src={shot.src}
                       alt={shot.alt}
                       widths={[640, 960, 1280, shot.src.width]}
                       sizes={
-                        index === 0
+                        index === 0 && data.gallery.length % 2 === 1
                           ? '(max-width: 899px) 100vw, 74vw'
                           : '(max-width: 899px) 100vw, 46vw'
                       }

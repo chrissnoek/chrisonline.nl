@@ -139,22 +139,28 @@ const knowledge = defineCollection({
   }),
 });
 
-/** English product copy links to the original project for images, launch date and install URL. */
+/**
+ * English product copy links to the original project for launch date and install URL.
+ * Images also come from the project, unless the English page has its own.
+ */
 const englishApps = defineCollection({
   loader: glob({ base: './src/content/apps-en', pattern: '*.md' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    heroTitle: z.string(),
-    intro: z.string(),
-    tagline: z.string(),
-    audience: z.string(),
-    features: z.array(z.string()).min(1),
-    coverAlt: z.string(),
-    galleryAlts: z.array(z.string()),
-    updatedDate: z.coerce.date(),
-    relatedGuide: z.string(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      heroTitle: z.string(),
+      intro: z.string(),
+      tagline: z.string(),
+      audience: z.string(),
+      features: z.array(z.string()).min(1),
+      cover: image().optional(),
+      coverAlt: z.string(),
+      galleryImages: z.array(image()).optional(),
+      galleryAlts: z.array(z.string()),
+      updatedDate: z.coerce.date(),
+      relatedGuide: z.string(),
+    }),
 });
 
 const englishGuides = defineCollection({

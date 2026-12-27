@@ -22,14 +22,23 @@ export async function getEnglishApps(): Promise<EnglishApp[]> {
         )
       )
         throw new Error(`English app ${translation.id} must link to its own published guide.`);
-      if (project.data.gallery.length !== translation.data.galleryAlts.length) {
+      const app = { project, translation };
+      if (englishAppImages(app).gallery.length !== translation.data.galleryAlts.length) {
         throw new Error(
           `English app ${translation.id} needs an English caption for every gallery image.`,
         );
       }
-      return { project, translation };
+      return app;
     })
     .sort((a, b) => b.project.data.pubDate.getTime() - a.project.data.pubDate.getTime());
+}
+
+/** The English page's own images, or the project's when it has none. */
+export function englishAppImages({ project, translation }: EnglishApp) {
+  return {
+    cover: translation.data.cover ?? project.data.cover,
+    gallery: translation.data.galleryImages ?? project.data.gallery.map((shot) => shot.src),
+  };
 }
 
 export function englishAppPath(id: string) {
@@ -48,8 +57,11 @@ export function appInterfaceLanguages(project: EnglishApp['project']) {
 
 export function englishAppStructuredData(app: EnglishApp) {
   const { project, translation } = app;
+  const images = englishAppImages(app);
   return {
     ...appStructuredData(project),
+    image: new URL(images.cover.src, SITE.url).href,
+    screenshot: images.gallery.map((shot) => new URL(shot.src, SITE.url).href),
     url: `${SITE.url}${englishAppPath(project.id)}`,
     description: translation.data.description,
     featureList: translation.data.features,

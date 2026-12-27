@@ -7,6 +7,7 @@ import Breadcrumbs from '../Breadcrumbs.astro';
 import {
   type EnglishApp,
   appInterfaceLanguages,
+  englishAppImages,
   englishAppPath,
   englishAppStructuredData,
 } from '../../lib/english-apps';
@@ -22,6 +23,7 @@ interface Props {
 const { app, relatedApp } = Astro.props;
 const { project, translation } = app;
 const { data } = translation;
+const images = englishAppImages(app);
 const { Content } = await render(translation);
 const guide = await getEntry('englishGuides', data.relatedGuide);
 const url = `${SITE.url}${englishAppPath(project.id)}`;
@@ -77,7 +79,7 @@ const pageLd = {
         >
           <div class="frame frame--lift">
             <Image
-              src={project.data.cover}
+              src={images.cover}
               alt={data.coverAlt}
               widths={[640, 960, 1440]}
               sizes="(max-width: 899px) 100vw, 50vw"
@@ -138,15 +140,15 @@ const pageLd = {
       <section class="app__gallery" aria-labelledby="screens-heading">
         <div class="app__gallery-head lift-in">
           <h2 id="screens-heading" class="display-md">See the app in context.</h2>
-          <p class="lead">Real app screens from a Shopify test store.</p>
+          <p class="lead">Screens from the app, shown with example products.</p>
         </div>
         <div class="app__gallery-grid">
           {
-            project.data.gallery.map((shot, index) => (
+            images.gallery.map((shot, index) => (
               <figure class="reveal-up">
                 <div class="frame app__screen">
                   <Image
-                    src={shot.src}
+                    src={shot}
                     alt={data.galleryAlts[index]}
                     widths={[480, 720, 1080]}
                     sizes="(max-width: 767px) 100vw, 50vw"
@@ -308,8 +310,7 @@ const pageLd = {
   .app__screen {
     display: flex;
     align-items: center;
-    aspect-ratio: 16 / 10;
-    padding: 1rem;
+    aspect-ratio: 16 / 9;
     background: var(--paper-deep);
   }
   .app__screen img {

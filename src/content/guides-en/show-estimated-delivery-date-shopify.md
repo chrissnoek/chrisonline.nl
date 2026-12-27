@@ -4,7 +4,7 @@ description: 'Work out a Shopify delivery estimate with order cutoffs, packing d
 intro: 'Turn “1–2 working days” into a date or range shoppers can read without doing the calendar maths themselves.'
 answer: 'Start with the order time and cutoff. Find the day the parcel leaves, then count the days on which your carrier delivers. Skip holidays and closures. Put the result near the buy button and call it an expected date.'
 pubDate: 2026-12-15
-updatedDate: 2026-12-26
+updatedDate: 2026-12-27
 appId: 'delivery-promise-nl'
 appName: 'Delivery Promise NL'
 keyTakeaways:

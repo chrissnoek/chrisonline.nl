@@ -3,7 +3,7 @@ title: 'SpecFinch: Find Missing Shopify SKUs & Barcodes'
 description: 'See which Shopify products are missing a SKU, barcode, image, category or description. The first check is free and starts when you open the app.'
 heroTitle: 'Find missing SKUs and barcodes.'
 intro: 'SpecFinch shows which products are missing a SKU, barcode, image, category or description. The first check is free and starts as soon as you open the app.'
-updatedDate: 2026-12-26
+updatedDate: 2026-12-27
 relatedGuide: 'find-missing-shopify-product-data'
 tagline: 'See which products are missing a SKU or barcode.'
 audience: 'Shopify stores with many variants, fed by supplier files, imports or several editors.'
@@ -12,10 +12,12 @@ features:
   - 'Find barcodes with a wrong length or check digit'
   - 'See the exact product, variant and SKU for every gap'
   - 'Paid plan: a daily check, an email when a new gap appears, your own rules and CSV export'
-coverAlt: 'SpecFinch in Shopify Admin showing how many products miss a SKU, barcode, image, category or description in a test store.'
+coverAlt: 'SpecFinch overview with the number of missing SKUs, barcodes, images, categories and descriptions.'
 galleryAlts:
-  - 'The SpecFinch findings list with the product, variant and SKU for each missing value.'
-  - 'A SpecFinch rule with the required product fields and metafields for a group of products.'
+  - 'The list of variants without a barcode, with a button on each row to open the product in Shopify.'
+  - 'Barcodes with a wrong length or a check digit that is off.'
+  - 'The daily check switched on, with the email about two new gaps.'
+  - 'A rule of your own with required variant fields and metafields.'
 ---
 
 ## Which products are missing a SKU or barcode?

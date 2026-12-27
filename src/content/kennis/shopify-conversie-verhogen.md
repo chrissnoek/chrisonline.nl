@@ -5,7 +5,7 @@ intro: 'Conversie groeit zelden door één truc. De grootste kans zit meestal in
 answer: 'Begin niet met meer functies, maar met de belangrijkste onbeantwoorde koopvraag. Onderzoek waar bezoekers afhaken, maak die ene beslissing duidelijker en meet daarna zowel conversie als ongewenste neveneffecten.'
 category: 'Conversie'
 pubDate: 2026-09-05
-updatedDate: 2026-09-05
+updatedDate: 2026-12-27
 readingMinutes: 11
 order: 0
 featured: true

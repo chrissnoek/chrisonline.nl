@@ -5,7 +5,7 @@ intro: 'Goede productinformatie is tegelijk verkooptekst, beslisondersteuning en
 answer: 'Bepaal per producttype welke informatie nodig is om te kiezen en te vergelijken. Modelleer herhaalbare gegevens in Shopify-metafields, toon ze op de juiste plek en controleer na imports of edits of vereiste velden gevuld blijven.'
 category: 'Productinformatie'
 pubDate: 2026-09-05
-updatedDate: 2026-12-26
+updatedDate: 2026-12-27
 readingMinutes: 8
 order: 1
 featured: false

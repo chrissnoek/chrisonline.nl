@@ -4,7 +4,7 @@ description: 'A practical Shopify product data audit: check missing SKUs and bar
 intro: 'Start with the fields your catalog actually needs. A blank value matters when a product page, supplier workflow or integration depends on it.'
 answer: 'Export Shopify products to inspect SKU and barcode columns, then review required product and variant metafields separately. Define which fields are required for each product group, record existing gaps, and repeat the same checks after imports or bulk edits.'
 pubDate: 2026-10-13
-updatedDate: 2026-12-26
+updatedDate: 2026-12-27
 appId: 'specfinch'
 appName: 'SpecFinch'
 keyTakeaways:

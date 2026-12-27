@@ -8,7 +8,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import { breadcrumbLd } from '../../lib/seo';
 import ribbon from '../../assets/brand/living-ribbon-wide.png';
 import specFinch from '../../assets/projects/specfinch/overview.png';
-import deliveryPromise from '../../assets/projects/delivery-promise-nl/storefront.png';
+import deliveryPromise from '../../assets/projects/delivery-promise-nl/product-page-nl.png';
 
 const articles = (await getCollection('knowledge')).sort((a, b) => a.data.order - b.data.order);
 const featured = articles.find((article) => article.data.featured) ?? articles[0];
